@@ -1,0 +1,507 @@
+<div class="main-content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-header card-header-info pcard-header" style="background-color:lightslategray">
+                        <h4 class="card-title">Flex Policy Setup</h4>
+                    </div>
+                    <div class="card-body">
+                        <form [formGroup]="formObj">
+                            <div class="row m-2">
+                                <label>Flex Allowance Type</label>
+                            </div>
+
+                            <div class="row mb-3 ml-2">
+                                <div class="col-lg-12">
+                                    <div class="form-check form-check-radio">
+                                        <label class="form-check-label light">
+                                            <!-- <input class="form-check-input text" formControlName="allowanceType"
+                                                type="radio" value="point"> -->
+                                            <input type="radio" value="POINT" class="form-check-input text"
+                                                formControlName="allowanceTypeCode">
+                                            Point Allowance &nbsp;
+                                            <span class="circle">
+                                                <span class="check"></span>
+                                            </span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div *ngIf="isNext && form.allowanceTypeCode.errors" class="input-error">
+                                    <div *ngIf=" form.allowanceTypeCode.errors.required">Field is required</div>
+                                </div>
+                            </div>
+                            <div class="row m-2">
+                                <label> Person Responsible For Benefit Selection</label>
+                            </div>
+                            <div class="row mb-3 ml-2">
+
+                                <div class="col-lg-3">
+                                    <div class="form-check form-check-radio">
+                                        <label class="form-check-label light">
+                                            <input class="form-check-input" formControlName="benefitSelection"
+                                                value="TRANSF" type="radio">
+                                            Transferee &nbsp;
+                                            <span class="circle">
+                                                <span class="check"></span>
+                                            </span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-lg-3">
+                                    <div class="form-check form-check-radio">
+                                        <label class="form-check-label light ml-4">
+                                            <input class="form-check-input" formControlName="benefitSelection"
+                                                value="CLIENT" type="radio">
+                                            Client Initiator &nbsp;
+                                            <span class="circle">
+                                                <span class="check"></span>
+                                            </span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-lg-3">
+                                    <div class="form-check form-check-radio">
+                                        <label class="form-check-label light ml-4">
+                                            <input class="form-check-input" formControlName="benefitSelection"
+                                                name="benefitSelection" value="CLTTRANS" type="radio">
+                                            Client and Transferee &nbsp;
+                                            <span class="circle">
+                                                <span class="check"></span>
+                                            </span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-lg-3"></div>
+                                <div *ngIf="isNext && form.benefitSelection.errors" class="input-error">
+                                    <div *ngIf=" form.benefitSelection.errors.required">Field is required</div>
+                                </div>
+                            </div>
+
+                            <div class="row m-2">
+                                <label>Flex Setup Type</label>
+                            </div>
+                            <div class="d-flex  mb-3 ml-2">
+                                <div class="" style="flex-basis: 300px;">
+                                    <ng-select [items]="Rules" formControlName="flexSetupTypeCode" bindLabel="id"
+                                        bindValue="name" placeholder="Please Select" [clearable]="false"
+                                        [searchable]="false" (change)="setupRuleChange($event)">
+                                    </ng-select>
+                                    <div *ngIf="isNext && form.flexSetupTypeCode.errors" class="input-error">
+                                        <div *ngIf=" form.flexSetupTypeCode.errors.required">Field is required</div>
+                                    </div>
+                                </div>
+                                <div class="pl-2"> <button *ngIf="selectedCity=='2'" mat-raised-button type="submit"
+                                        class="btn btn-info btn-sm" data-toggle="modal" data-target="#largeModal">Add
+                                        New
+                                        Rule</button>
+                                </div>
+                                <ng-container *ngIf="fixedRule">
+                                    <div class="p-2 mt-2 " style="padding-top: 0px !important;">
+                                        <label class="light textMargin">Total Points Available</label>
+                                    </div>
+                                    <div class="p-2  " style=" width: 17%; padding-top: 0px !important;">
+
+                                        <input type="text" appDecimalNumber   formControlName="staticPoints" class="point" class="p-3"
+                                            style="width:80px; text-align: center;" step="0.5" min="0.5" max="999.5" (blur)="staticPointsChange('staticPoints')">
+                                        <span style="float: right;margin-top: 7px;padding-right: 15px;">or</span>
+
+                                        <div *ngIf="isNext && form.staticPoints.errors" class="input-error">
+                                            <div *ngIf="form.staticPoints.errors.required">Field is required</div>
+                                            <div *ngIf="form.staticPoints.errors.min || form.staticPoints.errors.max">
+                                                Field value must be between 0.5 and 999.5
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="p-2 mt-2" style="padding-top: 0px !important;">
+                                        <div class="form-check form-check-radio">
+                                            <label class="form-check-label light textMargin">
+                                                <!-- <input class="form-check-input" formControlName="staticUnlimitedInd"
+                                                    type="radio" value="Y"> -->
+                                                <input class="form-check-input" type="checkbox"
+                                                    formControlName="staticUnlimitedInd"
+                                                    (change)="StaticUnlimitedChange()">No Max/Unlimited &nbsp;
+                                                <span class="form-check-sign" style="padding-top: 2px;">
+                                                    <span class="check"></span>
+                                                </span>
+
+                                            </label>
+                                        </div>
+                                        <div *ngIf="isNext && form.staticUnlimitedInd.errors" class="input-error">
+                                            <div *ngIf="form.staticUnlimitedInd.errors.required">Field is required</div>
+                                        </div>
+                                    </div>
+                                </ng-container>
+                                <ng-container *ngIf="userDefined">
+                                    <label class="light  mt-2 pt-0 pl-1">A selection of user-defined
+                                        requires the client initiator to indicate maximum point/cash value at the
+                                        time of initiation.</label>
+                                </ng-container>
+                            </div>
+                            <ng-container *ngIf="selectedCity=='2'">
+                                <label class="m-2">Rules</label>
+                                <div class="row m-2">
+                                    <div class="col-1 ruleHeading">
+                                        <span>
+                                            No.
+                                        </span>
+                                    </div>
+                                    <div class="col-6 ruleHeading">
+                                        <span>
+                                            Rule
+                                        </span>
+                                    </div>
+                                    <div class="col-1 ruleHeading">
+                                        <span>
+                                            Status
+                                        </span>
+                                    </div>
+                                    <div class="col-4 ruleHeading">
+                                        <span>
+                                            Action
+                                        </span>
+                                    </div>
+                                    <div class="col-1 d-flex align-items-center p-2 ruleBottom">
+                                        <span>
+                                            1
+                                        </span>
+                                    </div>
+                                    <div class="col-6 d-flex align-items-center p-2 ruleBottom">
+                                        <span>
+                                            <button mat-raised-button type="submit"
+                                                class="btn btn-dark btn-sm rounded-pill dropdown-toggle mr-1">If</button>
+                                            <span class="mx-1">family size</span>
+                                            <button mat-raised-button type="submit"
+                                                class="btn btn-dark btn-sm rounded-pill dropdown-toggle mx-1">equals</button>
+                                            <span class="mx-1">1</span>
+                                            <button mat-raised-button type="submit"
+                                                class="btn btn-info btn-sm rounded-pill dropdown-toggle mr-1">Set
+                                                Point To</button>
+                                            <span class="mx-1">
+                                                50
+                                            </span>
+                                        </span>
+                                    </div>
+                                    <div class="col-1 d-flex align-items-center p-2 ruleBottom">
+                                        <span class="Offdot"></span>Off
+                                    </div>
+                                    <div class="col-4 d-flex align-items-center p-2 ruleBottom">
+                                        <div class="d-flex ">
+                                            <div class="pr-3">
+                                                <span class="material-icons">delete</span>
+                                            </div>
+                                            <div class="pr-4"><button mat-raised-button type="submit"
+                                                    class="btn btn-outline-info btn-sm">Edit
+                                                    Rule</button></div>
+                                            <div><button mat-raised-button type="submit"
+                                                    class="btn btn-info btn-sm">Activate</button>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-1 d-flex align-items-center p-2">
+                                        <span>
+                                            2
+                                        </span>
+                                    </div>
+                                    <div class="col-6 d-flex align-items-center p-2">
+                                        <span>
+                                            <button mat-raised-button type="submit"
+                                                class="btn btn-dark btn-sm rounded-pill dropdown-toggle mr-1">If</button>
+                                            <span class="mx-1">
+                                                family size
+                                            </span><button mat-raised-button type="submit"
+                                                class="btn btn-dark btn-sm rounded-pill dropdown-toggle mx-1">equals</button>
+                                            <span class="mx-1">1</span>
+                                            <button mat-raised-button type="submit"
+                                                class="btn btn-dark btn-sm rounded-pill dropdown-toggle mx-1">and</button>
+                                            <span class="mx-1">
+                                                Job Grade
+                                            </span>
+                                            <button mat-raised-button type="submit"
+                                                class="btn btn-dark btn-sm rounded-pill dropdown-toggle">Less
+                                                than/equals to</button>
+                                            <span class="mx-1">9</span>
+                                            <button mat-raised-button type="submit"
+                                                class="btn btn-info btn-sm rounded-pill dropdown-toggle">Set
+                                                Point To</button>
+                                            <span class="mx-1">
+                                                50
+                                            </span>
+                                        </span>
+                                    </div>
+                                    <div class="col-1 d-flex align-items-center p-2">
+                                        <span class="Ondot"></span>On
+                                    </div>
+                                    <div class="col-4 d-flex align-items-center p-2">
+                                        <div class="d-flex ">
+                                            <div class="pr-3">
+                                                <span class="material-icons">delete</span>
+                                            </div>
+                                            <div class="pr-4"><button mat-raised-button type="submit"
+                                                    class="btn btn-outline-info btn-sm">Edit
+                                                    Rule</button></div>
+                                            <div><button mat-raised-button type="submit"
+                                                    class="btn btn-info btn-sm">Activate</button>
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+                                </div>
+                            </ng-container>
+
+
+                            <ng-template [ngIf]="cashoutUI">
+                                <div class="row m-2 mb-0">
+                                    <label class="m-0">Cashout Availiblity</label>
+                                </div>
+                                <div class="row m-2 mt-0">
+                                    <span class="light">Select one of the options below to reflect how cashout should
+                                        be
+                                        available to the
+                                        transferee.</span>
+                                </div>
+                                <div class="row m-2 pt-2">
+                                    <div class="col-md-4 col-lg-4 col-sm-4 custom-cashout">
+                                        <div class="panel panel-default card-input text-center">
+                                            <div class="panel-body">
+                                                <div>
+                                                    <input type="radio" id="radio1" (change)="cashout_onChange($event)"
+                                                        formControlName="cashoutTypeCode" name="cashoutTypeCode"
+                                                        value="NOCASHOT" />
+                                                    <label for="radio1" class="cashout" style="height: 160px; ">
+                                                        <img class="my-2" src="assets/img/block_black_24dp.svg"
+                                                            alt="block">
+                                                        <p class="card-text m-2">Cashout Not Authorized</p>
+                                                        <label class="textLabel m-2">Benefits are not interchangeable
+                                                            for cash
+                                                        </label>
+                                                    </label>
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 col-lg-4 col-sm-4 custom-cashout">
+                                        <div class="panel panel-default card-input text-center">
+                                            <div class="panel-body">
+                                                <div>
+                                                    <div>
+                                                        <input type="radio" id="radio2"
+                                                            (change)="cashout_onChange($event)" name="cashoutTypeCode"
+                                                            formControlName="cashoutTypeCode" value="PORTION" />
+                                                        <label for="radio2" class="cashout" style="height: 160px; ">
+                                                            <img class="my-2"
+                                                                src="assets/img/leaderboard_black_24dp.svg" alt="black">
+
+                                                            <p class="card-text m-2"> Portion Cashout </p>
+                                                            <label class="textLabel"> Any portion (up to 100%) of funds
+                                                                can be
+                                                                cashed out
+                                                                via direct
+                                                                payment </label>
+                                                        </label>
+                                                    </div>
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 col-lg-4 col-sm-4 custom-cashout">
+                                        <div class="panel panel-default card-input text-center">
+                                            <div class="panel-body">
+                                                <div>
+
+                                                    <input type="radio" id="radio3" formControlName="cashoutTypeCode"
+                                                        (change)="cashout_onChange($event)" name="cashoutTypeCode"
+                                                        value="AFTERREL" />
+                                                    <label for="radio3" class="cashout" style="height: 160px; ">
+                                                        <img src="assets/img/Group 321.svg" class="my-2" alt="block">
+                                                        <p class="card-text m-2">After Relocation Only</p>
+                                                        <label class="textLabel">Only remaining point/fund balance
+                                                            after the
+                                                            relocation is eligible
+                                                            for direct
+                                                            payment
+                                                        </label>
+                                                    </label>
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div *ngIf="isNext && form.cashoutTypeCode.errors" class="input-error">
+                                        <div *ngIf=" form.cashoutTypeCode.errors.required">Field is required
+                                        </div>
+                                    </div>  
+                                </div>
+                            </ng-template>
+
+                            <ng-template [ngIf]="customCashout">
+                                <div>
+                                    <div class="row m-2 mb-1">
+                                        <label>Custom Name for Cashout Benefit</label>
+                                    </div>
+                                    <div class="row m-2 mb-2">
+                                        <div class="form-group col-sm-6 col-md-3 pl-0 m-0">
+                                            <input type="text" class="form-control Pform-input p-2"
+                                                id="customCashoutName"
+                                                placeholder="Enter a name for the cashout benefit" maxlength="50"
+                                                formControlName="customCashoutName">
+                                            <div *ngIf="isNext && form.customCashoutName.errors" class="input-error">
+                                                <div *ngIf=" form.customCashoutName.errors.required">Field is required
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row m-2 mb">
+                                        <div class="col-lg-4 p-0">
+                                            <label class="mb-0">Max Portion Cashout (%) </label>
+                                        </div>
+                                        <div class="col-lg-4">
+                                            <label class="mb-0"> Point Exchange Rate</label>
+                                        </div>
+                                    </div>
+                                    <div class="row m-2 mt-0">
+                                        <div class="col-lg-4 p-0">
+                                            <span class="valuePadding input-holder textMargin"><input class="p-2"
+                                                type="text" appDecimalNumber  max="100" accuracy="2" min="0" id="inputMargin"
+                                                    formControlName="maxPortionPercentage" style="text-align:left; width: 70px;">
+                                            </span>
+                                            <div *ngIf="isNext && form.maxPortionPercentage.errors" class="input-error">
+                                                <div *ngIf=" form.maxPortionPercentage.errors.required">Field is
+                                                    required</div>
+                                                <div *ngIf=" form.maxPortionPercentage.errors.max">Field value can not
+                                                    be greater than 100</div>
+                                                    <div *ngIf=" form.maxPortionPercentage.errors.min">Field value can not
+                                                        be less than 1</div>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-8">
+                                            <div class="d-flex ">
+                                                <div class="pl-0 " style="padding-left: 0px !important;"> <label
+                                                        class="light textMargin mt-2">1 Point &nbsp;
+                                                        =</label>
+                                                </div>
+                                                <div class="pl-2  ">
+                                                    <div class="input-group mb-3 custom-group">
+                                                        <div class="input-group-prepend">
+                                                            <input type="text" appDecimalNumber  formControlName="pointExchangeRate"
+                                                                class="form-control"
+                                                                style="width: 60px; text-align: center; border-right: 1px solid #d2d2d2 !important"
+                                                                (blur)="staticPointsChange('pointExchangeRate')">
+
+                                                        </div>
+
+                                                        <ng-select class="custom" [items]="Currencies" bindLabel="Code"
+                                                            bindValue="Code" placeholder="Select Currency"
+                                                            formControlName="currencyCode" style="width: 300px;">
+
+                                                            <ng-template ng-label-tmp let-item="item">
+                                                                <img [src]="getCurrencyFlag(item.CountrtyCode)"
+                                                                    style="margin-right: 5px;height: 20px;width: 20px;border-radius: 50%;"
+                                                                    class="ml-1">
+                                                                <span style="margin-right: 5px">
+                                                                    {{getCurrencySymbol(item.Code)}}
+                                                                </span>
+                                                                <span style="margin-right: 5px">
+                                                                    {{item.Code}}
+                                                                </span>
+                                                                <span style="margin-right: 5px">
+                                                                    {{item.Description}}
+                                                                </span>
+                                                            </ng-template>
+
+                                                        </ng-select>
+
+
+                                                    </div>
+                                                    <div *ngIf="isNext && form.pointExchangeRate.errors"
+                                                        class="input-error">
+                                                        <div *ngIf=" form.pointExchangeRate.errors.required">Field is
+                                                            required</div>
+                                                        <div
+                                                            *ngIf="form.pointExchangeRate.errors.min || form.pointExchangeRate.errors.max">
+                                                            Field value must be between 0.5 and 999.5
+                                                        </div>
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </ng-template>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="form-group">
+                                        <div class="pull-left" style="padding-left: 10px;">
+                                            <button mat-raised-button type="submit" class="btn btn-info btn-back"
+                                                (click)="back()">BACK</button>
+                                            <button type="submit" class="btn-exit" (click)="exit()">EXIT</button>
+                                        </div>
+                                        <div class="pull-right pt-1 pr-3">
+                                            <button mat-raised-button type="submit" (click)="saveSetupPolicy()"
+                                                class="btn btn-info pull-right btn-next">NEXT</button>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Modal -->
+    <!-- large modal -->
+    <div class="modal fade" id="largeModal" tabindex="-1" role="dialog" aria-labelledby="basicModal" aria-hidden="true">
+        <div class="modal-dialog modal-lg custom-dialoge">
+            <div class="modal-content">
+                <div class="modal-body ">
+                    <div class="row mb-3">
+                        <label class="heading">Create a New Rule</label>
+                    </div>
+                    <div class="row mb-3">
+                        <label class="  heading labelColor">Choose Values</label>
+                    </div>
+                    <div class="row addRule center-body justify-content-center">
+                        <div class="d-flex justify-content-center">
+                            <div class="p-2 ">
+                                <button mat-raised-button type="submit"
+                                    class="btn btn-dark btn-sm rounded-pill dropdown-toggle">if</button>
+                            </div>
+                            <div class="p-2 ">
+                                <div class="input-group custom-group">
+                                    <input type="text" class="form-control" aria-label="Amount (to the nearest dollar)">
+                                    <div class="input-group-append">
+                                        <span class="material-icons" style="color: black;">grid_on</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="p-2 ">
+                                <button mat-raised-button type="submit"
+                                    class="btn btn-outline-info btn-sm rounded-pill dropdown-toggle">Select
+                                    Option</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer justify-content-center ">
+                    <button type="button" class="btn btn-light btn-sm" disabled data-dismiss="modal" ria-label="Close"
+                        data-dismiss="modal">Delete this
+                        Rule</button>
+                    <button mat-raised-button type="submit" class="btn btn-outline-info btn-sm" ria-label="Close"
+                        data-dismiss="modal">Save &
+                        Create this Rule</button>
+
+                </div>
+                <a class=" heading labelColor p-2">Cancel</a>
+            </div>
+        </div>
+    </div>

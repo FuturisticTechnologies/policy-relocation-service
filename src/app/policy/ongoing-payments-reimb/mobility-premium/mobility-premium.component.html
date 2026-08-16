@@ -1,0 +1,234 @@
+<div class="card-body">
+<form [formGroup]="formObj">
+    <div class="row" *ngIf="tabName">
+        <div class="col-md-4">
+            <div class="form-check">
+                <label class="form-check-label">
+                    <input 
+                        class="form-check-input"
+                        type="checkbox"
+                        formControlName="benefitNotAuthorized"
+                        (change)="benefitNotAuthorized_onChange()">
+                    Benefit not authorized
+                    <span class="form-check-sign">
+                        <span class="check"></span>
+                    </span>
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <ng-container *ngIf="!form.benefitNotAuthorized.value">
+    <div class="row">
+        <div class="col-md-4">
+            <div class="form-group required">
+                <label class="control-label">Calculation Method</label>
+                <ng-select [items]="calculationMethodList"
+                    #select
+                    bindLabel="name"
+                    bindValue="value"
+                    placeholder=""
+                    formControlName="mobilityCalculationMethod"
+                    [clearable]="true" 
+                    [searchable]="true"
+                    (change)="mobilityCalculationMethodOther_onChange()">
+                </ng-select>
+                <div *ngIf="isNext && form.mobilityCalculationMethod.errors" class="input-error">
+                    <div *ngIf="form.mobilityCalculationMethod.errors.required">Field is required</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4" *ngIf="form.mobilityCalculationMethod.value=='OTHER'">
+            <div class="form-group">
+                <label class="control-label">Other Calculation Method</label>
+                <input
+                    type="text"
+                    class="form-control"
+                    formControlName="mobilityCalculationMethodOther">
+                    <div *ngIf="isNext && form.mobilityCalculationMethodOther.errors && form.mobilityCalculationMethod.value=='OTHER'" class="input-error">
+                        <div *ngIf="form.mobilityCalculationMethodOther.errors.required">Field is required</div>
+                    </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-4">
+            <div class="form-group">
+                <label class="control-label">Max. Amount (if applicable)</label>
+                <input
+                    type="text" 
+                    appDecimalNumber
+                    class="form-control"
+                    formControlName="mobilityMaxAmount">
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="form-group">
+                <label class="control-label">Currency</label>
+                <ng-select [items]="currencyTypeList"
+                    #select
+                    bindLabel="name"
+                    bindValue="value"
+                    placeholder="Currency"
+                    formControlName="mobilityCurrency"
+                    [clearable]="true" 
+                    [searchable]="true">
+                </ng-select>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-4">
+            <div class="form-group">
+                <label class="control-label">Frequency</label>
+                <ng-select [items]="frequencyTypeList"
+                    #select
+                    bindLabel="name"
+                    bindValue="value"
+                    placeholder=""
+                    formControlName="mobilityFrequency"
+                    [clearable]="true" 
+                    [searchable]="true"
+                    (change)="mobilityFrequencyOther_onChange()">
+                </ng-select>
+            </div>
+        </div>
+        <div class="col-md-4" *ngIf="form.mobilityFrequency.value=='OTHER'">
+            <div class="form-group">
+                <label class="control-label">Other Frequency</label>
+                <input
+                    type="text"
+                    class="form-control"
+                    formControlName="mobilityFrequencyOther">
+                    <div *ngIf="isNext && form.mobilityFrequencyOther.errors && form.mobilityFrequency.value=='OTHER'" class="input-error">
+                        <div *ngIf="form.mobilityFrequencyOther.errors.required">Field is required</div>
+                    </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-4">
+            <div class="form-group required">
+                <label class="control-label">{{formLabel.GrossUp}}</label>
+                <div class="form-check form-check-radio">
+                    <label class="form-check-label">
+                        <input
+                            class="form-check-input"
+                            type="radio"
+                            formControlName="mobilityGrossedUp"
+                            value="Y">Yes &nbsp;
+                        <span class="circle">
+                            <span class="check"></span>
+                        </span>
+                    </label>
+                    <label class="form-check-label">
+                        <input
+                            class="form-check-input"
+                            type="radio"
+                            formControlName="mobilityGrossedUp"
+                            value="N">No &nbsp;
+                        <span class="circle">
+                            <span class="check"></span>
+                        </span>
+                    </label>
+                    <div *ngIf="isNext && form.mobilityGrossedUp.errors" class="input-error">
+                        <div *ngIf="form.mobilityGrossedUp.errors.required">Field is required</div>
+                    </div>
+                  </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="form-group required">
+                <label class="control-label">Reimbursed By</label>
+                <div class="form-check form-check-radio">
+                    <label class="form-check-label" (change)="mobilityPaidByOther_onChange()">
+                        <input
+                            class="form-check-input"
+                            type="radio"
+                            formControlName="mobilityPaidBy"
+                            value="Aries">Aires &nbsp;
+                        <span class="circle">
+                            <span class="check"></span>
+                        </span>
+                    </label>
+                    <label class="form-check-label" (change)="mobilityPaidByOther_onChange()">
+                        <input
+                            class="form-check-input"
+                            type="radio"
+                            formControlName="mobilityPaidBy"
+                            value="Client">Client &nbsp;
+                        <span class="circle">
+                            <span class="check"></span>
+                        </span>
+                    </label>
+                    <label class="form-check-label" (change)="mobilityPaidByOther_onChange()">
+                        <input
+                            class="form-check-input"
+                            type="radio"
+                            formControlName="mobilityPaidBy"
+                            value="OTHER">Other
+                        <span class="circle">
+                            <span class="check"></span>
+                        </span>
+                    </label>
+                    <div *ngIf="isNext && form.mobilityPaidBy.errors" class="input-error">
+                        <div *ngIf="form.mobilityPaidBy.errors.required">Field is required</div>
+                    </div>
+                  </div>
+            </div>
+        </div>
+        <div class="col-md-4" *ngIf="form.mobilityPaidBy.value=='OTHER'">
+            <div class="form-group required">
+                <label class="control-label">{{reimbursedByOtherLabel}}</label>
+                <input
+                    type="text"
+                    class="form-control"
+                    formControlName="mobilityPaidByOther"
+                    (blur)="checkEmptyString('mobilityPaidByOther')">
+                    <div *ngIf="isNext && form.mobilityPaidByOther.errors && form.mobilityPaidBy.value=='OTHER'" class="input-error">
+                        <div *ngIf="form.mobilityPaidByOther.errors.required">Field is required</div>
+                    </div>
+            </div>
+        </div>
+        <div class="col-md-4" *ngIf="form.showCoreFlexField.value">
+            <div class="form-group required">
+                <label class="control-label">Core or Flex Benefit</label>
+                <div class="form-check form-check-radio">
+                    <label class="form-check-label">
+                        <input
+                            class="form-check-input"
+                            type="radio"
+                            formControlName="mobilityCoreOrFlexBenefit"
+                            value="Core">Core &nbsp;
+                        <span class="circle">
+                            <span class="check"></span>
+                        </span>
+                    </label>
+                    <label class="form-check-label">
+                        <input
+                            class="form-check-input"
+                            type="radio"
+                            formControlName="mobilityCoreOrFlexBenefit"
+                            value="Flex">Flex
+                        <span class="circle">
+                            <span class="check"></span>
+                        </span>
+                    </label>
+                    <div *ngIf="isNext && form.mobilityCoreOrFlexBenefit.errors" class="input-error">
+                        <div *ngIf="form.mobilityCoreOrFlexBenefit.errors.required">Field is required</div>
+                    </div>
+                  </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="form-group">
+                <label class="control-label">Comments</label>
+                <textarea
+                    class="form-control"
+                    formControlName="mobilityComment"></textarea>
+            </div>
+        </div>
+    </div>
+    </ng-container>
+</form>
+</div>

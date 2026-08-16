@@ -1,0 +1,234 @@
+<div class="card-body">
+<form [formGroup]="formObj">
+    <div class="row" *ngIf="tabName">
+        <div class="col-md-4">
+            <div class="form-check">
+                <label class="form-check-label">
+                    <input 
+                        class="form-check-input"
+                        type="checkbox"
+                        formControlName="benefitNotAuthorized"
+                        (change)="benefitNotAuthorized_onChange()">
+                    Benefit not authorized
+                    <span class="form-check-sign">
+                        <span class="check"></span>
+                    </span>
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <ng-container *ngIf="!form.benefitNotAuthorized.value">
+    <div class="row">
+        <div class="col-md-4">
+            <div class="form-group required">
+                <label class="control-label">Calculation Method</label>
+                <ng-select [items]="calculationMethodList"
+                    #select
+                    bindLabel="name"
+                    bindValue="value"
+                    placeholder=""
+                    formControlName="hardshipCalculationMethod"
+                    [clearable]="true" 
+                    [searchable]="true"
+                    (change)="hardshipCalculationMethodOther_onChange()">
+                </ng-select>
+                <div *ngIf="isNext && form.hardshipCalculationMethod.errors" class="input-error">
+                    <div *ngIf="form.hardshipCalculationMethod.errors.required">Field is required</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4" *ngIf="form.hardshipCalculationMethod.value=='OTHER'">
+            <div class="form-group">
+                <label class="control-label">Other Calculation Method</label>
+                <input
+                    type="text"
+                    class="form-control"
+                    formControlName="hardshipCalculationMethodOther">
+                    <div *ngIf="isNext && form.hardshipCalculationMethodOther.errors && form.hardshipCalculationMethod.value=='OTHER'" class="input-error">
+                        <div *ngIf="form.hardshipCalculationMethodOther.errors.required">Field is required</div>
+                    </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-4">
+            <div class="form-group">
+                <label class="control-label">Max. Amount (if applicable)</label>
+                <input
+                    type="text" 
+                    appDecimalNumber
+                    class="form-control"
+                    formControlName="hardshipMaxAmount">
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="form-group">
+                <label class="control-label">Currency</label>
+                <ng-select [items]="currencyTypeList"
+                    #select
+                    bindLabel="name"
+                    bindValue="value"
+                    placeholder="Currency"
+                    formControlName="hardshipCurrency"
+                    [clearable]="true" 
+                    [searchable]="true">
+                </ng-select>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-4">
+            <div class="form-group">
+                <label class="control-label">Frequency</label>
+                <ng-select [items]="frequencyTypeList"
+                    #select
+                    bindLabel="name"
+                    bindValue="value"
+                    placeholder=""
+                    formControlName="hardshipFrequency"
+                    [clearable]="true" 
+                    [searchable]="true"
+                    (change)="hardshipFrequencyOther_onChange()">
+                </ng-select>
+            </div>
+        </div>
+        <div class="col-md-4" *ngIf="form.hardshipFrequency.value=='OTHER'">
+            <div class="form-group">
+                <label class="control-label">Other Frequency</label>
+                <input
+                    type="text"
+                    class="form-control"
+                    formControlName="hardshipFrequencyOther">
+                    <div *ngIf="isNext && form.hardshipFrequencyOther.errors && form.hardshipFrequency.value=='OTHER'" class="input-error">
+                        <div *ngIf="form.hardshipFrequencyOther.errors.required">Field is required</div>
+                    </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-4">
+            <div class="form-group required">
+                <label class="control-label">{{formLabel.GrossUp}}</label>
+                <div class="form-check form-check-radio">
+                    <label class="form-check-label">
+                        <input
+                            class="form-check-input"
+                            type="radio"
+                            formControlName="hardshipGrossedUp"
+                            value="Y">Yes &nbsp;
+                        <span class="circle">
+                            <span class="check"></span>
+                        </span>
+                    </label>
+                    <label class="form-check-label">
+                        <input
+                            class="form-check-input"
+                            type="radio"
+                            formControlName="hardshipGrossedUp"
+                            value="N">No &nbsp;
+                        <span class="circle">
+                            <span class="check"></span>
+                        </span>
+                    </label>
+                    <div *ngIf="isNext && form.hardshipGrossedUp.errors" class="input-error">
+                        <div *ngIf="form.hardshipGrossedUp.errors.required">Field is required</div>
+                    </div>
+                  </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="form-group required">
+                <label class="control-label">Reimbursed By</label>
+                <div class="form-check form-check-radio">
+                    <label class="form-check-label" (change)="hardshipPaidByOther_onChange()">
+                        <input
+                            class="form-check-input"
+                            type="radio"
+                            formControlName="hardshipPaidBy"
+                            value="AIRES">Aires &nbsp;
+                        <span class="circle">
+                            <span class="check"></span>
+                        </span>
+                    </label>
+                    <label class="form-check-label" (change)="hardshipPaidByOther_onChange()">
+                        <input
+                            class="form-check-input"
+                            type="radio"
+                            formControlName="hardshipPaidBy"
+                            value="CLIENT">Client &nbsp;
+                        <span class="circle">
+                            <span class="check"></span>
+                        </span>
+                    </label>
+                    <label class="form-check-label" (change)="hardshipPaidByOther_onChange()">
+                        <input
+                            class="form-check-input"
+                            type="radio"
+                            formControlName="hardshipPaidBy"
+                            value="OTHER">Other
+                        <span class="circle">
+                            <span class="check"></span>
+                        </span>
+                    </label>
+                    <div *ngIf="isNext && form.hardshipPaidBy.errors" class="input-error">
+                        <div *ngIf="form.hardshipPaidBy.errors.required">Field is required</div>
+                    </div>
+                  </div>
+            </div>
+        </div>
+        <div class="col-md-4" *ngIf="form.hardshipPaidBy.value=='OTHER'">
+            <div class="form-group required">
+                <label class="control-label">{{reimbursedByOtherLabel}}</label>
+                <input
+                    type="text"
+                    class="form-control"
+                    formControlName="hardshipPaidByOther"
+                    (blur)="checkEmptyString('hardshipPaidByOther')">
+                    <div *ngIf="isNext && form.hardshipPaidByOther.errors && form.hardshipPaidBy.value=='OTHER'" class="input-error">
+                        <div *ngIf="form.hardshipPaidByOther.errors.required">Field is required</div>
+                    </div>
+            </div>
+        </div>
+        <div class="col-md-4" *ngIf="form.showCoreFlexField.value">
+            <div class="form-group required">
+                <label class="control-label">Core or Flex Benefit</label>
+                <div class="form-check form-check-radio">
+                    <label class="form-check-label">
+                        <input
+                            class="form-check-input"
+                            type="radio"
+                            formControlName="hardshipCoreOrFlexBenefit"
+                            value="CORE">Core &nbsp;
+                        <span class="circle">
+                            <span class="check"></span>
+                        </span>
+                    </label>
+                    <label class="form-check-label">
+                        <input
+                            class="form-check-input"
+                            type="radio"
+                            formControlName="hardshipCoreOrFlexBenefit"
+                            value="FLEX">Flex
+                        <span class="circle">
+                            <span class="check"></span>
+                        </span>
+                    </label>
+                    <div *ngIf="isNext && form.hardshipCoreOrFlexBenefit.errors" class="input-error">
+                        <div *ngIf="form.hardshipCoreOrFlexBenefit.errors.required">Field is required</div>
+                    </div>
+                  </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="form-group">
+                <label class="control-label">Comments</label>
+                <textarea
+                    class="form-control"
+                    formControlName="hardshipComment"></textarea>
+            </div>
+        </div>
+    </div>
+    </ng-container>
+</form>
+</div>

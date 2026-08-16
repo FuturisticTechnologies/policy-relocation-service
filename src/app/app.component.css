@@ -1,0 +1,17 @@
+.flw__accordion__section__label {
+    color: dodgerblue;
+    font-size: 21px;
+    line-height: 1.4;
+    font-weight: 300;
+    cursor: pointer;
+}
+
+.app-container {
+    /* min-height: 320px;     
+    overflow: hidden;*/
+    overflow: auto;
+    background-color: #FFFFFF;
+    /* background-image: url(https://relonetapp.aires.com/mobilityx/resources/images/login-background.jpg); */
+    background-size: 1535px;
+    background-repeat: no-repeat;
+}

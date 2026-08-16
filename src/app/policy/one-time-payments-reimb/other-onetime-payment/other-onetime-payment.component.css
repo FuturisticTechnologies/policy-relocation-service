@@ -1,0 +1,12 @@
+.ng-select, .ng-select .ng-select-container .ng-value-container .ng-input>input,
+.ng-select.ng-select-single .ng-select-container .ng-value-container .ng-input,
+.ng-dropdown-panel{
+cursor: none;
+    outline: none;
+    color: transparent;
+    text-shadow: 0 0 0 #2196f3;
+}
+*:focus {
+    outline: none !important;
+    cursor: none !important;
+}

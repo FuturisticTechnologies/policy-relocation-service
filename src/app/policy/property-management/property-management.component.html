@@ -1,0 +1,97 @@
+<div class="main-content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-header card-header-info pcard-header" style="background-color:lightslategray">
+                        <h4 class="card-title">Property Management</h4>
+                    </div>
+                    <div class="card-body">
+                      <form [formGroup]="formObj">
+                       <div class="row">                           
+                           <div class="col-md-4" *ngIf="employeeType === 'BOTHDIFF'">
+                               <div class="form-check">
+                                   <label class="form-check-label font-italic">
+                                       <input
+                                        class="form-check-input"
+                                        type="checkbox"
+                                        formControlName="employeeTypeInd"
+                                        (change)="empCheckBoxes_onChange($event, chkEnum.ChkEmpType)">
+                                        Benefit differs for Employee types
+                                       <span class="form-check-sign">
+                                           <span class="check"></span>
+                                       </span>
+                                   </label>
+                               </div>
+                           </div>
+                           <div class="col-md-4" *ngIf="homeOwnerType === 'BOTHDIFF'">
+                               <div class="form-check">
+                                   <label class="form-check-label font-italic">
+                                       <input
+                                        class="form-check-input"
+                                        type="checkbox"
+                                        formControlName="homeownerTypeInd"
+                                        (change)="empCheckBoxes_onChange($event, chkEnum.ChkHomeOwner)">
+                                        Benefit differs for Homeowner types
+                                       <span class="form-check-sign">
+                                           <span class="check"></span>
+                                       </span>
+                                   </label>
+                               </div>
+                           </div>                           
+                       </div>  
+                       
+                         <!--Empoloyee-->
+                         <div class="row">
+                           <div class="col-md-12">
+                               <div class="card">                                  
+                                       <app-property-management-child 
+                                        *ngIf="ltEmployeeObj.param.isBenefitChecked && !ltEmployeeObj.showTab()"
+                                        [notified]="notify"
+                                        [tabName]="" 
+                                        [parentForm]="parentForm"
+                                        [factoryObj]="ltEmployeeObj"
+                                        (onSaveSubmitClick)="getEmployeeFormData($event)"></app-property-management-child>
+  
+                                       <mat-tab-group *ngIf="ltEmployeeObj.param.isBenefitChecked && ltEmployeeObj.showTab()">
+                                           <mat-tab *ngFor="let tab of employeeTabs; let index = index">
+                                            <ng-template mat-tab-label>{{ tab }}
+                                                <i class="material-icons tabError"
+                                                    matTooltip="Error" 
+                                                    *ngIf="ltEmployeeObj.showError(tab)">error</i>
+                                            </ng-template>
+                                               <app-property-management-child
+                                                   [notified]="notify" 
+                                                   [tabName]="tab" 
+                                                   [parentForm]="parentForm"
+                                                   [factoryObj]="ltEmployeeObj"
+                                                   (onSaveSubmitClick)="getEmployeeFormData($event)"></app-property-management-child>
+                                           </mat-tab>
+                                       </mat-tab-group>
+                               </div>      
+                           </div>
+                         </div>                    
+  
+                         <div class="row">
+                           <div class="col-md-8">
+                               <div class="form-group"> 
+                                <div class="pull-left">
+                                    <button mat-raised-button type="submit" class="btn btn-info btn-back" (click)="back()">BACK</button>   
+                                    <button type="submit" class="btn-exit" (click)="exit()">EXIT</button>                                                                               
+                                </div>
+
+                                <div class="pull-right">
+                                    <button mat-raised-button type="submit" class="btn btn-info" (click)="save(actionType.Save)">SAVE AS DRAFT</button>
+                                    <button mat-raised-button type="submit" class="btn btn-info btn-next" (click)="save(isSubmit ? actionType.Submit : actionType.Next)">{{showButtonLabel()}}</button>
+                                </div>
+                               </div>
+                           </div>
+                       </div>
+                      </form>                           
+                  </div>
+                </div>
+            </div>            
+        </div>
+    </div>
+  </div>
+  

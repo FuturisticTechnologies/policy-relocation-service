@@ -1,0 +1,259 @@
+<div class="">
+  <form [formGroup]="formObj">
+
+    <div class="row" *ngIf="tabName">
+        <div class="col-md-12">
+            <div class="form-check" style="margin-top:20px !important;">
+                <label class="form-check-label">
+                    <input 
+                        class="form-check-input"
+                        type="checkbox"
+                        formControlName="benefitNotAuthorized"
+                        (change)="benefitNotAuthorized_onChange()">
+                    Benefit not authorized
+                    <span class="form-check-sign">
+                        <span class="check"></span>
+                    </span>
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <ng-container *ngIf="!form.benefitNotAuthorized.value">
+        <div class="row">
+            <div class="col-md-4">
+                <div class="form-group required">
+                    <label class="control-label">Duration (Days)</label>
+                    <input 
+                      type="number" 
+                      maxlength="8"                
+                      class="form-control"
+                      formControlName="tempNoOfDays"
+                      appNumeric>
+                </div>
+                <div *ngIf="isNext && form.tempNoOfDays.errors" class="input-error">
+                  <div *ngIf="form.tempNoOfDays.errors.required">Field is required</div>
+              </div>
+            </div>
+      
+            <div class="col-md-4">
+              <div class="form-group">
+                  <label class="control-label">Max. Amount(if applicable)</label>
+                  <ng-select [items]="lodgingAmount"
+                      #select
+                      [multiple]="false"
+                      [closeOnSelect]="false"
+                      bindLabel="name"
+                      bindValue="value"
+                      placeholder="Please Select"
+                      formControlName="maxAmount"
+                      [clearable]="true" 
+                      [searchable]="false"
+                      (change)="maxAmount_onChange()">
+                  </ng-select>
+                  <!-- <div *ngIf="isNext && form.maxAmount.errors" class="input-error">
+                      <div *ngIf="form.maxAmount.errors.required">Field is required</div>
+                  </div> -->
+              </div>
+            </div>
+            <div class="col-md-4">
+                <div class="form-group required">
+                    <label class="control-label">{{formLabel.GrossUp}}</label>
+                    <div class="form-check form-check-radio">
+                        <label class="form-check-label">
+                            <input 
+                              class="form-check-input" 
+                              type="radio"
+                              value="Y" 
+                              formControlName="tempGrossedUp">
+                            Yes &nbsp;
+                            <span class="circle">
+                                <span class="check"></span>
+                            </span>
+                        </label>
+                        <label class="form-check-label">
+                            <input 
+                              class="form-check-input" 
+                              type="radio" 
+                              value="N" 
+                              formControlName="tempGrossedUp">
+                            No &nbsp;
+                            <span class="circle">
+                                <span class="check"></span>
+                            </span>
+                        </label>
+                      </div>
+                      <div *ngIf="isNext && form.tempGrossedUp.errors" class="input-error">
+                          <div *ngIf="form.tempGrossedUp.errors.required">Field is required</div>
+                      </div>
+                </div>
+            </div>
+        </div>
+      
+        <div class="row" *ngIf="form.maxAmount.value !== null && form.maxAmount.value.includes('FLATAMT')">
+          <div class="col-md-4" >
+              <div class="form-group">
+                  <label class="control-label">Flat Amount</label>
+                  <input 
+                      type="text" 
+                      appDecimalNumber
+                      class="form-control" 
+                      formControlName="flatAmount" />
+              </div>
+          </div>
+      
+          <div class="col-md-4">
+              <div class="form-group">
+                  <label class="control-label">Detail</label>
+                  <div class="form-check form-check-radio">
+                      <label class="form-check-label">
+                          <input 
+                            class="form-check-input" 
+                            type="radio"
+                            value="MONTHLY" 
+                            formControlName="detail">
+                          Monthly &nbsp;
+                          <span class="circle">
+                              <span class="check"></span>
+                          </span>
+                      </label>
+                      <label class="form-check-label">
+                          <input 
+                            class="form-check-input" 
+                            type="radio" 
+                            value="NIGHTLY" 
+                            formControlName="detail">
+                          Nightly &nbsp;
+                          <span class="circle">
+                              <span class="check"></span>
+                          </span>
+                      </label>
+                      <label class="form-check-label">
+                          <input 
+                            class="form-check-input" 
+                            type="radio" 
+                            value="DAILY" 
+                            formControlName="detail">
+                          Daily &nbsp;
+                          <span class="circle">
+                              <span class="check"></span>
+                          </span>
+                      </label>
+                    </div>
+              </div>
+          </div>
+          
+          <div class="col-md-4" >
+                <div class="form-group">
+                    <label class="control-label">Currency</label>
+                    <ng-select [items]="currencyList"
+                      bindLabel="name"
+                      bindValue="value"
+                      placeholder="Please Select"
+                      [clearable]="true" 
+                      [searchable]="false"
+                      formControlName="tempCurrency">
+                    </ng-select>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-md-4">
+                <div class="form-group required">
+                    <label class="control-label">Reimbursed By</label>
+                    <div class="form-check form-check-radio">
+                        <label class="form-check-label" (change)="tempPaidByOther_onChange()">
+                            <input 
+                              class="form-check-input" 
+                              type="radio"
+                              value="AIRES" 
+                              formControlName="tempPaidBy">
+                            Aires &nbsp;
+                            <span class="circle">
+                                <span class="check"></span>
+                            </span>
+                        </label>
+                        <label class="form-check-label" (change)="tempPaidByOther_onChange()">
+                            <input 
+                              class="form-check-input" 
+                              type="radio"
+                              value="CLIENT" 
+                              formControlName="tempPaidBy">
+                            Client &nbsp;
+                            <span class="circle">
+                                <span class="check"></span>
+                            </span>
+                        </label>
+                        <label class="form-check-label" (change)="tempPaidByOther_onChange()">
+                          <input
+                              class="form-check-input"
+                              type="radio"
+                              formControlName="tempPaidBy"
+                              value="OTHER">Other
+                          <span class="circle">
+                              <span class="check"></span>
+                          </span>
+                      </label>
+                      </div>
+                      <div *ngIf="isNext && form.tempPaidBy.errors" class="input-error">
+                          <div *ngIf="form.tempPaidBy.errors.required">Field is required</div>
+                      </div>
+                </div>
+            </div>
+            <div class="col-md-4" *ngIf="form.tempPaidBy.value=='OTHER'">
+                <div class="form-group required">
+                    <label class="control-label">{{reimbursedByOtherLabel}}</label>
+                    <input
+                        type="text"
+                        class="form-control"
+                        formControlName="tempPaidByOther"
+                        (blur)="checkEmptyString('tempPaidByOther')">
+                        <div *ngIf="isNext && form.tempPaidByOther.errors && form.tempPaidBy.value=='OTHER'" class="input-error">
+                            <div *ngIf="form.tempPaidByOther.errors.required">Field is required</div>
+                        </div>
+                </div>
+            </div>
+            <div class="col-md-4" *ngIf="form.showCoreFlexField.value">
+                <div class="form-group">
+                    <label class="control-label">Core or Flex Benefit</label>
+                    <div class="form-check form-check-radio">
+                        <label class="form-check-label">
+                            <input 
+                              class="form-check-input" 
+                              type="radio"
+                              value="CORE" 
+                              formControlName="tempCoreOrFlexBenefit">
+                            Core &nbsp;
+                            <span class="circle">
+                                <span class="check"></span>
+                            </span>
+                        </label>
+                        <label class="form-check-label">
+                            <input 
+                              class="form-check-input" 
+                              type="radio"                         
+                              value="FLEX" 
+                              formControlName="tempCoreOrFlexBenefit">
+                            Flex
+                            <span class="circle">
+                                <span class="check"></span>
+                            </span>
+                        </label>
+                      </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="form-group">
+                    <label class="control-label">Comments</label>
+                    <textarea 
+                      class="form-control" 
+                      formControlName="tempComment"></textarea>
+                </div>
+            </div>
+        </div>
+    </ng-container>
+  </form>
+
+</div>

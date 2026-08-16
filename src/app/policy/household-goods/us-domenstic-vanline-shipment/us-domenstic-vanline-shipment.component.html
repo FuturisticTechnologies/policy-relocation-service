@@ -1,0 +1,269 @@
+<div class="card-body">
+  <form [formGroup]="formObj">
+    <div class="row" *ngIf="tabName">
+        <div class="col-md-4">
+            <div class="form-check">
+                <label class="form-check-label">
+                    <input 
+                        class="form-check-input"
+                        type="checkbox"
+                        formControlName="benefitNotAuthorized"
+                        (change)="benefitNotAuthorized_onChange()">
+                    Benefit not authorized
+                    <span class="form-check-sign">
+                        <span class="check"></span>
+                    </span>
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <ng-container *ngIf="!form.benefitNotAuthorized.value">
+    <div class="row">
+        <div class="col-md-4">
+            <div class="form-check">
+                <label class="form-check-label">
+                    <input 
+                    class="form-check-input" 
+                    type="checkbox"
+                    formControlName="usDomNoWeightCostCap">
+                    No Weight/Cost Cap
+                    <span class="form-check-sign">
+                        <span class="check"></span>
+                    </span>
+                </label>
+            </div>
+        </div>
+  </div>
+  <div class="row">
+      <div class="col-md-4" *ngIf="form.usDomNoWeightCostCap.value === false">
+          <div class="form-group">
+              <label class="control-label">Weight Cap in Pounds (if applicable)</label>
+              <input 
+                type="number" 
+                class="form-control"
+                formControlName="usDomWeightCapInPounds"
+                appDecimalNumber>
+          </div>
+      </div>
+      <div class="col-md-4" *ngIf="form.usDomNoWeightCostCap.value === false">
+          <div class="form-group">
+              <label class="control-label">Cost Cap in USD (if applicable)</label>
+              <input 
+                type="text" 
+                appDecimalNumber
+                class="form-control"
+                formControlName="usDomMaxAmount"
+                appDecimalNumber>
+          </div>
+      </div>
+  </div>
+  <div class="row">
+    <div class="col-md-4">
+        <div class="form-group required">
+            <label class="control-label">Number of Days in Temporary Storage (SIT)</label>
+            <input 
+              type="number" 
+              maxlength="10"                
+              class="form-control"
+              formControlName="usDomNoOfDaysInTempStorage"
+              appNumeric>
+              <div *ngIf="isNext && form.usDomNoOfDaysInTempStorage.errors" class="input-error">
+                  <div *ngIf="form.usDomNoOfDaysInTempStorage.errors.required">Field is required</div>
+              </div>
+        </div>
+    </div>
+  </div>
+  <div class="row">
+      <div class="col-md-8">
+          <div class="form-group">
+              <label class="control-label">Insurance Type</label>
+              <div class="form-check form-check-radio">
+                  <label class="form-check-label">
+                      <input 
+                        class="form-check-input" 
+                        type="radio" 
+                        name="insuranceType" 
+                        value="USVLINE" 
+                        formControlName="insuranceType">
+                      US Vanline Valuation Coverage &nbsp;
+                      <span class="circle">
+                          <span class="check"></span>
+                      </span>
+                  </label>
+                  <label class="form-check-label">
+                    <input 
+                        class="form-check-input" 
+                        type="radio" 
+                        name="insuranceType" 
+                        value="AI" 
+                        formControlName="insuranceType">
+                      Aires Insurance &nbsp;
+                      <span class="circle">
+                          <span class="check"></span>
+                      </span>
+                  </label>
+                  <label class="form-check-label">
+                    <input 
+                        class="form-check-input" 
+                        type="radio" 
+                        name="insuranceType" 
+                        value="OTHER" 
+                        formControlName="insuranceType">
+                      Other &nbsp;
+                      <span class="circle">
+                          <span class="check"></span>
+                      </span>
+                  </label>
+                </div>
+          </div>
+      </div>
+      <div class="col-md-4" *ngIf="form.insuranceType.value === 'OTHER'">
+        <div class="form-group">
+            <label class="control-label">Other Insurance Type</label>
+            <input 
+              type="text" 
+              class="form-control"
+              formControlName="insuranceTypeOther">
+        </div>
+    </div>   
+  </div>   
+
+  <div class="row">
+      <div class="col-md-3">
+          <div class="form-group required">
+              <label class="control-label">{{formLabel.GrossUp}}</label>
+              <div class="form-check form-check-radio">
+                  <label class="form-check-label">
+                      <input 
+                        class="form-check-input" 
+                        type="radio" 
+                        name="usDomGrossedUp" 
+                        value="Y" 
+                        formControlName="usDomGrossedUp">
+                      Yes &nbsp;
+                      <span class="circle">
+                          <span class="check"></span>
+                      </span>
+                  </label>
+                  <label class="form-check-label">
+                    <input 
+                        class="form-check-input" 
+                        type="radio" 
+                        name="usDomGrossedUp" 
+                        value="N" 
+                        formControlName="usDomGrossedUp">
+                      No &nbsp;
+                      <span class="circle">
+                          <span class="check"></span>
+                      </span>
+                  </label>
+                </div>
+                <div *ngIf="isNext && form.usDomGrossedUp.errors" class="input-error">
+                    <div *ngIf="form.usDomGrossedUp.errors.required">Field is required</div>
+                </div>
+          </div>
+      </div>
+      <div class="col-md-3">
+          <div class="form-group required">
+              <label class="control-label">Reimbursed By</label>
+              <div class="form-check form-check-radio">
+                  <label class="form-check-label" (change)="usDomPaidByOther_onChange()">
+                      <input 
+                        class="form-check-input" 
+                        type="radio" 
+                        name="usDomPaidBy" 
+                        value="AIRES" 
+                        formControlName="usDomPaidBy">
+                      Aires &nbsp;
+                      <span class="circle">
+                          <span class="check"></span>
+                      </span>
+                  </label>
+                  <label class="form-check-label" (change)="usDomPaidByOther_onChange()">
+                    <input 
+                    class="form-check-input" 
+                    type="radio" 
+                    name="usDomPaidBy" 
+                    value="CLIENT" 
+                    formControlName="usDomPaidBy">
+                      Client &nbsp;
+                      <span class="circle">
+                          <span class="check"></span>
+                      </span>
+                  </label>
+                  <label class="form-check-label" (change)="usDomPaidByOther_onChange()">
+                    <input
+                        class="form-check-input"
+                        type="radio"
+                        formControlName="usDomPaidBy"
+                        value="OTHER">Other
+                    <span class="circle">
+                        <span class="check"></span>
+                    </span>
+                </label>
+                </div>
+                <div *ngIf="isNext && form.usDomPaidBy.errors" class="input-error">
+                    <div *ngIf="form.usDomPaidBy.errors.required">Field is required</div>
+                </div>
+          </div>
+      </div>
+      <div class="col-md-4" *ngIf="form.usDomPaidBy.value=='OTHER'">
+        <div class="form-group required">
+            <label class="control-label">{{reimbursedByOtherLabel}}</label>
+            <input
+                type="text"
+                class="form-control"
+                formControlName="usDomPaidByOther"
+                (blur)="checkEmptyString('usDomPaidByOther')">
+                <div *ngIf="isNext && form.usDomPaidByOther.errors && form.usDomPaidBy.value=='OTHER'" class="input-error">
+                    <div *ngIf="form.usDomPaidByOther.errors.required">Field is required</div>
+                </div>
+        </div>
+      </div>
+      <div class="col-md-3" *ngIf="form.showCoreFlexField.value">
+          <div class="form-group required">
+              <label class="control-label">Core or Flex Benefit</label>
+              <div class="form-check form-check-radio">
+                  <label class="form-check-label">
+                      <input 
+                        class="form-check-input" 
+                        type="radio" 
+                        name="usDomCoreOrFlexBenefit" 
+                        value="CORE" 
+                        formControlName="usDomCoreOrFlexBenefit">
+                      Core &nbsp;
+                      <span class="circle">
+                          <span class="check"></span>
+                      </span>
+                  </label>
+                  <label class="form-check-label">
+                    <input 
+                        class="form-check-input" 
+                        type="radio" 
+                        name="usDomCoreOrFlexBenefit" 
+                        value="FLEX" 
+                        formControlName="usDomCoreOrFlexBenefit">
+                      Flex
+                      <span class="circle">
+                          <span class="check"></span>
+                      </span>
+                  </label>
+                  <div *ngIf="isNext && form.usDomCoreOrFlexBenefit.errors" class="input-error">
+                    <div *ngIf="form.usDomCoreOrFlexBenefit.errors.required">Field is required</div>
+                </div>
+                </div>
+          </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="form-group">
+            <label class="control-label">Comments</label>
+            <textarea class="form-control" formControlName="usDomComment"></textarea>
+        </div>
+    </div>
+  </div>
+  
+  </ng-container>
+  </form>
+</div>

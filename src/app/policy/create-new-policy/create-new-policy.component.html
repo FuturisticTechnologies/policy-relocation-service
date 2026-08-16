@@ -1,0 +1,112 @@
+<div class="main-content" style="padding-top: 30px;">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-header card-header-info pcard-header">
+                        <h4 class="mylo-card-title"> Add New Policy Form </h4>
+                    </div>
+                    <div class="card-body">
+                        <form>
+
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="form-group required">
+                                        <label class="control-label">Client ID</label>
+                                        <ng-select 
+                                            [items]="client$| async" 
+                                            bindLabel="companyName"                                                                                     
+                                            [trackByFn]="trackByFn"
+                                            [minTermLength]="3" 
+                                            [loading]="clientLoading"
+                                            typeToSearchText="Please enter 3 or more digits to search"
+                                            [typeahead]="clientInput$"                                            
+                                            (change)="onChange($event)"
+                                            >
+                                            
+                                            <ng-template ng-option-tmp let-item="item" let-index="index" let-search="searchTerm">                                               
+                                                
+                                                <span>{{item.companyName}} (# {{item.companyId}})</span>
+                                            </ng-template>
+                                        </ng-select>
+                                    </div>
+                                </div>                             
+                            </div>
+
+                            <div class="row" *ngIf="showPolicy">
+                                <div class="col-md-4">
+                                    <div class="form-group required">
+                                        <label class="control-label">Policy Name</label>
+                                        <ng-select [items]="policyList"  bindLabel="bindName" bindValue="corporationPolicyId" (change)="onPolicyChange($event)">
+                                            <ng-template ng-option-tmp let-item="item" let-index="index" let-search="searchTerm">                                            
+                                               
+                                                <span>{{item.policyDescription}} (# {{item.corporationPolicyId}})</span>
+                                            </ng-template>
+                                        </ng-select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row" *ngIf="showPolicy">
+                                <div class="col-md-12">
+                                    <p class="card-category">Looking for a policy not on this list? The policy either has an associated policy form (and can be accessed using "View/Edit Policy Forms"), or the policy has been end-dated in IRIS Corporation and does not have an associated form.</p>
+                                  </div>
+                            </div>
+
+                            <div class="row" *ngIf="showSavedPolicy">
+                                <div class="col-md-12">
+                                    <div class="form-group">
+                                        
+                                        <div class="container-fluid card">
+                                            <div class="row">
+                                                <h5 class="control-label ml-2 mt-2"><strong>Selected policy alrerady saved</strong></h5>
+                                            </div>
+                                            <div class="row card-body">
+                                                <div class="col col-5" >
+                                                    <a style="cursor: pointer;" (click)="viewPolicy(savedPolicyGeneralInfo.corporationPolicyId)" >
+                                                        <strong><h5 class="text-info">{{savedPolicyGeneralInfo.policyName}}</h5></strong>
+                                                    </a>
+                                                    <h6 class="text-secondary">{{savedPolicyGeneralInfo.clientName}} ({{savedPolicyGeneralInfo.clientId}})</h6>
+                                                </div>
+                
+                                                <div class="col col-5" style="font-size: 13px;" >
+                                                    <span class="text-secondary">
+                                                        <strong>Policy Type:</strong> {{savedPolicyGeneralInfo.policyType}}<br>
+                                                        <strong>Effective Dates:</strong> {{savedPolicyGeneralInfo.policyEffectiveDate | date:'mediumDate'}} - {{savedPolicyGeneralInfo.policyEndDate | date:'mediumDate'}}<br>
+                                                        <strong>Employee Type:</strong> {{savedPolicyGeneralInfo.employeeType}}<br>
+                                                        <strong>Homeowner Type:</strong> {{savedPolicyGeneralInfo.homeOwnerType}}
+                                                    </span>
+                                                </div>
+                
+                                                <div class="col col-2 mt-3 d-flex justify-content-center align-content-between">
+                                                    <div class="row">
+                                                        <a class="text-info" style="cursor: pointer;" (click)="viewPolicy(savedPolicyGeneralInfo.corporationPolicyId)" data-toggle="tooltip" data-placement="top" title="Edit">
+                                                            <i class="material-icons mr-1">edit</i>
+                                                        </a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row" *ngIf="showNext">
+                                <div class="col-md-12">
+                                    <div class="form-group">
+                                        <button mat-raised-button type="button" class="btn btn-info btn-next" (click)="next()" >NEXT</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="clearfix"></div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+</div>

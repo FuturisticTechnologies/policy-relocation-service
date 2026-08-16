@@ -1,0 +1,234 @@
+<div class="card-body">
+<form [formGroup]="formObj">
+    <div class="row" *ngIf="tabName">
+        <div class="col-md-4">
+            <div class="form-check">
+                <label class="form-check-label">
+                    <input 
+                        class="form-check-input"
+                        type="checkbox"
+                        formControlName="benefitNotAuthorized"
+                        (change)="benefitNotAuthorized_onChange()">
+                    Benefit not authorized
+                    <span class="form-check-sign">
+                        <span class="check"></span>
+                    </span>
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <ng-container *ngIf="!form.benefitNotAuthorized.value">
+    <div class="row">
+        <div class="col-md-4">
+            <div class="form-group required">
+                <label class="control-label">Calculation Method</label>
+                <ng-select [items]="calculationMethodList"
+                    #select
+                    bindLabel="name"
+                    bindValue="value"
+                    placeholder=""
+                    formControlName="homeCalculationMethod"
+                    [clearable]="true" 
+                    [searchable]="true"
+                    (change)="homeCalculationMethodOther_onChange()">
+                </ng-select>
+                <div *ngIf="isNext && form.homeCalculationMethod.errors" class="input-error">
+                    <div *ngIf="form.homeCalculationMethod.errors.required">Field is required</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4" *ngIf="form.homeCalculationMethod.value=='OTHER'">
+            <div class="form-group">
+                <label class="control-label">Other Calculation Method</label>
+                <input
+                    type="text"
+                    class="form-control"
+                    formControlName="homeCalculationMethodOther">
+                    <div *ngIf="isNext && form.homeCalculationMethodOther.errors && form.homeCalculationMethod.value=='OTHER'" class="input-error">
+                        <div *ngIf="form.homeCalculationMethodOther.errors.required">Field is required</div>
+                    </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-4">
+            <div class="form-group">
+                <label class="control-label">Max. Amount (if applicable)</label>
+                <input
+                    type="text" 
+                    appDecimalNumber
+                    class="form-control"
+                    formControlName="homeMaxAmount">
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="form-group">
+                <label class="control-label">Currency</label>
+                <ng-select [items]="currencyTypeList"
+                    #select
+                    bindLabel="name"
+                    bindValue="value"
+                    placeholder="Currency"
+                    formControlName="homeCurrency"
+                    [clearable]="true" 
+                    [searchable]="true">
+                </ng-select>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-4">
+            <div class="form-group">
+                <label class="control-label">Frequency</label>
+                <ng-select [items]="frequencyTypeList"
+                    #select
+                    bindLabel="name"
+                    bindValue="value"
+                    placeholder=""
+                    formControlName="homeFrequency"
+                    [clearable]="true" 
+                    [searchable]="true"
+                    (change)="homeFrequencyOther_onChange()">
+                </ng-select>
+            </div>
+        </div>
+        <div class="col-md-4" *ngIf="form.homeFrequency.value=='OTHER'">
+            <div class="form-group">
+                <label class="control-label">Other Frequency</label>
+                <input
+                    type="text"
+                    class="form-control"
+                    formControlName="homeFrequencyOther">
+                    <div *ngIf="isNext && form.homeFrequencyOther.errors && form.homeFrequency.value=='OTHER'" class="input-error">
+                        <div *ngIf="form.homeFrequencyOther.errors.required">Field is required</div>
+                    </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-4">
+            <div class="form-group required">
+                <label class="control-label">{{formLabel.GrossUp}}</label>
+                <div class="form-check form-check-radio">
+                    <label class="form-check-label">
+                        <input
+                            class="form-check-input"
+                            type="radio"
+                            formControlName="homeGrossedUp"
+                            value="Y">Yes &nbsp;
+                        <span class="circle">
+                            <span class="check"></span>
+                        </span>
+                    </label>
+                    <label class="form-check-label">
+                        <input
+                            class="form-check-input"
+                            type="radio"
+                            formControlName="homeGrossedUp"
+                            value="N">No &nbsp;
+                        <span class="circle">
+                            <span class="check"></span>
+                        </span>
+                    </label>
+                    <div *ngIf="isNext && form.homeGrossedUp.errors" class="input-error">
+                        <div *ngIf="form.homeGrossedUp.errors.required">Field is required</div>
+                    </div>
+                  </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="form-group required">
+                <label class="control-label">Reimbursed By</label>
+                <div class="form-check form-check-radio">
+                    <label class="form-check-label" (change)="homePaidByOther_onChange()">
+                        <input
+                            class="form-check-input"
+                            type="radio"
+                            formControlName="homePaidBy"
+                            value="AIRES">Aires &nbsp;
+                        <span class="circle">
+                            <span class="check"></span>
+                        </span>
+                    </label>
+                    <label class="form-check-label" (change)="homePaidByOther_onChange()">
+                        <input
+                            class="form-check-input"
+                            type="radio"
+                            formControlName="homePaidBy"
+                            value="CLIENT">Client &nbsp;
+                        <span class="circle">
+                            <span class="check"></span>
+                        </span>
+                    </label>
+                    <label class="form-check-label" (change)="homePaidByOther_onChange()">
+                        <input
+                            class="form-check-input"
+                            type="radio"
+                            formControlName="homePaidBy"
+                            value="OTHER">Other
+                        <span class="circle">
+                            <span class="check"></span>
+                        </span>
+                    </label>
+                    <div *ngIf="isNext && form.homePaidBy.errors" class="input-error">
+                        <div *ngIf="form.homePaidBy.errors.required">Field is required</div>
+                    </div>
+                  </div>
+            </div>
+        </div>
+        <div class="col-md-4" *ngIf="form.homePaidBy.value=='OTHER'">
+            <div class="form-group required">
+                <label class="control-label">{{reimbursedByOtherLabel}}</label>
+                <input
+                    type="text"
+                    class="form-control"
+                    formControlName="homePaidByOther"
+                    (blur)="checkEmptyString('homePaidByOther')">
+                    <div *ngIf="isNext && form.homePaidByOther.errors && form.homePaidBy.value=='OTHER'" class="input-error">
+                        <div *ngIf="form.homePaidByOther.errors.required">Field is required</div>
+                    </div>
+            </div>
+        </div>
+        <div class="col-md-4" *ngIf="form.showCoreFlexField.value">
+            <div class="form-group required">
+                <label class="control-label">Core or Flex Benefit</label>
+                <div class="form-check form-check-radio">
+                    <label class="form-check-label">
+                        <input
+                            class="form-check-input"
+                            type="radio"
+                            formControlName="homeCoreOrFlexBenefit"
+                            value="CORE">Core &nbsp;
+                        <span class="circle">
+                            <span class="check"></span>
+                        </span>
+                    </label>
+                    <label class="form-check-label">
+                        <input
+                            class="form-check-input"
+                            type="radio"
+                            formControlName="homeCoreOrFlexBenefit"
+                            value="FLEX">Flex
+                        <span class="circle">
+                            <span class="check"></span>
+                        </span>
+                    </label>
+                    <div *ngIf="isNext && form.homeCoreOrFlexBenefit.errors" class="input-error">
+                        <div *ngIf="form.homeCoreOrFlexBenefit.errors.required">Field is required</div>
+                    </div>
+                  </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="form-group">
+                <label class="control-label">Comments</label>
+                <textarea
+                    class="form-control"
+                    formControlName="homeComment"></textarea>
+            </div>
+        </div>
+    </div>
+    </ng-container>
+</form>
+</div>

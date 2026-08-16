@@ -1,0 +1,53 @@
+<div class="card mt-0" mat-dialog-content>
+    <div class="alert alert-info alert-with-icon" data-notify="container" style="margin-top: 0px; padding: 10px 15px;">
+        <span data-notify="message" style="max-width: 100%; font-weight: 400; font-size: 1.0625rem;" class="w-100">
+          Policy Clone: {{data.rowPolicyName}} (# {{ data.fromCorporationPolicyId}})
+          <a style="cursor: pointer; float: right" class="" (click)="dialogRef.close()">
+            <i class="material-icons mr-1" style="color:white;">close</i>
+          </a>
+        </span>
+      </div>
+  <div class="card-body">
+      <form [formGroup]="formObj">
+          <div class="row">
+              <div class="col-md-6">
+                  <div>
+                      <label class="control-label">Client ID: </label>
+                      <p>{{data.clientName}} &nbsp;<strong>({{data.clientId}})</strong></p>
+                  </div>
+              </div>
+          </div>
+
+          <div class="row">
+              <div class="col-md-8">
+                  <div class="form-group required">
+                      <label class="control-label">Policy Name</label>
+                      <ng-select 
+                        [items]="policyList"  
+                        bindLabel="bindName" 
+                        bindValue="corporationPolicyId"
+                        formControlName="toCorporationPolicyId"
+                        (change)="onPolicyChange($event)">
+                        <ng-template ng-option-tmp let-item="item" let-index="index" let-search="searchTerm">                                            
+                           
+                            <span>{{item.policyDescription}} (# {{item.corporationPolicyId}})</span>
+                        </ng-template>
+                    </ng-select>
+                  </div>
+                  <div *ngIf="isNext && form.toCorporationPolicyId.errors" class="input-error">
+                    <div *ngIf="form.toCorporationPolicyId.errors.required">Field is required</div>
+                </div>
+              </div>
+          </div>
+
+          <!-- <div class="container"> -->
+            <div class="row">
+              <div class="col text-center col-md-12">
+                <button type="button" class="btn btn-info btn-next" mat-button style="margin-right: 20px;" (click)="continue()">Continue</button>
+                <button type="button" class="btn btn-info btn-back" mat-button (click)="dialogRef.close()">Cancel</button>
+              </div>
+            </div>
+          <!-- </div> -->
+      </form>
+  </div>
+</div>

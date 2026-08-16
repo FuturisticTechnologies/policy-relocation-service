@@ -1,0 +1,11 @@
+{
+    "/api/*": {        
+        "target": "http://10.131.164.60:8088",
+        "secure": false,
+        "changeOrigin": true,
+        "logLevel": "debug",
+        "pathRewrite": {
+            "^/api": ""
+          }
+    }
+}

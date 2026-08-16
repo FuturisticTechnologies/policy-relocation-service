@@ -1,0 +1,8 @@
+<svg width="220" height="150" viewBox="0 0 220 150" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="110" cy="55" r="52" fill="#f2a65a"/>
+  <text x="110" y="76" font-family="Georgia, 'Times New Roman', serif" font-size="64"
+        font-weight="700" fill="#22355B" text-anchor="middle">R</text>
+
+  <text x="110" y="135" font-family="Arial, Helvetica, sans-serif" font-size="34"
+        font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="0.3">Relocation</text>
+</svg>

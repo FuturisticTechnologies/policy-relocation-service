@@ -1,0 +1,175 @@
+<div class="card-body">
+    <form [formGroup]="formObj">
+    <div class="row" *ngIf="tabName">
+        <div class="col-md-12">
+            <div class="form-check">
+                <label class="form-check-label">
+                    <input 
+                        class="form-check-input"
+                        type="checkbox"
+                        formControlName="benefitNotAuthorized"
+                        (change)="benefitNotAuthorized_onChange()">
+                    Benefit not authorized
+                    <span class="form-check-sign">
+                        <span class="check"></span>
+                    </span>
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <ng-container *ngIf="!form.benefitNotAuthorized.value">
+      <div class="row">
+        <div class="col-md-4">
+            <div class="form-group required">
+                <label class="control-label">Duration (Days)</label>
+                <input 
+                  type="number" 
+                  maxlength="10"                  
+                  class="form-control" 
+                  formControlName="areaTourNumberOfDays"
+                  appNumeric>
+                <div *ngIf="isNext && form.areaTourNumberOfDays.errors" class="input-error">
+                    <div *ngIf="form.areaTourNumberOfDays.errors.required">Field is required</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="form-group required">
+                <label class="control-label">{{formLabel.GrossUp}}</label>
+                <div class="form-check form-check-radio">
+                    <label class="form-check-label">
+                        <input 
+                          class="form-check-input" 
+                          type="radio" 
+                          value="Y" 
+                          formControlName="areaTourGrossedUp">
+                        Yes &nbsp;
+                        <span class="circle">
+                            <span class="check"></span>
+                        </span>
+                    </label>
+                    <label class="form-check-label">
+                        <input 
+                          class="form-check-input" 
+                          type="radio" 
+                          value="N" 
+                          formControlName="areaTourGrossedUp">
+                        No &nbsp;
+                        <span class="circle">
+                            <span class="check"></span>
+                        </span>
+                    </label>
+                  </div>
+                  <div *ngIf="isNext && form.areaTourGrossedUp.errors" class="input-error">
+                    <div *ngIf="form.areaTourGrossedUp.errors.required">Field is required</div>
+                  </div>
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+            <div class="form-group required" *ngIf="form.showCoreFlexField.value">
+                <label class="control-label">Core or Flex Benefit</label>
+                <div class="form-check form-check-radio">
+                    <label class="form-check-label">
+                        <input 
+                          class="form-check-input" 
+                          type="radio" 
+                          value="CORE" 
+                          formControlName="areaTourCoreOrFlexBenefit">
+                        Core &nbsp;
+                        <span class="circle">
+                            <span class="check"></span>
+                        </span>
+                    </label>
+                    <label class="form-check-label">
+                        <input 
+                          class="form-check-input" 
+                          type="radio" 
+                          value="FLEX" 
+                          formControlName="areaTourCoreOrFlexBenefit">
+                        Flex
+                        <span class="circle">
+                            <span class="check"></span>
+                        </span>
+                    </label>
+                    <div *ngIf="isNext && form.areaTourCoreOrFlexBenefit.errors" class="input-error">
+                        <div *ngIf="form.areaTourCoreOrFlexBenefit.errors.required">Field is required</div>
+                      </div>
+                  </div>
+            </div>
+        </div>
+        </div>
+
+
+    <div class="row">
+        <div class="col-md-4">
+            <div class="form-group required">
+                <label class="control-label">Reimbursed By</label>
+                <div class="form-check form-check-radio">
+                    <label class="form-check-label" (change)="areaTourPaidByOther_onChange()">
+                        <input 
+                          class="form-check-input" 
+                          type="radio" 
+                          value="AIRES" 
+                          formControlName="areaTourPaidBy">
+                        Aires &nbsp;
+                        <span class="circle">
+                            <span class="check"></span>
+                        </span>
+                    </label>
+                    <label class="form-check-label" (change)="areaTourPaidByOther_onChange()">
+                        <input 
+                          class="form-check-input" 
+                          type="radio" 
+                          value="CLIENT" 
+                          formControlName="areaTourPaidBy">
+                        Client &nbsp;
+                        <span class="circle">
+                            <span class="check"></span>
+                        </span>
+                    </label>
+                    <label class="form-check-label" (change)="areaTourPaidByOther_onChange()">
+                      <input
+                          class="form-check-input"
+                          type="radio"
+                          formControlName="areaTourPaidBy"
+                          value="OTHER">Other
+                      <span class="circle">
+                          <span class="check"></span>
+                      </span>
+                  </label>
+                  </div>
+                  <div *ngIf="isNext && form.areaTourPaidBy.errors" class="input-error">
+                    <div *ngIf="form.areaTourPaidBy.errors.required">Field is required</div>
+                  </div>
+            </div>
+        </div>
+        <div class="col-md-4" *ngIf="form.areaTourPaidBy.value=='OTHER'">
+            <div class="form-group required">
+                <label class="control-label">{{reimbursedByOtherLabel}}</label>
+                <input
+                    type="text"
+                    class="form-control"
+                    formControlName="areaTourPaidByOther"
+                    (blur)="checkEmptyString('areaTourPaidByOther')">
+                    <div *ngIf="isNext && form.areaTourPaidByOther.errors && form.areaTourPaidBy.value=='OTHER'" class="input-error">
+                        <div *ngIf="form.areaTourPaidByOther.errors.required">Field is required</div>
+                    </div>
+            </div>
+          </div>
+        <div class="col-md-4">
+            <div class="form-group">
+                <label class="control-label">Comments</label>
+                <textarea 
+                  class="form-control" 
+                  formControlName="areaTourComment"></textarea>
+            </div>
+        </div>
+    </div>
+
+    </ng-container>
+    </form>
+  </div>

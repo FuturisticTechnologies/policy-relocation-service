@@ -1,0 +1,121 @@
+<div class="card-body">
+    <form [formGroup]="formObj">
+        <div class="row" *ngIf="tabName">
+            <div class="col-md-4">
+                <div class="form-check">
+                    <label class="form-check-label">
+                        <input 
+                            class="form-check-input"
+                            type="checkbox"
+                            formControlName="benefitNotAuthorized"
+                            (change)="benefitNotAuthorized_onChange()">
+                        Benefit not authorized
+                        <span class="form-check-sign">
+                            <span class="check"></span>
+                        </span>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <ng-container *ngIf="!form.benefitNotAuthorized.value">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="form-group">
+                        <label class="control-label">Enter the property management benefits information:</label>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="form-group required">
+                      <label for="txtDuration" class="control-label">Calculation Method</label>
+                      <ng-select [items]="pmCalculationMethodList"
+                          #select
+                          bindLabel="name"
+                          bindValue="value"
+                          placeholder="Please Select"
+                          formControlName="calculationMethod"
+                          [clearable]="true" 
+                          [searchable]="false">
+                      </ng-select>
+                    </div>
+                    <div *ngIf="isNext && form.calculationMethod.errors" class="input-error">
+                      <div *ngIf="form.calculationMethod.errors.required">Field is required</div>
+                  </div>
+                </div>
+      
+                <div class="col-md-4" *ngIf="form.calculationMethod.value=='OTHER'">
+                  <div class="form-group">
+                  <label class="control-label">Other Calculation Method</label>
+                  <input
+                      class="form-control"
+                      type="text"
+                      formControlName="calculationMethodOther">
+                      <div *ngIf="isNext && form.calculationMethodOther.errors && form.calculationMethodOther.value=='OTHER'" class="input-error">
+                          <div *ngIf="form.calculationMethodOther.errors.required">Field is required</div>
+                      </div>
+                  </div>
+              </div>
+            </div>
+      
+           <div class="row"> 
+              <div class="col-md-4">
+                  <div class="form-group">
+                      <label class="control-label">Max. Amount (if applicable)</label>
+                      <input
+                          class="form-control"
+                          type="text" 
+                          appDecimalNumber
+                          formControlName="maxAmount">
+                  </div>
+              </div>
+              <div class="col-md-4">
+                  <div class="form-group">
+                      <label class="control-label">Currency</label>
+                      <ng-select [items]="currencyList"
+                          #select
+                          bindLabel="name"
+                          bindValue="value"
+                          placeholder="Please Select"
+                          formControlName="currency"
+                          [clearable]="true" 
+                          [searchable]="false">
+                      </ng-select>
+                  </div>
+              </div> 
+          </div>
+          
+          <div class="row">
+              <div class="col-md-4">
+                  <div class="form-group">
+                      <label class="control-label">Frequency</label>
+                      <ng-select [items]="frequencyTypeList"
+                          #select
+                          bindLabel="name"
+                          bindValue="value"
+                          placeholder=""
+                          formControlName="frequency"
+                          [clearable]="true" 
+                          [searchable]="false">
+                      </ng-select>
+                  </div>
+              </div>
+              <div class="col-md-4" *ngIf="form.frequency.value=='OTHER'">
+                  <div class="form-group">
+                  <label class="control-label">Frequency Other</label>
+                  <input
+                      class="form-control"
+                      type="text"
+                      formControlName="frequencyOther">
+                      <div *ngIf="isNext && form.frequencyOther.errors && form.frequency.value=='OTHER'" class="input-error">
+                          <div *ngIf="form.frequencyOther.errors.required">Field is required</div>
+                      </div>
+                  </div>
+              </div>                              
+          </div>  
+          <div class="clearfix"></div>
+        </ng-container>      
+  </form>
+</div>
+  

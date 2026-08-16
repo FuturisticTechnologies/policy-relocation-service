@@ -1,0 +1,58 @@
+<form [formGroup]="formObj">
+<div class="container">
+    <div class="row" style="margin-bottom: -20px;">
+        <div class="col-md-6 offset-md-6">
+            <div class="pull-right">
+                <p class="dotheading">{{pageIndex + 1}} of {{dotNavigationData.length}}</p>
+            </div>
+        </div>
+    </div>
+    <div class="row" style="margin-bottom: -10px;">
+        <div class="col-md-6">
+            <h4 class="benefit-heading">
+                {{commonHeading}}
+            </h4>
+        </div>
+        <div class="col-md-6 ">
+            <div class="pull-right">
+                <span *ngFor="let data of dotNavigationData; let ind = index">
+                    <a [routerLink]="['/policy/coreflex/edit/' + data.benefitCode]" [queryParams] = "{id: data.policyid, bid: data.bid, sbid:data.subBenefitId}"  [matTooltip]="data.benefitDesc" class="dot"
+                        [ngClass]="{'dotActive': ind <= pageIndex}"></a>
+                </span>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6">
+            <div class="pull-left" style="margin-top: 15px;">
+                <div class="rect" id="core" [ngClass]="selectedBenefit == 'core' ? 'rectActive' : ''" (click)="selectService('core')">Core</div>
+                <div class="rect" id="flex" [ngClass]="selectedBenefit == 'flex' ? 'rectActive' : ''" (click)="selectService('flex')">Flex</div>
+                <div class="rect" id="both" [ngClass]="selectedBenefit == 'both' ? 'rectActive' : ''" (click)="selectService('both')">Both</div>
+            </div>
+        </div>
+        <!-- <div class="col-md-6">
+            <div>
+                <button type="button" class="pull-right btn btn-outline-primary flexButton" (click)="next()">Next
+                    Category</button>
+                <button type="button" class="pull-right btn btn-outline-primary flexButton" (click)="back()">Prev
+                    Category</button>
+            </div>
+        </div> -->
+    </div>
+    <div class="row benefitbox" *ngIf="selectedBenefit == 'flex' || (selectedBenefit == 'both' && TabIndex==1)">
+        <div class="col-md-12">
+            <p class="font-weight-bold">Set point for benefit in the <span>{{commonHeading}} </span>category </p>
+            <p class="benefitText">Point Value</p>
+                <input type="number" maxlength="6" formControlName="flexPoints" (blur)="flexPointsChange('flexPoints')"
+                    class="flexPointInput form-control Pform-input" name="flexPoints">
+                <span class="flexPoint">Pts.</span>
+                <div *ngIf="isNext && formObj.controls['flexPoints'].errors" class="input-error">
+                    <div *ngIf="formObj.controls['flexPoints'].errors.required">Field is required</div>
+                    <div *ngIf="formObj.controls['flexPoints'].errors.min || formObj.controls['flexPoints'].errors.max">
+                        Field value must be between 0.5 and 999.5
+                    </div>
+                </div>
+        </div>
+    </div>
+</div>
+</form>

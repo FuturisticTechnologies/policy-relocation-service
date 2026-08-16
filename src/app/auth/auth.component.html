@@ -1,0 +1,60 @@
+<div class="container-fluid" id="container" style="position:fixed; width:100%;top:0;bottom:0">
+	<div class="row">
+		<div class="col-sm-12 col-md-6 logos-section-wrapper">
+			<div class="logoimg"><img src="assets/img/relocation-services-login-logo.svg" class="logo"></div>
+			<div class="logotext"><h1>Relocation Services</h1></div>
+		</div>
+		
+		<div class="col-sm-12 col-md-6 login-section-wrapper">
+			<div class="col-sm-9 col-md-7 px-0" >
+				<form #loginForm="ngForm" (ngSubmit)="onLogin(loginForm)" name="login" method="post">
+					<fieldset class="RXLoginSection" style="border: none;">
+						
+						<div style="text-align:center">
+							<output class="RXBiggerTextMuted">Sign in</output>
+							
+							<!-- <div th:if="${param.error}" class="RXErrorText" style="margin-top:10px">
+								Invalid username and password.
+							</div>
+							<div th:if="${param.logout}" class="RXSuccessText" style="margin-top:10px">
+								You have been logged out.
+							</div> -->
+							
+							<input type="text" id="username"
+								   class="RXLoginText" 
+								   name="username" placeholder="Username" ngModel required/>
+							<br/>
+							<input type="password" id="password" 
+								   name="password" placeholder="Password"
+								   class="RXLoginText" ngModel required/>
+							
+							<div class="form-actions"> 
+								<button type="submit" class="button_link"  [disabled]="!loginForm.valid"> Login</button>
+							</div>
+						</div>
+					</fieldset>
+						<!--div>
+							<span id="logincolorbar" >
+								<img id="j_idt4" style="width: 350px; height: 4px;" src="https://relonetapp.aires.com/mobilityx/resources/images/AiresColorBars.png">
+							</span>
+						</div-->
+					
+				</form>
+			</div>
+		
+		</div>
+		
+	</div>
+</div>
+
+
+
+
+
+
+
+
+
+
+	
+

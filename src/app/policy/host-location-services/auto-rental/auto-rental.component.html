@@ -1,0 +1,191 @@
+<div class="card-body">
+    <form [formGroup]="formObj">
+    <div class="row" *ngIf="tabName">
+        <div class="col-md-12">
+            <div class="form-check">
+                <label class="form-check-label">
+                    <input 
+                        class="form-check-input"
+                        type="checkbox"
+                        formControlName="benefitNotAuthorized"
+                        (change)="benefitNotAuthorized_onChange()">
+                    Benefit not authorized
+                    <span class="form-check-sign">
+                        <span class="check"></span>
+                    </span>
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <ng-container *ngIf="!form.benefitNotAuthorized.value">
+    <div class="row">
+        <div class="col-md-4">
+            <div class="form-group">
+                <label class="control-label">Car Type</label>
+                <ng-select [items]="carTypeList"
+                    #select
+                    bindLabel="name"
+                    bindValue="value"
+                    placeholder="Please Select"
+                    formControlName="carType"
+                    [clearable]="true" 
+                    [searchable]="false"
+                    (change)="carTypeOther_onChange()">
+                </ng-select>
+                <div *ngIf="isNext && form.carType.errors" class="input-error">
+                    <div *ngIf="form.carType.errors.required">Field is required</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4" *ngIf="form.carType.value=='OTHER'">
+            <div class="form-group">
+                <label class="control-label">Car Type Other</label>
+                <input 
+                    type="text" 
+                    value="" 
+                    placeholder="" 
+                    class="form-control" 
+                    formControlName="carTypeOther" />
+                <div *ngIf="isNext && form.carTypeOther.errors" class="input-error">
+                    <div *ngIf="form.carTypeOther.errors.required">Field is required</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="form-group required">
+                <label class="control-label">{{formLabel.GrossUp}}</label>
+                <div class="form-check form-check-radio">
+                    <label class="form-check-label">
+                        <input 
+                          class="form-check-input" 
+                          type="radio" 
+                          value="Y" 
+                          formControlName="autoRentalAssignGrossedUp">
+                        Yes &nbsp;
+                        <span class="circle">
+                            <span class="check"></span>
+                        </span>
+                    </label>
+                    <label class="form-check-label">
+                        <input 
+                          class="form-check-input" 
+                          type="radio" 
+                          value="N" 
+                          formControlName="autoRentalAssignGrossedUp">
+                        No &nbsp;
+                        <span class="circle">
+                            <span class="check"></span>
+                        </span>
+                    </label>
+                  </div>
+                  <div *ngIf="isNext && form.autoRentalAssignGrossedUp.errors" class="input-error">
+                    <div *ngIf="form.autoRentalAssignGrossedUp.errors.required">Field is required</div>
+                  </div>
+            </div>
+        </div>
+
+    </div>
+    <div class="row">     
+        <div class="col-md-4">
+            <div class="form-group required">
+                <label class="control-label">Reimbursed By</label>
+                <div class="form-check form-check-radio">
+                    <label class="form-check-label" (change)="autoRentalAssignPaidByOther_onChange()">
+                        <input 
+                          class="form-check-input" 
+                          type="radio" 
+                          value="AIRES" 
+                          formControlName="autoRentalAssignPaidBy">
+                        Aires &nbsp;
+                        <span class="circle">
+                            <span class="check"></span>
+                        </span>
+                    </label>
+                    <label class="form-check-label" (change)="autoRentalAssignPaidByOther_onChange()">
+                        <input 
+                          class="form-check-input" 
+                          type="radio" 
+                          value="CLIENT" 
+                          formControlName="autoRentalAssignPaidBy">
+                        Client &nbsp;
+                        <span class="circle">
+                            <span class="check"></span>
+                        </span>
+                    </label>
+                    <label class="form-check-label" (change)="autoRentalAssignPaidByOther_onChange()">
+                        <input
+                            class="form-check-input"
+                            type="radio"
+                            formControlName="autoRentalAssignPaidBy"
+                            value="OTHER">Other
+                        <span class="circle">
+                            <span class="check"></span>
+                        </span>
+                    </label>
+                  </div>
+                  <div *ngIf="isNext && form.autoRentalAssignPaidBy.errors" class="input-error">
+                    <div *ngIf="form.autoRentalAssignPaidBy.errors.required">Field is required</div>
+                  </div>
+            </div>
+        </div>
+        <div class="col-md-4" *ngIf="form.autoRentalAssignPaidBy.value=='OTHER'">
+            <div class="form-group required">
+                <label class="control-label">{{reimbursedByOtherLabel}}</label>
+                <input
+                    type="text"
+                    class="form-control"
+                    formControlName="autoRentalAssignPaidByOther"
+                    (blur)="checkEmptyString('autoRentalAssignPaidByOther')">
+                    <div *ngIf="isNext && form.autoRentalAssignPaidByOther.errors && form.autoRentalAssignPaidBy.value=='OTHER'" class="input-error">
+                        <div *ngIf="form.autoRentalAssignPaidByOther.errors.required">Field is required</div>
+                    </div>
+            </div>
+          </div>
+        <div class="col-md-4">
+            <div class="form-group">
+                <label class="control-label">Comments</label>
+                <textarea 
+                  class="form-control" 
+                  formControlName="autoRentalAssignComment"></textarea>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-4">
+            <div class="form-group required" *ngIf="form.showCoreFlexField.value">
+                <label class="control-label">Core or Flex Benefit</label>
+                <div class="form-check form-check-radio">
+                    <label class="form-check-label">
+                        <input 
+                          class="form-check-input" 
+                          type="radio" 
+                          value="CORE" 
+                          formControlName="autoRentalAssignCoreOrFlexBenefit">
+                        Core &nbsp;
+                        <span class="circle">
+                            <span class="check"></span>
+                        </span>
+                    </label>
+                    <label class="form-check-label">
+                        <input 
+                          class="form-check-input" 
+                          type="radio" 
+                          value="FLEX" 
+                          formControlName="autoRentalAssignCoreOrFlexBenefit">
+                        Flex
+                        <span class="circle">
+                            <span class="check"></span>
+                        </span>
+                    </label>
+                    <div *ngIf="isNext && form.autoRentalAssignCoreOrFlexBenefit.errors" class="input-error">
+                        <div *ngIf="form.autoRentalAssignCoreOrFlexBenefit.errors.required">Field is required</div>
+                      </div>
+                  </div>
+            </div>
+        </div>
+    </div>
+    </ng-container>
+    </form>
+  </div>

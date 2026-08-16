@@ -1,0 +1,269 @@
+<div class="">
+<form [formGroup]="formObj">
+    <div class="row" *ngIf="tabName">
+        <div class="col-md-12">
+            <div class="form-check">
+                <label class="form-check-label">
+                    <input 
+                        class="form-check-input"
+                        type="checkbox"
+                        formControlName="benefitNotAuthorized"
+                        (change)="benefitNotAuthorized_onChange()">
+                    Benefit not authorized
+                    <span class="form-check-sign">
+                        <span class="check"></span>
+                    </span>
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <ng-container *ngIf="!form.benefitNotAuthorized.value">
+    <div class="row">
+        <div class="col-md-4">
+            <div class="form-group required">
+                <label class="control-label">Calculation Method</label>
+                <ng-select [items]="calculationMethodList"
+                    #select
+                    bindLabel="name"
+                    bindValue="value"
+                    placeholder=""
+                    formControlName="miscCalculationMethod"
+                    [clearable]="true" 
+                    [searchable]="true"
+                    (change)="miscCalculationMethod_onChange()">
+                </ng-select>
+                <div *ngIf="isNext && form.miscCalculationMethod.errors" class="input-error">
+                    <div *ngIf="form.miscCalculationMethod.errors.required">Field is required</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4" *ngIf="form.miscCalculationMethod.value=='OTHER'">
+            <div class="form-group required">
+                <label class="control-label">Other Calculation Method</label>
+                <input
+                    type="text"
+                    class="form-control"
+                    formControlName="miscCalculationMethodOther">
+                    <div *ngIf="isNext && form.miscCalculationMethodOther.errors && form.miscCalculationMethod.value=='OTHER'" class="input-error">
+                        <div *ngIf="form.miscCalculationMethodOther.errors.required">Field is required</div>
+                    </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="form-group">
+                <label class="control-label">Max. Amount (if applicable)</label>
+                <input type="text" 
+                       appDecimalNumber 
+                       class="form-control"
+                       formControlName="miscMaxAmount">
+            </div>
+        </div>
+    </div>
+    <div class="row">  
+        <div class="col-md-4">
+            <div class="form-group">
+                <label class="control-label">Currency</label>
+                <ng-select [items]="currencyList"
+                    #select
+                    bindLabel="name"
+                    bindValue="value"
+                    placeholder=""
+                    formControlName="miscCurrency"
+                    [clearable]="true" 
+                    [searchable]="true">
+                </ng-select>
+                <div *ngIf="isNext && form.miscCurrency.errors" class="input-error">
+                    <div *ngIf="form.miscCurrency.errors.required">Field is required</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="form-group">
+                <label class="control-label">Frequency</label>
+                <ng-select [items]="paymentFrequency"
+                        bindLabel="name"
+                        bindValue="value"
+                        formControlName="miscFrequency"
+                        [clearable]="true">
+                </ng-select>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="form-group required">
+                <label class="control-label">{{formLabel.GrossUp}}</label>
+                <div class="form-check form-check-radio">
+                    <label class="form-check-label">
+                        <input class="form-check-input" type="radio" formControlName="miscGrossedUp" value="Y" >
+                        Yes &nbsp;
+                        <span class="circle">
+                            <span class="check"></span>
+                        </span>
+                    </label>
+                    <label class="form-check-label">
+                        <input class="form-check-input" type="radio" formControlName="miscGrossedUp" value="N" >
+                        No &nbsp;
+                        <span class="circle">
+                            <span class="check"></span>
+                        </span>
+                    </label>
+                  </div>
+                  <div *ngIf="isNext && form.miscGrossedUp.errors" class="input-error">
+                    <div *ngIf="form.miscGrossedUp.errors.required">Field is required</div>
+                  </div>
+            </div>
+        </div>
+
+    </div>
+    <div class="row">
+        <div class="col-md-4">
+            <div class="form-group">
+                <label class="control-label">When to Make Payment</label>
+                <ng-select [items]="paymentTime"
+                    #select
+                    bindLabel="name"
+                    bindValue="value"
+                    formControlName="paymentTime"
+                    [clearable]="true"
+                    (change)="paymentTime_onChange()" >
+                </ng-select>
+                <div *ngIf="isNext && form.paymentTime.errors" class="input-error">
+                    <div *ngIf="form.paymentTime.errors.required">Field is required</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4" *ngIf="form.paymentTime.value=='OTHER'">
+            <div class="form-group required">
+                <label class="control-label">Other Payment Time</label>
+                <input
+                    type="text"
+                    class="form-control"
+                    formControlName="paymentTimeOther">
+                    <div *ngIf="isNext && form.paymentTimeOther.errors && form.paymentTime.value=='OTHER'" class="input-error">
+                        <div *ngIf="form.paymentTimeOther.errors.required">Field is required</div>
+                    </div>
+            </div>
+        </div>
+
+        <div class="col-md-4"  *ngIf="form.paymentTime.value=='BEFSTART'">
+            <div class="form-group required">
+                <label class="control-label">Indicate # of weeks before start/transfer date</label>
+                <ng-select [items]="weeksBeforeStart"
+                    #select
+                    bindLabel="name"
+                    bindValue="value"
+                    formControlName="weeksBeforeStart"
+                    [clearable]="true"
+                    (change)="weeksBeforeStart_onChange()" >
+                </ng-select>
+                <div *ngIf="isNext && form.weeksBeforeStart.errors" class="input-error">
+                    <div *ngIf="form.weeksBeforeStart.errors.required">Field is required</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4" *ngIf="form.weeksBeforeStart.value=='OTHER'">
+            <div class="form-group required">
+                <label class="control-label">Other</label>
+                <input
+                    type="text"
+                    class="form-control"
+                    formControlName="weeksBeforeStartOther">
+                    <div *ngIf="isNext && form.weeksBeforeStartOther.errors && form.weeksBeforeStart.value=='OTHER'" class="input-error">
+                        <div *ngIf="form.weeksBeforeStartOther.errors.required">Field is required</div>
+                    </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="row">
+       
+        <div class="col-md-4">
+            <div class="form-group required">
+                <label class="control-label">Reimbursed By</label>
+                <div class="form-check form-check-radio">
+                    <label class="form-check-label" (change)="miscPaidByOther_onChange()">
+                        <input class="form-check-input" type="radio" formControlName="miscPaidBy" value="AIRES" >
+                        Aires &nbsp;
+                        <span class="circle">
+                            <span class="check"></span>
+                        </span>
+                    </label>
+                    <label class="form-check-label" (change)="miscPaidByOther_onChange()">
+                        <input class="form-check-input" type="radio" formControlName="miscPaidBy" value="CLIENT" >
+                        Client &nbsp;
+                        <span class="circle">
+                            <span class="check"></span>
+                        </span>
+                    </label>
+                    <label class="form-check-label" (change)="miscPaidByOther_onChange()">
+                        <input
+                            class="form-check-input"
+                            type="radio"
+                            formControlName="miscPaidBy"
+                            value="OTHER">Other
+                        <span class="circle">
+                            <span class="check"></span>
+                        </span>
+                    </label>
+                  </div>
+                  <div *ngIf="isNext && form.miscPaidBy.errors" class="input-error">
+                    <div *ngIf="form.miscPaidBy.errors.required">Field is required</div>
+                  </div>
+            </div>
+        </div>
+        <div class="col-md-4" *ngIf="form.miscPaidBy.value=='OTHER'">
+            <div class="form-group required">
+                <label class="control-label">{{reimbursedByOtherLabel}}</label>
+                <input
+                    type="text"
+                    class="form-control"
+                    formControlName="miscPaidByOther"
+                    (blur)="checkEmptyString('miscPaidByOther')">
+                    <div *ngIf="isNext && form.miscPaidByOther.errors && form.miscPaidBy.value=='OTHER'" class="input-error">
+                        <div *ngIf="form.miscPaidByOther.errors.required">Field is required</div>
+                    </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4" *ngIf="form.showCoreFlexField.value">
+            <div class="form-group required">
+                <label class="control-label">Core or Flex Benefit</label>
+                <div class="form-check form-check-radio">
+                    <label class="form-check-label">
+                        <input class="form-check-input" type="radio" formControlName="miscCoreOrFlexBenefit" value="CORE" >
+                        Core &nbsp;
+                        <span class="circle">
+                            <span class="check"></span>
+                        </span>
+                    </label>
+                    <label class="form-check-label">
+                        <input class="form-check-input" type="radio" formControlName="miscCoreOrFlexBenefit" value="FLEX" >
+                        Flex
+                        <span class="circle">
+                            <span class="check"></span>
+                        </span>
+                    </label>
+                    <div *ngIf="isNext && form.miscCoreOrFlexBenefit.errors" class="input-error">
+                        <div *ngIf="form.miscCoreOrFlexBenefit.errors.required">Field is required</div>
+                      </div>
+                  </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="form-group">
+                <label class="control-label">Comments</label>
+                <textarea class="form-control" formControlName="miscComment"></textarea>
+            </div>
+        </div>
+    </div>
+    </ng-container>
+</form>
+</div>

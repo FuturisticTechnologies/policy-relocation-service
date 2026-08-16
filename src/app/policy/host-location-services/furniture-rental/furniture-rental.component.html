@@ -1,0 +1,191 @@
+<div class="card-body">
+    <form [formGroup]="formObj">
+    <div class="row" *ngIf="tabName">
+        <div class="col-md-12">
+            <div class="form-check">
+                <label class="form-check-label">
+                    <input 
+                        class="form-check-input"
+                        type="checkbox"
+                        formControlName="benefitNotAuthorized"
+                        (change)="benefitNotAuthorized_onChange()">
+                    Benefit not authorized
+                    <span class="form-check-sign">
+                        <span class="check"></span>
+                    </span>
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <ng-container *ngIf="!form.benefitNotAuthorized.value">
+        <div class="row">
+        <div class="col-md-4">
+            <div class="form-group required">
+                <label class="control-label">Duration</label>
+                <ng-select [items]="typeDurationList"
+                    #select
+                    bindLabel="name"
+                    bindValue="value"
+                    placeholder="Please Select"
+                    formControlName="duration"
+                    [clearable]="true" 
+                    [searchable]="false"
+                    (change)="durationOther_onChange()">
+                </ng-select>
+                <div *ngIf="isNext && form.duration.errors" class="input-error">
+                    <div *ngIf="form.duration.errors.required">Field is required</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4" *ngIf="form.duration.value=='OTHER'">
+            <div class="form-group">
+                <label class="control-label">Other</label>
+                <input 
+                    type="text" 
+                    value="" 
+                    placeholder="" 
+                    class="form-control" 
+                    formControlName="durationOther" />
+                <div *ngIf="isNext && form.durationOther.errors" class="input-error">
+                    <div *ngIf="form.durationOther.errors.required">Field is required</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="form-group required">
+                <label class="control-label">{{formLabel.GrossUp}}</label>
+                <div class="form-check form-check-radio">
+                    <label class="form-check-label">
+                        <input 
+                          class="form-check-input" 
+                          type="radio" 
+                          value="Y" 
+                          formControlName="furnitureRentalGrossedUp">
+                        Yes &nbsp;
+                        <span class="circle">
+                            <span class="check"></span>
+                        </span>
+                    </label>
+                    <label class="form-check-label">
+                        <input 
+                          class="form-check-input" 
+                          type="radio" 
+                          value="N" 
+                          formControlName="furnitureRentalGrossedUp">
+                        No &nbsp;
+                        <span class="circle">
+                            <span class="check"></span>
+                        </span>
+                    </label>
+                  </div>
+                  <div *ngIf="isNext && form.furnitureRentalGrossedUp.errors" class="input-error">
+                    <div *ngIf="form.furnitureRentalGrossedUp.errors.required">Field is required</div>
+                  </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-4">
+            <div class="form-group required">
+                <label class="control-label">Reimbursed By</label>
+                <div class="form-check form-check-radio">
+                    <label class="form-check-label" (change)="furnitureRentalPaidByOther_onChange()">
+                        <input 
+                          class="form-check-input" 
+                          type="radio" 
+                          value="AIRES" 
+                          formControlName="furnitureRentalPaidBy">
+                        Aires &nbsp;
+                        <span class="circle">
+                            <span class="check"></span>
+                        </span>
+                    </label>
+                    <label class="form-check-label" (change)="furnitureRentalPaidByOther_onChange()">
+                        <input 
+                          class="form-check-input" 
+                          type="radio" 
+                          value="CLIENT" 
+                          formControlName="furnitureRentalPaidBy">
+                        Client &nbsp;
+                        <span class="circle">
+                            <span class="check"></span>
+                        </span>
+                    </label>
+                    <label class="form-check-label" (change)="furnitureRentalPaidByOther_onChange()">
+                        <input
+                            class="form-check-input"
+                            type="radio"
+                            formControlName="furnitureRentalPaidBy"
+                            value="OTHER">Other
+                        <span class="circle">
+                            <span class="check"></span>
+                        </span>
+                    </label>
+                  </div>
+                  <div *ngIf="isNext && form.furnitureRentalPaidBy.errors" class="input-error">
+                    <div *ngIf="form.furnitureRentalPaidBy.errors.required">Field is required</div>
+                  </div>
+            </div>
+        </div>
+        <div class="col-md-4" *ngIf="form.furnitureRentalPaidBy.value=='OTHER'">
+            <div class="form-group required">
+                <label class="control-label">{{reimbursedByOtherLabel}}</label>
+                <input
+                    type="text"
+                    class="form-control"
+                    formControlName="furnitureRentalPaidByOther"
+                    (blur)="checkEmptyString('furnitureRentalPaidByOther')">
+                    <div *ngIf="isNext && form.furnitureRentalPaidByOther.errors && form.furnitureRentalPaidBy.value=='OTHER'" class="input-error">
+                        <div *ngIf="form.furnitureRentalPaidByOther.errors.required">Field is required</div>
+                    </div>
+            </div>
+          </div>
+        <div class="col-md-4">
+            <div class="form-group">
+                <label class="control-label">Comments</label>
+                <textarea 
+                  class="form-control" 
+                  formControlName="furnitureRentalComment"></textarea>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-4">
+            <div class="form-group required" *ngIf="form.showCoreFlexField.value">
+                <label class="control-label">Core or Flex Benefit</label>
+                <div class="form-check form-check-radio">
+                    <label class="form-check-label">
+                        <input 
+                          class="form-check-input" 
+                          type="radio" 
+                          value="CORE" 
+                          formControlName="furnitureRentalCoreOrFlexBenefit">
+                        Core &nbsp;
+                        <span class="circle">
+                            <span class="check"></span>
+                        </span>
+                    </label>
+                    <label class="form-check-label">
+                        <input 
+                          class="form-check-input" 
+                          type="radio" 
+                          value="FLEX" 
+                          formControlName="furnitureRentalCoreOrFlexBenefit">
+                        Flex
+                        <span class="circle">
+                            <span class="check"></span>
+                        </span>
+                    </label>
+                    <div *ngIf="isNext && form.furnitureRentalCoreOrFlexBenefit.errors" class="input-error">
+                        <div *ngIf="form.furnitureRentalCoreOrFlexBenefit.errors.required">Field is required</div>
+                      </div>
+                  </div>
+            </div>
+        </div>
+    </div>
+    </ng-container>
+    </form>
+  </div>

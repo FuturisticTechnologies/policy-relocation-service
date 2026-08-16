@@ -1,0 +1,169 @@
+<div class="card-body">
+    <form [formGroup]="formObj">
+    <div class="row" *ngIf="tabName">
+        <div class="col-md-12">
+            <div class="form-check">
+                <label class="form-check-label">
+                    <input 
+                        class="form-check-input"
+                        type="checkbox"
+                        formControlName="benefitNotAuthorized"
+                        (change)="benefitNotAuthorized_onChange()">
+                    Benefit not authorized
+                    <span class="form-check-sign">
+                        <span class="check"></span>
+                    </span>
+                </label>
+            </div>
+        </div>
+    </div>   
+
+    <ng-container *ngIf="!form.benefitNotAuthorized.value">
+        <div class="form-group">
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="form-group">
+                      <label class="control-label">Max. % of Home Purchase Price</label>
+                      <input 
+                       type="number"
+                       class="form-control"
+                       formControlName="pointMaxPrice"                   
+                       maxlength="2" 
+                       appNumeric/>
+                    </div>
+                </div>
+            
+                <div class="col-md-4">
+                  <div class="form-group required">
+                      <label class="control-label">{{formLabel.GrossUp}}</label>
+                      <div class="form-check form-check-radio">
+                          <label class="form-check-label">
+                              <input
+                               class="form-check-input"
+                               type="radio"
+                               value="Y"
+                               formControlName="pointGrossup">
+                              Yes &nbsp;
+                              <span class="circle">
+                                  <span class="check"></span>
+                              </span>
+                          </label>
+                          <label class="form-check-label">
+                              <input
+                               class="form-check-input"
+                               type="radio"
+                               value="N"
+                               formControlName="pointGrossup"> No &nbsp;
+                              <span class="circle">
+                                  <span class="check"></span>
+                              </span>
+                          </label>
+                          <div *ngIf="isNext && form.pointGrossup.errors" class="input-error">
+                            <div *ngIf="form.pointGrossup.errors.required">Field is required</div>
+                          </div>
+                        </div>
+                  </div>
+                </div>
+
+                <div class="col-md-4" *ngIf="form.showCoreFlexField.value">
+                    <div class="form-group required">
+                        <label class="control-label">Core or Flex Benefit</label>
+                        <div class="form-check form-check-radio">
+                            <label class="form-check-label">
+                                <input
+                                 class="form-check-input"
+                                 type="radio"
+                                 value="CORE"
+                                 formControlName="pointCoreOrFlexBenefit">Core &nbsp;
+                                <span class="circle">
+                                    <span class="check"></span>
+                                </span>
+                            </label>
+                            <label class="form-check-label">
+                                <input
+                                 class="form-check-input"
+                                 type="radio"
+                                 value="FLEX"
+                                 formControlName="pointCoreOrFlexBenefit">Flex
+                                <span class="circle">
+                                    <span class="check"></span>
+                                </span>
+                            </label>
+                            <div *ngIf="isNext && form.pointCoreOrFlexBenefit.errors" class="input-error">
+                              <div *ngIf="form.pointCoreOrFlexBenefit.errors.required">Field is required</div>
+                            </div>
+                          </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-4">
+                  <div class="form-group required">
+                      <label class="control-label">Reimbursed By</label>
+                      <div class="form-check form-check-radio">
+                          <label class="form-check-label" (change)="pointPaidByOther_onChange()">
+                              <input
+                               class="form-check-input"
+                               type="radio"
+                               value="AIRES"
+                               formControlName="pointPaidBy">Aires &nbsp;
+                              <span class="circle">
+                                  <span class="check"></span>
+                              </span>
+                          </label>
+                          <label class="form-check-label" (change)="pointPaidByOther_onChange()">
+                              <input
+                               class="form-check-input"
+                               type="radio"
+                               value="CLIENT"
+                               formControlName="pointPaidBy">Client &nbsp;
+                              <span class="circle">
+                                  <span class="check"></span>
+                              </span>
+                          </label>
+                          <label class="form-check-label" (change)="pointPaidByOther_onChange()">
+                            <input
+                                class="form-check-input"
+                                type="radio"
+                                formControlName="pointPaidBy"
+                                value="OTHER">Other
+                            <span class="circle">
+                                <span class="check"></span>
+                            </span>
+                        </label>
+                          <div *ngIf="isNext && form.pointPaidBy.errors" class="input-error">
+                            <div *ngIf="form.pointPaidBy.errors.required">Field is required</div>
+                          </div>
+                        </div>
+                  </div>
+              </div>
+
+              <div class="col-md-4" *ngIf="form.pointPaidBy.value=='OTHER'">
+                <div class="form-group required">
+                    <label class="control-label">{{reimbursedByOtherLabel}}</label>
+                    <input
+                        type="text"
+                        class="form-control"
+                        formControlName="pointPaidByOther"
+                        (blur)="checkEmptyString('pointPaidByOther')">
+                        <div *ngIf="isNext && form.pointPaidByOther.errors && form.pointPaidBy.value=='OTHER'" class="input-error">
+                            <div *ngIf="form.pointPaidByOther.errors.required">Field is required</div>
+                        </div>
+                </div>
+              </div>
+
+               <div class="col-md-4">
+                    <div class="form-group">
+                        <label class="control-label">Comments</label>
+                        <textarea 
+                          class="form-control"
+                          formControlName="pointComment"></textarea>
+                    </div>
+               </div>
+            </div>
+        </div>
+    </ng-container>
+    
+    </form>
+</div>

@@ -1,0 +1,354 @@
+<div class="card-body">
+  <form [formGroup]="formObj">
+    <div class="row" *ngIf="tabName">
+        <div class="col-md-4">
+            <div class="form-check">
+                <label class="form-check-label">
+                    <input 
+                        class="form-check-input"
+                        type="checkbox"
+                        formControlName="benefitNotAuthorized"
+                        (change)="benefitNotAuthorized_onChange()">
+                    Benefit not authorized
+                    <span class="form-check-sign">
+                        <span class="check"></span>
+                    </span>
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <ng-container *ngIf="!form.benefitNotAuthorized.value">
+    <div class="row">
+      <div class="col-md-4">
+          <div class="form-check">
+              <label class="form-check-label">
+                  <input 
+                    class="form-check-input" 
+                    type="checkbox" 
+                    formControlName="seaNowVolCostCapOrContLimit">
+                  No Weight/Volume Cap or Container Limitations
+                  <span class="form-check-sign">
+                      <span class="check"></span>
+                  </span>
+              </label>
+          </div>
+      </div>
+  </div>
+  <div class="row" *ngIf="form.seaNowVolCostCapOrContLimit.value===false">
+      <div class="col-md-3">
+          <div class="form-group">
+              <label class="control-label">Weight Cap (if applicable)</label>
+              <input 
+                type="number" 
+                class="form-control"
+                formControlName="seaWeightCap"
+                appNumeric>
+          </div>
+      </div>
+      <div class="col-md-3">
+          <div class="form-group">
+              <label class="control-label">Unit of Weight Cap</label>
+              <div class="form-check form-check-radio">
+                  <label class="form-check-label">
+                      <input 
+                        class="form-check-input" 
+                        type="radio" 
+                        name="seaUnitOfWeightCap" 
+                        value="LBS" 
+                        formControlName="seaUnitOfWeightCap">
+                      lbs &nbsp;
+                      <span class="circle">
+                          <span class="check"></span>
+                      </span>
+                  </label>
+                  <label class="form-check-label">
+                    <input 
+                        class="form-check-input" 
+                        type="radio" 
+                        name="seaUnitOfWeightCap" 
+                        value="KG" 
+                        formControlName="seaUnitOfWeightCap">
+                      Kg &nbsp;
+                      <span class="circle">
+                          <span class="check"></span>
+                      </span>
+                  </label>
+                </div>
+          </div>
+      </div>
+  </div>
+  <div class="row" *ngIf="form.seaNowVolCostCapOrContLimit.value===false">
+      <div class="col-md-3">
+          <div class="form-group">
+              <label class="control-label">Volume Cap (if applicable)</label>
+              <input 
+                type="number" 
+                class="form-control"
+                formControlName="seaVolumeCap"
+                appNumeric>
+          </div>
+      </div>
+      <div class="col-md-3">
+          <div class="form-group">
+              <label class="control-label">Unit of Volume Cap</label>
+              <div class="form-check form-check-radio">
+                  <label class="form-check-label">
+                      <input 
+                        class="form-check-input" 
+                        type="radio" 
+                        name="seaUnitOfVolumeCap" 
+                        value="CUFT" 
+                        formControlName="seaUnitOfVolumeCap">
+                      cuft &nbsp;
+                      <span class="circle">
+                          <span class="check"></span>
+                      </span>
+                  </label>
+                  <label class="form-check-label">
+                    <input 
+                        class="form-check-input" 
+                        type="radio" 
+                        name="seaUnitOfVolumeCap" 
+                        value="CBM" 
+                        formControlName="seaUnitOfVolumeCap">
+                      cbm &nbsp;
+                      <span class="circle">
+                          <span class="check"></span>
+                      </span>
+                  </label>
+                </div>
+          </div>
+      </div>
+  </div>
+  <div class="row" *ngIf="form.seaNowVolCostCapOrContLimit.value===false">
+      <div class="col-md-3">
+          <div class="form-group">
+              <label class="control-label">Container Size - Transferee Only</label>
+              <ng-select [items]="containerSizeList"
+                    #select
+                    bindLabel="name"
+                    bindValue="value"
+                    placeholder="Container Size"
+                    formControlName="seaContainerSizeTransfereeOnly"
+                    [clearable]="true" 
+                    [searchable]="true">
+                </ng-select>
+          </div>
+      </div>
+      <div class="col-md-3">
+          <div class="form-group">
+              <label class="control-label">Container Size - Transferee + Partner</label>
+              <ng-select [items]="containerSizeList"
+                    #select
+                    bindLabel="name"
+                    bindValue="value"
+                    placeholder="Container Size"
+                    formControlName="seaContainerSizeTransfereePartner"
+                    [clearable]="true" 
+                    [searchable]="true">
+                </ng-select>
+          </div>
+      </div>
+      <div class="col-md-3">
+          <div class="form-group">
+              <label class="control-label">Container Size - Transferee + Family</label>
+              <ng-select [items]="containerSizeList"
+                    #select
+                    bindLabel="name"
+                    bindValue="value"
+                    placeholder="Container Size"
+                    formControlName="seaContainerSizeTransfereeFamily"
+                    [clearable]="true" 
+                    [searchable]="true">
+                </ng-select>
+          </div>
+      </div>
+  </div>
+  <div class="row">
+      <div class="col-md-3">
+          <div class="form-group">
+              <label class="control-label">Number of Days in Temporary Storage (SIT)</label>
+              <input 
+                type="number" 
+                maxlength="10"                
+                class="form-control"
+                formControlName="seaNoOfDaysInTempStorage"
+                appNumeric>
+          </div>
+      </div>
+  </div>
+  <div class="row">
+    <div class="col-md-4">
+        <div class="form-group">
+            <label class="control-label">Insurance Type</label>
+            <div class="form-check form-check-radio">
+                <label class="form-check-label">
+                    <input 
+                      class="form-check-input" 
+                      type="radio" 
+                      name="insuranceType" 
+                      value="AI" 
+                      formControlName="insuranceType">
+                    Aires Insurance &nbsp;
+                    <span class="circle">
+                        <span class="check"></span>
+                    </span>
+                </label>
+                <label class="form-check-label">
+                    <input 
+                      class="form-check-input" 
+                      type="radio" 
+                      name="insuranceType" 
+                      value="OTHER" 
+                      formControlName="insuranceType">
+                    Other &nbsp;
+                    <span class="circle">
+                        <span class="check"></span>
+                    </span>
+                </label>
+              </div>
+        </div>
+    </div>
+    <div class="col-md-4" *ngIf="form.insuranceType.value === 'OTHER'">
+      <div class="form-group">
+          <label class="control-label">Other Insurance Type</label>
+          <input 
+            type="text" 
+            class="form-control"
+            formControlName="insuranceTypeOther">
+      </div>
+    </div>
+  </div>
+  <div class="row">
+      <div class="col-md-3">
+          <div class="form-group">
+              <label class="control-label">{{formLabel.GrossUp}}</label>
+              <div class="form-check form-check-radio">
+                  <label class="form-check-label">
+                      <input 
+                        class="form-check-input" 
+                        type="radio" 
+                        name="seaGrossedUp" 
+                        value="Y" 
+                        formControlName="seaGrossedUp">
+                      Yes &nbsp;
+                      <span class="circle">
+                          <span class="check"></span>
+                      </span>
+                  </label>
+                  <label class="form-check-label">
+                    <input 
+                        class="form-check-input" 
+                        type="radio" 
+                        name="seaGrossedUp" 
+                        value="N" 
+                        formControlName="seaGrossedUp">
+                      No &nbsp;
+                      <span class="circle">
+                          <span class="check"></span>
+                      </span>
+                  </label>
+                </div>
+          </div>
+      </div>
+      <div class="col-md-3">
+          <div class="form-group">
+              <label class="control-label">Reimbursed By</label>
+              <div class="form-check form-check-radio">
+                  <label class="form-check-label" (change)="seaPaidByOther_onChange()">
+                      <input 
+                        class="form-check-input" 
+                        type="radio" 
+                        name="seaPaidBy" 
+                        value="AIRES" 
+                        formControlName="seaPaidBy">
+                      Aires &nbsp;
+                      <span class="circle">
+                          <span class="check"></span>
+                      </span>
+                  </label>
+                  <label class="form-check-label" (change)="seaPaidByOther_onChange()">
+                    <input 
+                        class="form-check-input" 
+                        type="radio" 
+                        name="seaPaidBy" 
+                        value="CLIENT" 
+                        formControlName="seaPaidBy">
+                      Client &nbsp;
+                      <span class="circle">
+                          <span class="check"></span>
+                      </span>
+                  </label>
+                  <label class="form-check-label" (change)="seaPaidByOther_onChange()">
+                    <input
+                        class="form-check-input"
+                        type="radio"
+                        formControlName="seaPaidBy"
+                        value="OTHER">Other
+                    <span class="circle">
+                        <span class="check"></span>
+                    </span>
+                </label>
+                </div>
+          </div>
+      </div>
+      <div class="col-md-4" *ngIf="form.seaPaidBy.value=='OTHER'">
+        <div class="form-group required">
+            <label class="control-label">{{reimbursedByOtherLabel}}</label>
+            <input
+                type="text"
+                class="form-control"
+                formControlName="seaPaidByOther"
+                (blur)="checkEmptyString('seaPaidByOther')">
+                <div *ngIf="isNext && form.seaPaidByOther.errors && form.seaPaidBy.value=='OTHER'" class="input-error">
+                    <div *ngIf="form.seaPaidByOther.errors.required">Field is required</div>
+                </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+          <div class="form-group required" *ngIf="form.showCoreFlexField.value">
+              <label class="control-label">Core or Flex Benefit</label>
+              <div class="form-check form-check-radio">
+                  <label class="form-check-label">
+                      <input 
+                        class="form-check-input" 
+                        type="radio" 
+                        name="seaCoreOrFlexBenefit" 
+                        value="CORE" 
+                        formControlName="seaCoreOrFlexBenefit">
+                      Core &nbsp;
+                      <span class="circle">
+                          <span class="check"></span>
+                      </span>
+                  </label>
+                  <label class="form-check-label">
+                    <input 
+                        class="form-check-input" 
+                        type="radio" 
+                        name="seaCoreOrFlexBenefit" 
+                        value="FLEX" 
+                        formControlName="seaCoreOrFlexBenefit">
+                      Flex
+                      <span class="circle">
+                          <span class="check"></span>
+                      </span>
+                  </label>
+                  <div *ngIf="isNext && form.seaCoreOrFlexBenefit.errors" class="input-error">
+                    <div *ngIf="form.seaCoreOrFlexBenefit.errors.required">Field is required</div>
+                  </div>
+                </div>
+          </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="form-group">
+            <label class="control-label">Comments</label>
+            <textarea class="form-control" formControlName="seaComment"></textarea>
+        </div>
+    </div>
+  </div>
+  
+  </ng-container>
+  </form>
+</div>

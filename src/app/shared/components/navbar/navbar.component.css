@@ -1,0 +1,18 @@
+.nav_username{
+    font-size: 14px !important;
+    line-height: 16px !important;
+    color: #22355B !important;
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-bold) !important;
+}
+
+.nav_username i{
+    color: #22355B;
+    margin-left:4px;  
+}
+
+.logout i{
+    color: #4BA4B8;
+}
+

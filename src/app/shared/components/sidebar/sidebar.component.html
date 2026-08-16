@@ -1,0 +1,51 @@
+<div class="logo">
+    <div class="simple-text">
+        <div class="logo-img">
+            <img src="assets/img/relocation-services-logo.svg"/>
+        </div>
+    </div>
+</div>
+<div class="logo-title">
+    <div class="simple-text">
+      Relocation Services Policy Tool
+    </div>
+</div>
+<div class="sidebar-wrapper">
+  <div *ngIf="isMobileMenu()">
+    <!-- <form class="navbar-form">
+      <span class="bmd-form-group">
+        <div class="input-group no-border">
+          <input type="text" value="" class="form-control" placeholder="Search...">
+          <button mat-raised-button type="submit" class="btn btn-white btn-round btn-just-icon">
+            <i class="material-icons">search</i>
+            <div class="ripple-container"></div>
+          </button>
+        </div>
+      </span>
+    </form> -->    
+  </div>
+    <ul class="nav">
+        <li class="nav-item">
+            <a class="nav-link" *ngIf="isPolicyEdit && IsNewPolicy" style="background-color: darkcyan;">
+                <p>Create New Policy Benefit</p>
+            </a>
+            <a class="nav-link" *ngIf="isPolicyEdit && !IsNewPolicy" style="background-color: darkcyan;">
+              <p>Edit Policy Benefit</p>
+          </a>
+        </li>
+        <li routerLinkActive="active" *ngFor="let menuItem of menuItems; let last=last" class="{{menuItem.class}} nav-item">
+            <!--Policy Menu-->
+            
+            <a class="nav-link" [ngClass]="{'pb-4': last}" [routerLink]="[menuItem.path]" [queryParams] = "{id: menuItem.policyid, bid: menuItem.bid, sbid:menuItem.sbid}" *ngIf="isPolicyEdit" class="{{menuItem.class}}">
+                <i class="material-icons" [ngStyle]= "{'color': menuItem.icon === 'pending_actions' ? 'brown' : ''}">{{menuItem.icon}}</i>
+                <p>{{menuItem.title}}</p>
+            </a>
+
+            <!--Display View All Policies/Create New Policy Menu options-->
+            <a class="nav-link"  [ngClass]="{'pb-4': last}" [routerLink]="[menuItem.path]" *ngIf="!isPolicyEdit">
+                <!-- <i class="material-icons">{{menuItem.icon}}</i> -->
+                <p>{{menuItem.title}}</p>
+            </a>
+        </li>
+    </ul>
+</div>

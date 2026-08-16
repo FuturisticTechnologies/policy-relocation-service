@@ -1,0 +1,1 @@
+export * from './property-management-child/property-management-child.component';

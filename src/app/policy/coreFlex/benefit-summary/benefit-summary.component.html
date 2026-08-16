@@ -1,0 +1,63 @@
+<div class="main-content">
+    <div class="container-fluid">
+        <div class="card">
+            <div class="card-header card-header-info pcard-header" style="background-color:lightslategray">
+                <h4 class="card-title">Policy Benefits / Benefit Summary</h4>
+            </div>
+            <div class="card-body">
+                <div class="row m-2">
+                    <label style="font-weight: lighter;">If you need to edit a benefit, you can click it to go
+                        back (all other progress will be
+                        saved).</label>
+                </div>
+
+                <div class="tree " *ngFor="let benefitDetails of allBenefitSummary;let i = index">
+                    <label class="m-2">{{benefitDetails.groupCode}} </label>
+                    <ul>
+                        <li *ngFor="let benefit of benefitDetails.benefits">
+                            <span>
+                                <a class="anchorHeading"
+                                    data-toggle="collapse" href="{{'#Web'+i}}" aria-expanded="true">
+                                    <i class="expanded"></i> {{i}} {{benefit.benefitCode}}<span
+                                        class="points">{{benefit.points}}<br> {{benefit.benefitTypeCode}} Points</span>
+                                </a>
+                            </span>
+                            <div id="{{'Web'+i}}" class="collapse show">
+                                <ul>
+
+                                    <li *ngFor="let sBenefit of benefit.subBenefits"
+                                        class="list-group-item d-flex justify-content-between align-items-center">
+                                        <span><label class="collapsed"> {{sBenefit.subBenefitCode}}<span
+                                                    class="points-visited">{{benefit.points}}<br>
+                                                    {{benefit.benefitTypeCode}}</span> <i class="tiny material-icons"
+                                                    style="cursor: pointer;">arrow_forward</i>
+                                            </label></span>
+                                    </li>
+
+
+                                </ul>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <div class="pull-left">
+                                <button mat-raised-button type="submit" class="btn btn-info btn-back"
+                                    (click)="back()">BACK</button>
+                                <button type="submit" class="btn-exit" (click)="exit()">EXIT</button>
+                            </div>
+
+                            <div class="pull-right">
+                                <button mat-raised-button type="button" class="btn btn-info pull-right btn-next"
+                                    (click)="onNextClick()">NEXT</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

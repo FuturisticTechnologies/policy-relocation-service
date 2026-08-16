@@ -1,0 +1,117 @@
+<div class="main-content">
+    <div class="container-fluid">
+        <div class="card">
+            <div class="card-header card-header-info pcard-header" style="background-color:lightslategray">
+                <h4 class="card-title"> Custom Bundles</h4>
+            </div>
+            <div class="card-body">
+                <div class="row m-2">
+                    <label><b>If you would like to add custom bundles to help guide your employees' choices, you
+                            can
+                            add them below.</b></label>
+                </div>
+                <div class="row m-2">
+                    <button mat-raised-button type="submit" class="btn btn-info" data-target="#largeModal"
+                        data-toggle="modal">Add New Custom Bundle</button>
+                </div>
+                <div class="row m-2">
+                    <label><b>Saved Custom Bundles</b></label>
+                </div>
+                <div class=" mb-2">
+                    <div  class="bundleHeader" *ngFor="let bundle of allBundles;let i = index">
+                        <span style="margin: 5px;">{{bundle.bundleName}}</span>
+                        <i class="material-icons deleteIcon"  (click)="removeBundle(bundle.bundleId)">delete</i>
+                        <ul class="list-group list-group-horizontal">
+                            <li class="list-group-item " *ngFor="let benefit of bundle.benefits">
+                                {{benefit.benefitCode}}
+
+                            </li>
+                        </ul>
+                    </div>
+
+                </div>
+                <div class="row m-2" *ngIf="allBundles.length==0">
+                    <span>You have not saved any bundles yet.</span>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <div class="pull-left">
+                                <button mat-raised-button type="submit" class="btn btn-info btn-back"
+                                    (click)="back()">BACK</button>
+                                <button type="submit" class="btn-exit" (click)="exit()">EXIT</button>
+                            </div>
+                            <div class="pull-right pt-1 pr-4">
+                                <button mat-raised-button type="submit" class="btn btn-info btn-save"
+                                            (click)="save(actionType.Save)">SAVE AS DRAFT</button>
+                                <button mat-raised-button type="submit" (click)="submitClick()"
+                                    class="btn btn-info pull-right">SUBMIT</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Modal -->
+<!-- large modal -->
+<div class="modal fade" id="largeModal" tabindex="-1" role="dialog" aria-labelledby="basicModal" aria-hidden="true">
+    <div class="modal-dialog modal-lg custom-dialoge">
+        <div class="modal-content">
+
+            <div class="modal-body ">
+                <div class="row mb-3">
+                    <label class="heading">Create a Custom Bundle</label>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <label class="control-label">Bundle Name</label>
+                            <textarea value="" [(ngModel)]="role" [maxlength]="maxChars"
+                                placeholder="PayPal Recommended Bundle" class="form-control"></textarea>
+                            <div id="the-count">
+                                <label class="nopadding clrlbl"> {{role.length}}/{{maxChars}}</label>
+                                <!-- <span id="current" >{{role.length}}/{{maxChars}}</span> -->
+                                <!-- <span id="maximum">/ 72</span> -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-4">
+                        <label>Select Benefit</label>
+                    </div>
+                    <div class="col-md-6" style="margin-left: 36px;">
+                        <label>Selected(3)</label>
+                    </div>
+                </div>
+                <div class="d-flex  mb-4">
+                    <div class="pr-2 mr-auto flex-grow-1 ">
+                        <div class="input-group custom-group">
+                            <input type="text" class="form-control" style="border: 0;"
+                                placeholder="Select a benefit or start typing">
+                            <div class="input-group-append">
+                                <span class="material-icons" style="color: black; padding: 10px;">grid_on</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-2 bundle-select"><label>Househunting Trip</label><span
+                            class="material-icons">delete</span> </div>
+                    <div class="p-2  bundle-select"><label>30 Days Temp Housing</label><span
+                            class="material-icons">delete</span></div>
+                    <div class="p-2  bundle-select"><label>HHG Move</label><span class="material-icons">delete</span>
+                    </div>
+                </div>
+                <div class="modal-footer justify-content-center ">
+                    <div class="d-flex flex-column align-center">
+                        <div class="p-2 "> <button mat-raised-button type="submit" aria-label="Close"
+                                data-dismiss="modal" class="btn btn-info" (click)="onValueChanged()">Save Custom
+                                Bundle</button></div>
+                        <div class="p-2 heading"><label class="cancel-btn"> Cancel</label></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>

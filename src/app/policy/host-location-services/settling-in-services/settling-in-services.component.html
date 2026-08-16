@@ -1,0 +1,173 @@
+<div class="card-body">
+    <form [formGroup]="formObj">
+    <div class="row" *ngIf="tabName">
+        <div class="col-md-12">
+            <div class="form-check">
+                <label class="form-check-label">
+                    <input 
+                        class="form-check-input"
+                        type="checkbox"
+                        formControlName="benefitNotAuthorized"
+                        (change)="benefitNotAuthorized_onChange()">
+                    Benefit not authorized
+                    <span class="form-check-sign">
+                        <span class="check"></span>
+                    </span>
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <ng-container *ngIf="!form.benefitNotAuthorized.value">
+      <div class="row">
+        <div class="col-md-4">
+            <div class="form-group required">
+                <label class="control-label">Duration (Days)</label>
+                <input 
+                  type="number" 
+                  maxlength="10"                  
+                  class="form-control" 
+                  formControlName="settlingInServicesNumberOfDays"
+                  appNumeric>
+                <div *ngIf="isNext && form.settlingInServicesNumberOfDays.errors" class="input-error">
+                <div *ngIf="form.settlingInServicesNumberOfDays.errors.required">Field is required</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="form-group required">
+                <label class="control-label">{{formLabel.GrossUp}}</label>
+                <div class="form-check form-check-radio">
+                    <label class="form-check-label">
+                        <input 
+                          class="form-check-input" 
+                          type="radio" 
+                          value="Y" 
+                          formControlName="settlingInServicesGrossedUp">
+                        Yes &nbsp;
+                        <span class="circle">
+                            <span class="check"></span>
+                        </span>
+                    </label>
+                    <label class="form-check-label">
+                        <input 
+                          class="form-check-input" 
+                          type="radio" 
+                          value="N" 
+                          formControlName="settlingInServicesGrossedUp">
+                        No &nbsp;
+                        <span class="circle">
+                            <span class="check"></span>
+                        </span>
+                    </label>
+                  </div>
+                  <div *ngIf="isNext && form.settlingInServicesGrossedUp.errors" class="input-error">
+                    <div *ngIf="form.settlingInServicesGrossedUp.errors.required">Field is required</div>
+                  </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="form-group required" *ngIf="form.showCoreFlexField.value">
+                <label class="control-label">Core or Flex Benefit</label>
+                <div class="form-check form-check-radio">
+                    <label class="form-check-label">
+                        <input 
+                          class="form-check-input" 
+                          type="radio" 
+                          value="CORE" 
+                          formControlName="settlingInServicesCoreOrFlexBenefit">
+                        Core &nbsp;
+                        <span class="circle">
+                            <span class="check"></span>
+                        </span>
+                    </label>
+                    <label class="form-check-label">
+                        <input 
+                          class="form-check-input" 
+                          type="radio" 
+                          value="FLEX" 
+                          formControlName="settlingInServicesCoreOrFlexBenefit">
+                        Flex
+                        <span class="circle">
+                            <span class="check"></span>
+                        </span>
+                    </label>
+                    <div *ngIf="isNext && form.settlingInServicesCoreOrFlexBenefit.errors" class="input-error">
+                        <div *ngIf="form.settlingInServicesCoreOrFlexBenefit.errors.required">Field is required</div>
+                    </div>
+                  </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">    
+        <div class="col-md-4">
+            <div class="form-group required">
+                <label class="control-label">Reimbursed By</label>
+                <div class="form-check form-check-radio">
+                    <label class="form-check-label" (change)="settlingInServicesPaidByOther_onChange()">
+                        <input 
+                          class="form-check-input" 
+                          type="radio" 
+                          value="AIRES" 
+                          formControlName="settlingInServicesPaidBy">
+                        Aires &nbsp;
+                        <span class="circle">
+                            <span class="check"></span>
+                        </span>
+                    </label>
+                    <label class="form-check-label" (change)="settlingInServicesPaidByOther_onChange()">
+                        <input 
+                          class="form-check-input" 
+                          type="radio" 
+                          value="CLIENT" 
+                          formControlName="settlingInServicesPaidBy">
+                        Client &nbsp;
+                        <span class="circle">
+                            <span class="check"></span>
+                        </span>
+                    </label>
+                    <label class="form-check-label" (change)="settlingInServicesPaidByOther_onChange()">
+                      <input
+                          class="form-check-input"
+                          type="radio"
+                          formControlName="settlingInServicesPaidBy"
+                          value="OTHER">Other
+                      <span class="circle">
+                          <span class="check"></span>
+                      </span>
+                  </label>
+                  </div>
+                  <div *ngIf="isNext && form.settlingInServicesPaidBy.errors" class="input-error">
+                    <div *ngIf="form.settlingInServicesPaidBy.errors.required">Field is required</div>
+                  </div>
+            </div>
+        </div>
+        <div class="col-md-4" *ngIf="form.settlingInServicesPaidBy.value=='OTHER'">
+            <div class="form-group required">
+                <label class="control-label">{{reimbursedByOtherLabel}}</label>
+                <input
+                    type="text"
+                    class="form-control"
+                    formControlName="settlingInServicesPaidByOther"
+                    (blur)="checkEmptyString('settlingInServicesPaidByOther')">
+                    <div *ngIf="isNext && form.settlingInServicesPaidByOther.errors && form.settlingInServicesPaidBy.value=='OTHER'" class="input-error">
+                        <div *ngIf="form.settlingInServicesPaidByOther.errors.required">Field is required</div>
+                    </div>
+            </div>
+          </div>
+        <div class="col-md-4">
+            <div class="form-group">
+                <label class="control-label">Comments</label>
+                <textarea 
+                  class="form-control" 
+                  formControlName="settlingInServicesComment"></textarea>
+            </div>
+        </div>
+    </div>
+
+    </ng-container>
+    </form>
+  </div>

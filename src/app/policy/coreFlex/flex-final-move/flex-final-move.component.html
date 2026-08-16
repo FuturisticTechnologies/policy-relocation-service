@@ -1,0 +1,201 @@
+<div class="main-content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-header card-header-info pcard-header">
+                        <h4 class="card-title">Final Move</h4>
+                    </div>
+                    <form [formGroup]="formObj" class="container-fluid" appInvalidControlScroll>
+                        <app-common-benefit-header [TabIndex]="TabIndex" [notified]="notify" [parentForm]="parentForm"
+                        [benefitType]="serviceType" (onSaveSubmitClick)="getPointValue($event)">
+                        </app-common-benefit-header>
+                        <div *ngIf="serviceType != 'both'" class="row">
+                            <div class="col-md-6">
+                                <app-coreflex-tab [benefitType]="serviceType" [notified]="notify" [parentForm]="parentForm"
+                                    [factoryObj]="benefitTabObj" (onSaveSubmitClick)="saveCoreFlexBenefit($event)">
+                                </app-coreflex-tab>
+                            </div>
+                            <div class="col-md-6">
+                                <p class="benefitHeading ">Benefits to include</p>
+                                <div class="row" *ngFor="let data of fields; let index = index">
+                                    <div class="col-md-12" *ngIf="data.type == 'core'">
+                                        <div class="form-check">
+                                            <label class="form-check-label">
+                                                <input class="form-check-input" type="checkbox"
+                                                    [formControlName]="data.id"
+                                                    (change)="CheckBoxesOnChange($event,index, data.obj)">{{data.label}}
+                                                <span class="form-check-sign">
+                                                    <span class="check"></span>
+                                                </span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row col-md-12">
+                                <div id="accordion" role="tablist" class="accordion md-accordion col-md-12">
+                                    <div *ngFor="let data of fields; let index = index">
+                                        <div class="card card-collapse"
+                                            *ngIf="data.type == 'core' && data.obj.param.isBenefitChecked">
+                                            <a data-toggle="collapse" class="collapsed" [href]="'#collapse' + index"
+                                                aria-expanded="true">
+                                                <div class="card-header" role="tab" id="headingOne">
+                                                    <h5 class="mb-0 accordion-header-txt">
+                                                        {{data.label}}
+                                                        <i class="material-icons tabError" style="float:right;"
+                                                            matTooltip="Error"
+                                                            *ngIf="!data.obj.isTabFormsValid() || !data.obj.formValid">error</i>
+                                                        <!-- <i class="material-icons">keyboard_arrow_down</i> -->
+                                                        <img src="./assets/img/Vector.png" alt="expand more"
+                                                            class="expandicon" />
+                                                    </h5>
+                                                </div>
+                                            </a>
+                                            <div [id]="'collapse' + index" class="collapse"
+                                                [ngClass]="index == constTabName.finalMoveTransportation ? 'show' : ''"
+                                                role="tabpanel" data-parent="#accordion">
+                                                <div *ngIf="index == constTabName.finalMoveTransportation">
+                                                    <app-final-transportation
+                                                        *ngIf="data.obj.param.isBenefitChecked && !data.obj.showTab()"
+                                                        [notified]="notify" [tabName]="" [parentForm]="parentForm"
+                                                        [factoryObj]="data.obj"
+                                                        [ModuleType]="'coreflex'"
+                                                        (onSaveSubmitClick)="getChildFormData($event,data.id)">
+                                                    </app-final-transportation>
+                                                </div>
+                                                <div *ngIf="index == constTabName.finalMoveLodging">
+                                                    <app-final-lodging
+                                                        *ngIf="data.obj.param.isBenefitChecked && !data.obj.showTab()"
+                                                        [notified]="notify" [tabName]="" [parentForm]="parentForm"
+                                                        [factoryObj]="data.obj" 
+                                                        (onSaveSubmitClick)="getChildFormData($event,data.id)">
+                                                    </app-final-lodging>
+                                                </div>
+                                                <div *ngIf="index == constTabName.finalMoveMeals">
+                                                    <app-final-meals
+                                                        *ngIf="data.obj.param.isBenefitChecked && !data.obj.showTab()"
+                                                        [notified]="notify" [tabName]="" [parentForm]="parentForm"
+                                                        [factoryObj]="data.obj"
+                                                        (onSaveSubmitClick)="getChildFormData($event,data.id)">
+                                                    </app-final-meals>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <mat-tab-group [(selectedIndex)]="TabIndex" *ngIf="serviceType == 'both'" class="m-1">
+                            <mat-tab *ngFor="let tab of coreFlexTab; let ind = index">
+                                <ng-template mat-tab-label>{{tab.value}}
+                                    <i class="material-icons tabError" matTooltip="Error"
+                                        *ngIf="benefitTabObj.showError(tab.name)">error</i>
+                                </ng-template>
+                                <div class="row col-md-12" style="height: initial;">
+                                    <div class="col-md-6">
+                                        <app-coreflex-tab [benefitType]="tab.name" [notified]="notify" [parentForm]="parentForm"
+                                            [factoryObj]="benefitTabObj"
+                                            (onSaveSubmitClick)="saveCoreFlexBenefit($event)"></app-coreflex-tab>
+                                    </div>
+                                    <ng-container>
+                                        <div class="col-md-6">
+                                            <p class="benefitHeading ">Benefits to include</p>
+                                            <div class="row" *ngFor="let data of fields; let index = index">
+                                                <div class="col-md-12" *ngIf="data.type == tab.name">
+                                                    <div class="form-check">
+                                                        <label class="form-check-label">
+                                                            <input class="form-check-input" type="checkbox"
+                                                                [formControlName]="data.id"
+                                                                (change)="CheckBoxesOnChange($event,index, data.obj)">{{data.label}}
+                                                            <span class="form-check-sign">
+                                                                <span class="check"></span>
+                                                            </span>
+                                                        </label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row col-md-12">
+                                            <div id="accordion" role="tablist" class="accordion md-accordion col-md-12">
+                                                <div *ngFor="let data of fields; let index = index">
+                                                    <div class="card card-collapse"
+                                                        *ngIf="data.type == tab.name && data.obj.param.isBenefitChecked">
+                                                        <a data-toggle="collapse" class="collapsed"
+                                                            [href]="'#collapse' + index" aria-expanded="true">
+                                                            <div class="card-header" role="tab" id="headingOne">
+                                                                <h5 class="mb-0 accordion-header-txt">
+                                                                    {{data.label}}
+                                                                    <i class="material-icons tabError"
+                                                                        style="float:right;" matTooltip="Error"
+                                                                        *ngIf="!data.obj.isTabFormsValid() || !data.obj.formValid">error</i>
+                                                                    <!-- <i class="material-icons">keyboard_arrow_down</i> -->
+                                                                    <img src="./assets/img/Vector.png" alt="expand more"
+                                                                        class="expandicon" />
+                                                                </h5>
+                                                            </div>
+                                                        </a>
+                                                        <div [id]="'collapse' + index" class="collapse"
+                                                            [ngClass]="index == constTabName.finalMoveTransportation ? 'show' : ''"
+                                                            role="tabpanel" data-parent="#accordion">
+                                                            <div
+                                                                *ngIf="index == constTabName.finalMoveTransportation  || index == constTabName.finalMoveTransportationFlex">
+                                                                <app-final-transportation
+                                                                    *ngIf="data.obj.param.isBenefitChecked && !data.obj.showTab()"
+                                                                    [notified]="notify" [tabName]=""
+                                                                    [parentForm]="parentForm ? parentForm[tab.name]['data']:''" [factoryObj]="data.obj"
+                                                                    [ModuleType]="'coreflex'"
+                                                                    (onSaveSubmitClick)="getChildFormData($event,data.id)">
+                                                                </app-final-transportation>
+                                                            </div>
+                                                            <div
+                                                                *ngIf="index == constTabName.finalMoveLodging || index == constTabName.finalMoveLodgingFlex">
+                                                                <app-final-lodging
+                                                                    *ngIf="data.obj.param.isBenefitChecked && !data.obj.showTab()"
+                                                                    [notified]="notify" [tabName]=""
+                                                                    [parentForm]="parentForm ? parentForm[tab.name]['data']:''" [factoryObj]="data.obj"                                                                  
+                                                                    (onSaveSubmitClick)="getChildFormData($event,data.id)">
+                                                                </app-final-lodging>
+                                                            </div>
+                                                            <div
+                                                                *ngIf="index == constTabName.finalMoveMeals || index == constTabName.finalMoveMealsFlex">
+                                                                <app-final-meals
+                                                                    *ngIf="data.obj.param.isBenefitChecked && !data.obj.showTab()"
+                                                                    [notified]="notify" [tabName]=""
+                                                                    [parentForm]="parentForm ? parentForm[tab.name]['data']:''" [factoryObj]="data.obj"
+                                                                    (onSaveSubmitClick)="getChildFormData($event,data.id)">
+                                                                </app-final-meals>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </ng-container>
+                                </div>
+                            </mat-tab>
+                        </mat-tab-group>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <div class="pull-left">
+                                        <button mat-raised-button type="submit" class="btn btn-info btn-back"
+                                            (click)="back()">BACK</button>
+                                        <button type="submit" class="btn-exit" (click)="exit()">EXIT</button>
+                                    </div>
+                                    <div class="pull-right">
+                                        <button mat-raised-button type="submit" class="btn btn-info btn-save"
+                                            (click)="save(actionType.Save)">SAVE AS DRAFT</button>
+                                        <button mat-raised-button type="submit" class="btn btn-info btn-next"
+                                            (click)="save(isSubmit ? actionType.Submit : actionType.Next)">{{showButtonLabel()}}</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form><br>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

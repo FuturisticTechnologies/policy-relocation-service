@@ -1,0 +1,185 @@
+<div class="main-content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-header card-header-info">
+                        <h4 class="card-title">View/Edit Policy Forms</h4>
+                    </div>
+                    <div class="card-body"> 
+                        <div class="course">                        
+                        
+                    <div class="row justify-content-xl-center mt-2">
+                        <div class="container-fluid">
+                            <div class="row policy-filter">
+                                <div class="form-group col-sm-6 col-md-3">
+                                    <!-- <label for="companyName" class="control-label text-secondary">Client Name</label>     -->
+                                    <input type="text" class="form-control Pform-input" id="companyName" placeholder="Client Name" name="companyName" [(ngModel)]="companyName" (keyup.enter)="filter()" >
+                                </div>
+                                <div class="form-group col-sm-6 col-md-3">
+                                    <!-- <label for="clientId" class="control-label text-secondary">Client Id</label> -->
+                                    <input type="text" class="form-control Pform-input" id="companyId" placeholder="Client Id" name="companyId" [(ngModel)]="companyId" (keyup.enter)="filter()">
+                                </div>
+                                <div class="form-group col-sm-6 col-md-3">
+                                    <!-- <label for="policyName" class="control-label text-secondary">Policy Name</label> -->
+                                    <input type="text" class="form-control Pform-input" id="policyName" placeholder="Policy Name" name="policyName" [(ngModel)]="policyName" (keyup.enter)="filter()">
+                                </div>
+                                <div class="form-group col-sm-6 col-md-3 px-0 formbuttons">
+                                    <div class="col-sm-6 col-md-7 searchpol pl-1 pr-1">
+                                        <button class="btn btn-info searchbtn" type="button" (click)="filter()" *ngIf="!isFiltering">
+                                            <img class="searchicon" src="assets/img/Vectorsearch.png" />
+                                            Search
+                                        </button>
+                                        <button class="btn btn-info searchbtn" type="button" disabled *ngIf="isFiltering" >
+                                            <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                                            Search
+                                        </button>
+                                    </div>
+                                    <div class="col-sm-6 col-md-5 px-0 clearpolicyfilter" >
+                                        <a (click)="clearFilter()" class="text-secondary clear_filter">Clear Filter</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="container-fluid policy-container">
+                        <div class="row policycontent" *ngFor="let row of pageOfItems">
+                            <div class="col-sm-6 col-md-3 policyinfo-col1" >
+                                <a (click)="viewPolicy(row.policyId, row.benefitId)" matTooltip="Policy Name">
+                                    <strong><h5 class="text-info info-pname">{{row.policyName}}</h5></strong>
+                                </a>
+                                <h6 class="text-secondary info-pclient" matTooltip="Client Name">{{row.companyName}} ({{row.companyId}})</h6>
+                                <h6 class="text-secondary info-pstatus">
+                                    <strong>Status:</strong> 
+                                    {{row.benefitStatusCode}}                                                    
+                                </h6>                                                
+                            </div>
+
+                            <div class="col-sm-6 col-md-3 policyinfo-col2">
+                                <div class="text-secondary info-ptype">
+                                    <p>Policy Type: {{getPolicyType(row.policyType)}}</p>
+                                    <p>Effective Dates: {{row.policyEffectiveDate | date:'mediumDate'}} - {{row.policyEndDate | date:'mediumDate'}}</p>
+                                    <p>Employee Type: {{getEmployeeType(row.employeeType)}}</p>
+                                    <p>Home Owner Type: {{getHomeOwnerType(row.homeOwnerType)}}</p>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-6 col-md-3 policyinfo-col3">
+                                <div class="text-secondary info-pdetails">
+                                    <p>Added By: {{row.createdByName}}</p>
+                                    <p>Added Date: {{row.createdDate | date:'mediumDate'}}</p>
+                                    <p>Updated By: {{row.updatedByName}}</p>
+                                    <p>Updated Date: {{row.updatedDate | date:'mediumDate'}}</p>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-6 col-md-3 d-flex justify-content-center align-items-center policyinfo-col4 ">
+                                <div class="row icons-action" >
+                                    <a class="text-info info-picon" (click)="viewPolicy(row.policyId, row.benefitId)" data-toggle="tooltip" data-placement="top" matTooltip="Edit">
+                                        <img class="formicon" src="assets/img/Pencil.png" />
+                                    </a>
+
+                                    <!-- <a *ngIf="!row.coreFlexInd" class="text-info info-picon" (click)="clone(row.clientId,row.companyName,row.policyName, row.policyId)" data-toggle="tooltip" data-placement="top" matTooltip="Clone">
+                                        <img class="formicon" src="assets/img/vectorcopy.png" />
+                                    </a> 
+
+                                    <a *ngIf="((row.benefitStatusCode=='DRAFT' && !row.coreFlexInd) || (!row.coreFlexInd))" (click)="delete(row.benefitId)" class="text-info info-picon" data-toggle="tooltip" data-placement="top" matTooltip="Delete">
+                                        <img class="formicon" src="assets/img/Vectordelete.png" />
+                                    </a>  -->
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="row policy-pagination">
+                            <div class="form-group md-col-12 pagination card-footer pb-0 pt-3">
+                                <!-- Item Per Page: <ng-select [items]="itemPerPage"
+                                                bindLabel="name"
+                                                bindValue="value"
+                                                placeholder="Select"
+                                                (change)="itemPerPage_onChange($event)">
+                                </ng-select> -->
+                                <jw-pagination [items]="policyData" [pageSize]="pageSize" (changePage)="onChangePage($event)"></jw-pagination>
+                            </div>
+                        </div>
+                        </div>
+
+                        <!--table class="table table-striped table-hover policyinfo">
+                            <tbody>
+                            <tr *ngFor="let row of pageOfItems">
+                                <td>
+                                    <div class="container policy-container">
+                                        <div class="row">
+                                            <div class="col col-3 policyinfo-col1 px-0" >
+                                                <a style="cursor: pointer;" (click)="viewPolicy(row.policyId)" matTooltip="Policy Name">
+                                                    <strong><h5 class="text-info info-pname">{{row.policyName}}</h5></strong>
+                                                </a>
+                                                <h6 class="text-secondary info-pclient" matTooltip="Client Name">{{row.companyName}} ({{row.clientId}})</h6>
+                                                <h6 class="text-secondary info-pstatus">
+                                                    <strong>Status:</strong> 
+                                                    {{row.benefitStatusCode}}                                                    
+                                                </h6>                                                
+                                            </div>
+            
+                                            <div class="col col-4 policyinfo-col2 px-0">
+                                                <div class="text-secondary info-ptype">
+                                                    <p>Policy Type: {{getPolicyType(row.policyType)}}</p>
+                                                    <p>Effective Dates: {{row.policyEffectiveDate | date:'mediumDate'}} - {{row.policyEndDate | date:'mediumDate'}}</p>
+                                                    <p>Employee Type: {{getEmployeeType(row.employeeType)}}</p>
+                                                    <p>Home Owner Type: {{getHomeOwnerType(row.homeOwnerType)}}</p>
+                                                </div>
+                                            </div>
+
+                                            <div class="col col-3 policyinfo-col3 px-0">
+                                                <div class="text-secondary info-pdetails">
+                                                    <p>Added By: {{row.createdByName}}</p>
+                                                    <p>Added Date: {{row.createdDate | date:'mediumDate'}}</p>
+                                                    <p>Updated By: {{row.updatedByName}}</p>
+                                                    <p>Updated Date: {{row.updatedDate | date:'mediumDate'}}</p>
+                                                </div>
+                                            </div>
+            
+                                            <div class="col col-2 mt-3 d-flex justify-content-center align-content-between policyinfo-col4">
+                                                <div class="row">
+                                                    <a class="text-info info-picon" (click)="viewPolicy(row.policyId)" data-toggle="tooltip" data-placement="top" matTooltip="Edit">
+                                                        <i class="material-icons mr-1">edit</i>
+                                                    </a>
+            
+                                                    <a class="text-info info-picon" (click)="clone(row.clientId,row.companyName,row.policyName, row.policyId)" data-toggle="tooltip" data-placement="top" matTooltip="Clone">
+                                                        <i class="material-icons mr-1">content_copy</i>
+                                                    </a>
+
+                                                    <a *ngIf="row.benefitStatusCode=='DRAFT'" (click)="delete(row.generalInfoId)" class="text-info info-picon" data-toggle="tooltip" data-placement="top" matTooltip="Delete">
+                                                        <i class="material-icons mr-1">delete</i>
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table -->
+
+                        <!--div class="row">
+                            <div class="form-group md-col-12 pagination card-footer pb-0 pt-3">
+                                < Item Per Page: <ng-select [items]="itemPerPage"
+                                                bindLabel="name"
+                                                bindValue="value"
+                                                placeholder="Select"
+                                                (change)="itemPerPage_onChange($event)">
+                                </ng-select> >
+                                <jw-pagination [items]="policyData" [pageSize]="pageSize" (changePage)="onChangePage($event)"></jw-pagination>
+                            </div>
+                        </div -->
+                    </div>
+                    
+                    </div>
+                </div>
+            </div>
+  
+            
+        </div>
+    </div>
+  </div>
+  

@@ -1,0 +1,1086 @@
+<div class="main-content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-header card-header-info pcard-header" style="background-color:lightslategray">
+                        <h4 class="card-title">Household Goods</h4>
+                    </div>
+                    <div class="card-body cbx-label"> 
+                        <form [formGroup]="formObj">
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="form-check">
+                                        <label class="form-check-label">
+                                            <input 
+                                                class="form-check-input" 
+                                                type="checkbox" 
+                                                formControlName="vanline"
+                                                (change)="vanlineCheckBoxes_onChange($event, chkEnum.ChkBenefit)">
+                                            US Domestic Vanline Shipment
+                                            <span class="form-check-sign">
+                                                <span class="check"></span>
+                                            </span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-md-4" *ngIf="employeeType === 'BOTHDIFF'">
+                                    <div class="form-check">
+                                        <label class="form-check-label">
+                                            <input
+                                             class="form-check-input"
+                                             type="checkbox"
+                                             formControlName="houseHoldUSDomesticVanShipEmpTypeInd"
+                                             (change)="vanlineCheckBoxes_onChange($event, chkEnum.ChkEmpType)">
+                                             Benefit differs for Employee types
+                                            <span class="form-check-sign">
+                                                <span class="check"></span>
+                                            </span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-md-4" *ngIf="homeOwnerType === 'BOTHDIFF'">
+                                    <div class="form-check">
+                                        <label class="form-check-label">
+                                            <input
+                                             class="form-check-input"
+                                             type="checkbox"
+                                             formControlName="houseHoldUSDomesticVanShipHomeTypeInd"
+                                             (change)="vanlineCheckBoxes_onChange($event, chkEnum.ChkHomeOwner)">
+                                             Benefit differs for Homeowner types
+                                            <span class="form-check-sign">
+                                                <span class="check"></span>
+                                            </span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div> 
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="form-check">
+                                        <label class="form-check-label">
+                                            <input 
+                                                class="form-check-input" 
+                                                type="checkbox" 
+                                                formControlName="auto"
+                                                (change)="autoShipmentCheckBoxes_onChange($event, chkEnum.ChkBenefit)">
+                                            Auto Shipment
+                                            <span class="form-check-sign">
+                                                <span class="check"></span>
+                                            </span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-md-4" *ngIf="employeeType === 'BOTHDIFF'">
+                                    <div class="form-check">
+                                        <label class="form-check-label">
+                                            <input
+                                             class="form-check-input"
+                                             type="checkbox"
+                                             formControlName="houseHoldAutoShipmentEmpTypeInd"
+                                             (change)="autoShipmentCheckBoxes_onChange($event, chkEnum.ChkEmpType)">
+                                             Benefit differs for Employee types
+                                            <span class="form-check-sign">
+                                                <span class="check"></span>
+                                            </span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-md-4" *ngIf="homeOwnerType === 'BOTHDIFF'">
+                                    <div class="form-check">
+                                        <label class="form-check-label">
+                                            <input
+                                             class="form-check-input"
+                                             type="checkbox"
+                                             formControlName="houseHoldAutoShipmentHomeTypeInd"
+                                             (change)="autoShipmentCheckBoxes_onChange($event, chkEnum.ChkHomeOwner)">
+                                             Benefit differs for Homeowner types
+                                            <span class="form-check-sign">
+                                                <span class="check"></span>
+                                            </span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="form-check">
+                                        <label class="form-check-label">
+                                            <input 
+                                                class="form-check-input" 
+                                                type="checkbox" 
+                                                formControlName="selfMove"
+                                                (change)="selfMoveCheckBoxes_onChange($event, chkEnum.ChkBenefit)">
+                                            Self Move
+                                            <span class="form-check-sign">
+                                                <span class="check"></span>
+                                            </span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-md-4" *ngIf="employeeType === 'BOTHDIFF'">
+                                    <div class="form-check">
+                                        <label class="form-check-label">
+                                            <input
+                                             class="form-check-input"
+                                             type="checkbox"
+                                             formControlName="houseHoldSelfEmpTypeInd"
+                                             (change)="selfMoveCheckBoxes_onChange($event, chkEnum.ChkEmpType)">
+                                             Benefit differs for Employee types
+                                            <span class="form-check-sign">
+                                                <span class="check"></span>
+                                            </span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-md-4" *ngIf="homeOwnerType === 'BOTHDIFF'">
+                                    <div class="form-check">
+                                        <label class="form-check-label">
+                                            <input
+                                             class="form-check-input"
+                                             type="checkbox"
+                                             formControlName="houseHoldSelfMoveHomeTypeInd"
+                                             (change)="selfMoveCheckBoxes_onChange($event, chkEnum.ChkHomeOwner)">
+                                             Benefit differs for Homeowner types
+                                            <span class="form-check-sign">
+                                                <span class="check"></span>
+                                            </span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div> 
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="form-check">
+                                        <label class="form-check-label">
+                                            <input 
+                                                class="form-check-input" 
+                                                type="checkbox" 
+                                                formControlName="air"
+                                                (change)="airShipmentCheckBoxes_onChange($event, chkEnum.ChkBenefit)">
+                                            Air Shipment
+                                            <span class="form-check-sign">
+                                                <span class="check"></span>
+                                            </span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-md-4" *ngIf="employeeType === 'BOTHDIFF'">
+                                    <div class="form-check">
+                                        <label class="form-check-label">
+                                            <input
+                                             class="form-check-input"
+                                             type="checkbox"
+                                             formControlName="houseHoldAirShipmentEmpTypeInd"
+                                             (change)="airShipmentCheckBoxes_onChange($event, chkEnum.ChkEmpType)">
+                                             Benefit differs for Employee types
+                                            <span class="form-check-sign">
+                                                <span class="check"></span>
+                                            </span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-md-4" *ngIf="homeOwnerType === 'BOTHDIFF'">
+                                    <div class="form-check">
+                                        <label class="form-check-label">
+                                            <input
+                                             class="form-check-input"
+                                             type="checkbox"
+                                             formControlName="houseHoldAirShipmentHomeTypeInd"
+                                             (change)="airShipmentCheckBoxes_onChange($event, chkEnum.ChkHomeOwner)">
+                                             Benefit differs for Homeowner types
+                                            <span class="form-check-sign">
+                                                <span class="check"></span>
+                                            </span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="form-check">
+                                        <label class="form-check-label">
+                                            <input 
+                                                class="form-check-input" 
+                                                type="checkbox" 
+                                                formControlName="sea"
+                                                (change)="seaShipmentCheckBoxes_onChange($event, chkEnum.ChkBenefit)">
+                                            Sea Shipment
+                                            <span class="form-check-sign">
+                                                <span class="check"></span>
+                                            </span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-md-4" *ngIf="employeeType === 'BOTHDIFF'">
+                                    <div class="form-check">
+                                        <label class="form-check-label">
+                                            <input
+                                             class="form-check-input"
+                                             type="checkbox"
+                                             formControlName="houseHoldSeaShipmentEmpTypeInd"
+                                             (change)="seaShipmentCheckBoxes_onChange($event, chkEnum.ChkEmpType)">
+                                             Benefit differs for Employee types
+                                            <span class="form-check-sign">
+                                                <span class="check"></span>
+                                            </span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-md-4" *ngIf="homeOwnerType === 'BOTHDIFF'">
+                                    <div class="form-check">
+                                        <label class="form-check-label">
+                                            <input
+                                             class="form-check-input"
+                                             type="checkbox"
+                                             formControlName="houseHoldSeaShipmentHomeTypeInd"
+                                             (change)="seaShipmentCheckBoxes_onChange($event, chkEnum.ChkHomeOwner)">
+                                             Benefit differs for Homeowner types
+                                            <span class="form-check-sign">
+                                                <span class="check"></span>
+                                            </span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>   
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="form-check">
+                                        <label class="form-check-label">
+                                            <input 
+                                                class="form-check-input" 
+                                                type="checkbox" 
+                                                formControlName="nonUsInland"
+                                                (change)="nonUSInlandCheckBoxes_onChange($event, chkEnum.ChkBenefit)">
+                                            Non-US Inland Shipment
+                                            <span class="form-check-sign">
+                                                <span class="check"></span>
+                                            </span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-md-4" *ngIf="employeeType === 'BOTHDIFF'">
+                                    <div class="form-check">
+                                        <label class="form-check-label">
+                                            <input
+                                             class="form-check-input"
+                                             type="checkbox"
+                                             formControlName="nonUSInlandShipmentEmpTypeInd"
+                                             (change)="nonUSInlandCheckBoxes_onChange($event, chkEnum.ChkEmpType)">
+                                             Benefit differs for Employee types
+                                            <span class="form-check-sign">
+                                                <span class="check"></span>
+                                            </span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-md-4" *ngIf="homeOwnerType === 'BOTHDIFF'">
+                                    <div class="form-check">
+                                        <label class="form-check-label">
+                                            <input
+                                             class="form-check-input"
+                                             type="checkbox"
+                                             formControlName="nonUSInlandShipmentHomeTypeInd"
+                                             (change)="nonUSInlandCheckBoxes_onChange($event, chkEnum.ChkHomeOwner)">
+                                             Benefit differs for Homeowner types
+                                            <span class="form-check-sign">
+                                                <span class="check"></span>
+                                            </span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>  
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="form-check">
+                                        <label class="form-check-label">
+                                            <input 
+                                                class="form-check-input" 
+                                                type="checkbox" 
+                                                formControlName="permStorage"
+                                                (change)="permanentStorageCheckBoxes_onChange($event, chkEnum.ChkBenefit)">
+                                            Permanent Storage
+                                            <span class="form-check-sign">
+                                                <span class="check"></span>
+                                            </span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-md-4" *ngIf="employeeType === 'BOTHDIFF'">
+                                    <div class="form-check">
+                                        <label class="form-check-label">
+                                            <input
+                                             class="form-check-input"
+                                             type="checkbox"
+                                             formControlName="permanentStorageEmpTypeInd"
+                                             (change)="permanentStorageCheckBoxes_onChange($event, chkEnum.ChkEmpType)">
+                                             Benefit differs for Employee types
+                                            <span class="form-check-sign">
+                                                <span class="check"></span>
+                                            </span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-md-4" *ngIf="homeOwnerType === 'BOTHDIFF'">
+                                    <div class="form-check">
+                                        <label class="form-check-label">
+                                            <input
+                                             class="form-check-input"
+                                             type="checkbox"
+                                             formControlName="permanentStorageHomeTypeInd"
+                                             (change)="permanentStorageCheckBoxes_onChange($event, chkEnum.ChkHomeOwner)">
+                                             Benefit differs for Homeowner types
+                                            <span class="form-check-sign">
+                                                <span class="check"></span>
+                                            </span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>    
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="form-check">
+                                        <label class="form-check-label">
+                                            <input 
+                                                class="form-check-input" 
+                                                type="checkbox" 
+                                                formControlName="pet"
+                                                (change)="petShipmentCheckBoxes_onChange($event, chkEnum.ChkBenefit)">
+                                            Pet Shipment
+                                            <span class="form-check-sign">
+                                                <span class="check"></span>
+                                            </span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-md-4" *ngIf="employeeType === 'BOTHDIFF'">
+                                    <div class="form-check">
+                                        <label class="form-check-label">
+                                            <input
+                                             class="form-check-input"
+                                             type="checkbox"
+                                             formControlName="petShipmentEmpTypeInd"
+                                             (change)="petShipmentCheckBoxes_onChange($event, chkEnum.ChkEmpType)">
+                                             Benefit differs for Employee types
+                                            <span class="form-check-sign">
+                                                <span class="check"></span>
+                                            </span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-md-4" *ngIf="homeOwnerType === 'BOTHDIFF'">
+                                    <div class="form-check">
+                                        <label class="form-check-label">
+                                            <input
+                                             class="form-check-input"
+                                             type="checkbox"
+                                             formControlName="petShipmentHomeTypeInd"
+                                             (change)="petShipmentCheckBoxes_onChange($event, chkEnum.ChkHomeOwner)">
+                                             Benefit differs for Homeowner types
+                                            <span class="form-check-sign">
+                                                <span class="check"></span>
+                                            </span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>    
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="form-check">
+                                        <label class="form-check-label">
+                                            <input 
+                                                class="form-check-input" 
+                                                type="checkbox" 
+                                                formControlName="discardDonate"
+                                                (change)="discardDonateCheckBoxes_onChange($event, chkEnum.ChkBenefit)">
+                                            Discard and Donate
+                                            <span class="form-check-sign">
+                                                <span class="check"></span>
+                                            </span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-md-4" *ngIf="employeeType === 'BOTHDIFF'">
+                                    <div class="form-check">
+                                        <label class="form-check-label">
+                                            <input
+                                             class="form-check-input"
+                                             type="checkbox"
+                                             formControlName="discardDonateEmpTypeInd"
+                                             (change)="discardDonateCheckBoxes_onChange($event, chkEnum.ChkEmpType)">
+                                             Benefit differs for Employee types
+                                            <span class="form-check-sign">
+                                                <span class="check"></span>
+                                            </span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-md-4" *ngIf="homeOwnerType === 'BOTHDIFF'">
+                                    <div class="form-check">
+                                        <label class="form-check-label">
+                                            <input
+                                             class="form-check-input"
+                                             type="checkbox"
+                                             formControlName="discardDonateHomeTypeInd"
+                                             (change)="discardDonateCheckBoxes_onChange($event, chkEnum.ChkHomeOwner)">
+                                             Benefit differs for Homeowner types
+                                            <span class="form-check-sign">
+                                                <span class="check"></span>
+                                            </span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+    
+                            <!-- <div class="row">
+                                <div class="col-md-4">
+                                    <div class="form-check">
+                                        <label class="form-check-label">
+                                            <input 
+                                                class="form-check-input" 
+                                                type="checkbox" 
+                                                formControlName="internationalMoverShipment"
+                                                (change)="internationMoverCheckBoxes_onChange($event, chkEnum.ChkBenefit)">
+                                            International Mover (IMVR) Shipment
+                                            <span class="form-check-sign">
+                                                <span class="check"></span>
+                                            </span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-md-4" *ngIf="employeeType === 'BOTHDIFF'">
+                                    <div class="form-check">
+                                        <label class="form-check-label">
+                                            <input
+                                             class="form-check-input"
+                                             type="checkbox"
+                                             formControlName="internationalMoverShipmentEmpTypeInd"
+                                             (change)="internationMoverCheckBoxes_onChange($event, chkEnum.ChkEmpType)">Benefit differs for Employee types
+                                            <span class="form-check-sign">
+                                                <span class="check"></span>
+                                            </span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-md-4" *ngIf="homeOwnerType === 'BOTHDIFF'">
+                                    <div class="form-check">
+                                        <label class="form-check-label">
+                                            <input
+                                             class="form-check-input"
+                                             type="checkbox"
+                                             formControlName="internationalMoverShipmentHomeTypeInd"
+                                             (change)="internationMoverCheckBoxes_onChange($event, chkEnum.ChkHomeOwner)">Benefit differs for Homeowner types
+                                            <span class="form-check-sign">
+                                                <span class="check"></span>
+                                            </span>
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                            </div> -->
+    
+                            <!-- <div class="row">
+                                <div class="col-md-4">
+                                    <div class="form-check">
+                                        <label class="form-check-label">
+                                            <input 
+                                                class="form-check-input" 
+                                                type="checkbox" 
+                                                formControlName="insurance"
+                                                (change)="insuranceCheckBoxes_onChange($event, chkEnum.ChkBenefit)">
+                                            Household Goods Insurance
+                                            <span class="form-check-sign">
+                                                <span class="check"></span>
+                                            </span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-md-4" *ngIf="employeeType === 'BOTHDIFF'">
+                                    <div class="form-check">
+                                        <label class="form-check-label">
+                                            <input
+                                             class="form-check-input"
+                                             type="checkbox"
+                                             formControlName="householdGoodsInsuranceEmpTypeInd"
+                                             (change)="insuranceCheckBoxes_onChange($event, chkEnum.ChkEmpType)">
+                                             Benefit differs for Employee types
+                                            <span class="form-check-sign">
+                                                <span class="check"></span>
+                                            </span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-md-4" *ngIf="homeOwnerType === 'BOTHDIFF'">
+                                    <div class="form-check">
+                                        <label class="form-check-label">
+                                            <input
+                                             class="form-check-input"
+                                             type="checkbox"
+                                             formControlName="householdGoodsInsuranceHomeTypeInd"
+                                             (change)="insuranceCheckBoxes_onChange($event, chkEnum.ChkHomeOwner)">
+                                             Benefit differs for Homeowner types
+                                            <span class="form-check-sign">
+                                                <span class="check"></span>
+                                            </span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div> -->
+
+                            <!--Collapse Panels-->
+
+                            <!--US Domestic Vanline Shipment-->
+                            <div class="row" *ngIf="usDomesticVanlineShipmentObj.param.isBenefitChecked">
+                                <div id="accordion" role="tablist" class="col-md-12 accordion md-accordion">
+                                    <div class="card card-collapse">
+                                        <a class="collapsed" data-toggle="collapse" href="#collapseOne" aria-expanded="false" aria-controls="collapseOne">
+                                        <div class="card-header" role="tab" id="headingOne">
+                                        <h5 class="mb-0 accordion-header-txt">
+                                            US Domestic Vanline Shipment
+                                            <i class="material-icons tabError"
+                                                style="float:right;"
+                                                matTooltip="Error" 
+                                                *ngIf="!usDomesticVanlineShipmentObj.isTabFormsValid() || !usDomesticVanlineShipmentObj.formValid">error</i>
+                                            <!-- <i class="material-icons">keyboard_arrow_down</i> -->
+                                            <img src="./assets/img/Vector.png" alt="expand more" class="expandicon"/>
+                                        </h5>
+                                        </div>
+                                        </a>
+                                      <div id="collapseOne" class="collapse" role="tabpanel" aria-labelledby="headingOne" data-parent="#accordion">
+                                        <div class="card-body">
+                                            <!--US Domestic Vanline-->
+                                            <app-us-domenstic-vanline-shipment
+                                                *ngIf="usDomesticVanlineShipmentObj.param.isBenefitChecked && !usDomesticVanlineShipmentObj.showTab()"
+                                                [notified]="notify"
+                                                [tabName]=""
+                                                [parentForm]="parentForm" 
+                                                [factoryObj]="usDomesticVanlineShipmentObj"
+                                                (onSaveSubmitClick)="getUSDomesticVanlineFormData($event)"
+                                                (onFormChanged)="onUSDomesticVanlineShipmentChange($event)"></app-us-domenstic-vanline-shipment>
+                                            
+                                                <mat-tab-group *ngIf="usDomesticVanlineShipmentObj.param.isBenefitChecked && usDomesticVanlineShipmentObj.showTab()">
+                                                    <mat-tab *ngFor="let tab of usDomesticVanlineShipmentTabs; let index = index">
+                                                        <ng-template mat-tab-label>{{ tab }}
+                                                            <i class="material-icons tabError"
+                                                                matTooltip="Error" 
+                                                                *ngIf="usDomesticVanlineShipmentObj.showError(tab)">error</i>
+                                                        </ng-template>
+                                                        <app-us-domenstic-vanline-shipment 
+                                                            [notified]="notify" 
+                                                            [tabName]="tab"
+                                                            [parentForm]="parentForm" 
+                                                            [factoryObj]="usDomesticVanlineShipmentObj"
+                                                            (onSaveSubmitClick)="getUSDomesticVanlineFormData($event)"
+                                                            (onFormChanged)="onUSDomesticVanlineShipmentChange($event)"></app-us-domenstic-vanline-shipment>
+                                                    </mat-tab>
+                                                </mat-tab-group>
+                                        </div>
+                                      </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!--Auto Shipment-->
+                            <div class="row" *ngIf="autoShipmentObj.param.isBenefitChecked">
+                                <div id="accordion" role="tablist" class="col-md-12 accordion md-accordion">
+                                    <div class="card card-collapse last-collapse">
+                                        <a class="collapsed" data-toggle="collapse" href="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                        <div class="card-header" role="tab" id="headingTwo">
+                                        <h5 class="mb-0 accordion-header-txt">
+                                            Auto Shipment
+                                            <i class="material-icons tabError"
+                                                style="float:right;"
+                                                matTooltip="Error" 
+                                                *ngIf="!autoShipmentObj.isTabFormsValid() || !autoShipmentObj.formValid">error</i>
+                                            <!-- <i class="material-icons">keyboard_arrow_down</i> -->
+                                            <img src="./assets/img/Vector.png" alt="expand more" class="expandicon"/>
+                                        </h5>
+                                        </div>
+                                        </a>
+                                      <div id="collapseTwo" class="collapse" role="tabpanel" aria-labelledby="headingTwo" data-parent="#accordion">
+                                        <div class="card-body">
+                                            <!--Auto Shipment-->
+                                            <app-auto-shipment
+                                                *ngIf="autoShipmentObj.param.isBenefitChecked && !autoShipmentObj.showTab()"
+                                                [notified]="notify"
+                                                [tabName]="" 
+                                                [parentForm]="parentForm"
+                                                [factoryObj]="autoShipmentObj"
+                                                (onSaveSubmitClick)="getAutoShipmentFormData($event)"
+                                                (onFormChanged)="onAutoShipmentChange($event)"></app-auto-shipment>
+
+                                                <mat-tab-group *ngIf="autoShipmentObj.param.isBenefitChecked && autoShipmentObj.showTab()">
+                                                    <mat-tab *ngFor="let tab of autoShipmentTabs; let index = index">
+                                                        <ng-template mat-tab-label>{{ tab }}
+                                                            <i class="material-icons tabError"
+                                                                matTooltip="Error" 
+                                                                *ngIf="autoShipmentObj.showError(tab)">error</i>
+                                                        </ng-template>
+                                                        <app-auto-shipment 
+                                                            [notified]="notify" 
+                                                            [tabName]="tab" 
+                                                            [parentForm]="parentForm"
+                                                            [factoryObj]="autoShipmentObj"
+                                                            (onSaveSubmitClick)="getAutoShipmentFormData($event)"
+                                                            (onFormChanged)="onAutoShipmentChange($event)"></app-auto-shipment>
+                                                    </mat-tab>
+                                                </mat-tab-group>
+                                        </div>
+                                      </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!--Self Move-->
+                            <div class="row" *ngIf="selfMoveObj.param.isBenefitChecked">
+                                <div id="accordion" role="tablist" class="col-md-12 accordion md-accordion">
+                                    <div class="card card-collapse last-collapse">
+                                        <a class="collapsed" data-toggle="collapse" href="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                        <div class="card-header" role="tab" id="headingThree">
+                                        <h5 class="mb-0 accordion-header-txt">
+                                            Self Move
+                                            <i class="material-icons tabError"
+                                                style="float:right;"
+                                                matTooltip="Error" 
+                                                *ngIf="!selfMoveObj.isTabFormsValid() || !selfMoveObj.formValid">error</i>
+                                            <!-- <i class="material-icons">keyboard_arrow_down</i> -->
+                                            <img src="./assets/img/Vector.png" alt="expand more" class="expandicon"/>
+                                        </h5>
+                                        </div>
+                                        </a>
+                                      <div id="collapseThree" class="collapse" role="tabpanel" aria-labelledby="headingThree" data-parent="#accordion">
+                                        <div class="card-body">
+                                           <!--Self Move-->
+                                           <app-self-move
+                                                *ngIf="selfMoveObj.param.isBenefitChecked && !selfMoveObj.showTab()"
+                                                [notified]="notify"
+                                                [tabName]="" 
+                                                [parentForm]="parentForm"
+                                                [factoryObj]="selfMoveObj"
+                                                (onSaveSubmitClick)="getSelfMoveFormData($event)"></app-self-move>
+
+                                                <mat-tab-group *ngIf="selfMoveObj.param.isBenefitChecked && selfMoveObj.showTab()">
+                                                    <mat-tab *ngFor="let tab of selfMoveTabs; let index = index">
+                                                        <ng-template mat-tab-label>{{ tab }}
+                                                            <i class="material-icons tabError"
+                                                                matTooltip="Error" 
+                                                                *ngIf="selfMoveObj.showError(tab)">error</i>
+                                                        </ng-template>
+                                                        <app-self-move 
+                                                            [notified]="notify" 
+                                                            [tabName]="tab"
+                                                            [parentForm]="parentForm" 
+                                                            [factoryObj]="selfMoveObj"
+                                                            (onSaveSubmitClick)="getSelfMoveFormData($event)"></app-self-move>
+                                                    </mat-tab>
+                                                </mat-tab-group>
+                                        </div>
+                                      </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!--Air Shipment-->
+                            <div class="row" *ngIf="airShipmentObj.param.isBenefitChecked">
+                                <div id="accordion" role="tablist" class="col-md-12 accordion md-accordion">
+                                    <div class="card card-collapse last-collapse">
+                                        <a class="collapsed" data-toggle="collapse" href="#collapse4" aria-expanded="false" aria-controls="collapse4">
+                                        <div class="card-header" role="tab" id="heading4">
+                                        <h5 class="mb-0 accordion-header-txt">
+                                            Air Shipment
+                                            <i class="material-icons tabError"
+                                                style="float:right;"
+                                                matTooltip="Error" 
+                                                *ngIf="!airShipmentObj.isTabFormsValid() || !airShipmentObj.formValid">error</i>
+                                            <!-- <i class="material-icons">keyboard_arrow_down</i> -->
+                                            <img src="./assets/img/Vector.png" alt="expand more" class="expandicon"/>
+                                        </h5>
+                                        </div>
+                                        </a>
+                                      <div id="collapse4" class="collapse" role="tabpanel" aria-labelledby="heading4" data-parent="#accordion">
+                                        <div class="card-body">
+                                            <!--Air Shipment-->
+                                            <app-air-shipment
+                                                *ngIf="airShipmentObj.param.isBenefitChecked && !airShipmentObj.showTab()"
+                                                [notified]="notify"
+                                                [tabName]="" 
+                                                [parentForm]="parentForm"
+                                                [factoryObj]="airShipmentObj"
+                                                (onSaveSubmitClick)="getAirShipmentFormData($event)"></app-air-shipment>
+
+                                                <mat-tab-group *ngIf="airShipmentObj.param.isBenefitChecked && airShipmentObj.showTab()">
+                                                    <mat-tab *ngFor="let tab of airShipmentTabs; let index = index">
+                                                        <ng-template mat-tab-label>{{ tab }}
+                                                            <i class="material-icons tabError"
+                                                                matTooltip="Error" 
+                                                                *ngIf="airShipmentObj.showError(tab)">error</i>
+                                                        </ng-template>
+                                                        <app-air-shipment 
+                                                            [notified]="notify" 
+                                                            [tabName]="tab"
+                                                            [parentForm]="parentForm" 
+                                                            [factoryObj]="airShipmentObj"
+                                                            (onSaveSubmitClick)="getAirShipmentFormData($event)"></app-air-shipment>
+                                                    </mat-tab>
+                                                </mat-tab-group>
+                                        </div>
+                                      </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!--Sea Shipment-->
+                            <div class="row" *ngIf="seaShipmentObj.param.isBenefitChecked">
+                                <div id="accordion" role="tablist" class="col-md-12 accordion md-accordion">
+                                    <div class="card card-collapse last-collapse">
+                                        <a class="collapsed" data-toggle="collapse" href="#collapse5" aria-expanded="false" aria-controls="collapse5">
+                                        <div class="card-header" role="tab" id="heading5">
+                                        <h5 class="mb-0 accordion-header-txt">
+                                            Sea Shipment
+                                            <i class="material-icons tabError"
+                                                style="float:right;"
+                                                matTooltip="Error" 
+                                                *ngIf="!seaShipmentObj.isTabFormsValid() || !seaShipmentObj.formValid">error</i>
+                                            <!-- <i class="material-icons">keyboard_arrow_down</i> -->
+                                            <img src="./assets/img/Vector.png" alt="expand more" class="expandicon"/>
+                                        </h5>
+                                        </div>
+                                        </a>
+                                      <div id="collapse5" class="collapse" role="tabpanel" aria-labelledby="heading5" data-parent="#accordion">
+                                        <div class="card-body">
+                                           <!--Sea Shipment-->
+                                           <app-sea-shipment
+                                                *ngIf="seaShipmentObj.param.isBenefitChecked && !seaShipmentObj.showTab()"
+                                                [notified]="notify"
+                                                [tabName]="" 
+                                                [parentForm]="parentForm"
+                                                [factoryObj]="seaShipmentObj"
+                                                (onSaveSubmitClick)="getSeaShipmentFormData($event)"></app-sea-shipment>
+                                            
+                                            <mat-tab-group *ngIf="seaShipmentObj.param.isBenefitChecked && seaShipmentObj.showTab()">
+                                            <mat-tab *ngFor="let tab of seaShipmentTabs; let index = index">
+                                                <ng-template mat-tab-label>{{ tab }}
+                                                    <i class="material-icons tabError"
+                                                        matTooltip="Error" 
+                                                        *ngIf="seaShipmentObj.showError(tab)">error</i>
+                                                </ng-template>
+                                                <app-sea-shipment 
+                                                    [notified]="notify" 
+                                                    [tabName]="tab"
+                                                    [parentForm]="parentForm" 
+                                                    [factoryObj]="seaShipmentObj"
+                                                    (onSaveSubmitClick)="getSeaShipmentFormData($event)"></app-sea-shipment>
+                                            </mat-tab>
+                                        </mat-tab-group>
+                                        </div>
+                                      </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!--Non US Inland Shipment-->
+                            <div class="row" *ngIf="nonUSInlandShipmentObj.param.isBenefitChecked">
+                                <div id="accordion" role="tablist" class="col-md-12 accordion md-accordion">
+                                    <div class="card card-collapse last-collapse">
+                                        <a class="collapsed" data-toggle="collapse" href="#collapse6" aria-expanded="false" aria-controls="collapse6">
+                                        <div class="card-header" role="tab" id="heading6">
+                                        <h5 class="mb-0 accordion-header-txt">
+                                            Non-US Inland Shipment
+                                            <i class="material-icons tabError"
+                                                style="float:right;"
+                                                matTooltip="Error" 
+                                                *ngIf="!nonUSInlandShipmentObj.isTabFormsValid() || !nonUSInlandShipmentObj.formValid">error</i>
+                                            <!-- <i class="material-icons">keyboard_arrow_down</i> -->
+                                            <img src="./assets/img/Vector.png" alt="expand more" class="expandicon"/>
+                                        </h5>
+                                        </div>
+                                        </a>
+                                      <div id="collapse6" class="collapse" role="tabpanel" aria-labelledby="heading6" data-parent="#accordion">
+                                        <div class="card-body">
+                                            <!--Non US Inland Shipment-->
+                                            <app-non-us-inland-shipment
+                                                *ngIf="nonUSInlandShipmentObj.param.isBenefitChecked && !nonUSInlandShipmentObj.showTab()"
+                                                [notified]="notify"
+                                                [tabName]=""
+                                                [parentForm]="parentForm" 
+                                                [factoryObj]="nonUSInlandShipmentObj"
+                                                (onSaveSubmitClick)="getNonUSInlandFormData($event)"></app-non-us-inland-shipment>
+
+                                            <mat-tab-group *ngIf="nonUSInlandShipmentObj.param.isBenefitChecked && nonUSInlandShipmentObj.showTab()">
+                                            <mat-tab *ngFor="let tab of nonUSInlandShipmentTabs; let index = index">
+                                                <ng-template mat-tab-label>{{ tab }}
+                                                    <i class="material-icons tabError"
+                                                        matTooltip="Error" 
+                                                        *ngIf="nonUSInlandShipmentObj.showError(tab)">error</i>
+                                                </ng-template>
+                                                <app-non-us-inland-shipment 
+                                                    [notified]="notify" 
+                                                    [tabName]="tab" 
+                                                    [parentForm]="parentForm"
+                                                    [factoryObj]="nonUSInlandShipmentObj"
+                                                    (onSaveSubmitClick)="getNonUSInlandFormData($event)"></app-non-us-inland-shipment>
+                                            </mat-tab>
+                                        </mat-tab-group>
+                                        </div>
+                                      </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!--Permanent Storage-->
+                            <div class="row" *ngIf="permanentStorageObj.param.isBenefitChecked">
+                                <div id="accordion" role="tablist" class="col-md-12 accordion md-accordion">
+                                    <div class="card card-collapse last-collapse">
+                                        <a class="collapsed" data-toggle="collapse" href="#collapse7" aria-expanded="false" aria-controls="collapse7">
+                                        <div class="card-header" role="tab" id="heading7">
+                                        <h5 class="mb-0 accordion-header-txt">
+                                            Permanent Storage
+                                            <i class="material-icons tabError"
+                                                style="float:right;"
+                                                matTooltip="Error" 
+                                                *ngIf="!permanentStorageObj.isTabFormsValid() || !permanentStorageObj.formValid">error</i>
+                                            <!-- <i class="material-icons">keyboard_arrow_down</i> -->
+                                            <img src="./assets/img/Vector.png" alt="expand more" class="expandicon"/>
+                                        </h5>
+                                        </div>
+                                        </a>
+                                      <div id="collapse7" class="collapse" role="tabpanel" aria-labelledby="heading7" data-parent="#accordion">
+                                        <div class="card-body">
+                                            <!--Permanent Storage-->
+                                            <app-permanant-storage
+                                                *ngIf="permanentStorageObj.param.isBenefitChecked && !permanentStorageObj.showTab()"
+                                                [notified]="notify"
+                                                [tabName]=""
+                                                [parentForm]="parentForm" 
+                                                [factoryObj]="permanentStorageObj"
+                                                (onSaveSubmitClick)="getPermanentStorageFormData($event)"></app-permanant-storage>
+
+                                            <mat-tab-group *ngIf="permanentStorageObj.param.isBenefitChecked && permanentStorageObj.showTab()">
+                                            <mat-tab *ngFor="let tab of permanentStorageTabs; let index = index">
+                                                <ng-template mat-tab-label>{{ tab }}
+                                                    <i class="material-icons tabError"
+                                                        matTooltip="Error" 
+                                                        *ngIf="permanentStorageObj.showError(tab)">error</i>
+                                                </ng-template>
+                                                <app-permanant-storage 
+                                                    [notified]="notify" 
+                                                    [tabName]="tab" 
+                                                    [parentForm]="parentForm"
+                                                    [factoryObj]="permanentStorageObj"
+                                                    (onSaveSubmitClick)="getPermanentStorageFormData($event)"></app-permanant-storage>
+                                            </mat-tab>
+                                        </mat-tab-group>
+                                        </div>
+                                      </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!--Pet Shipment-->
+                            <div class="row" *ngIf="petShipmentObj.param.isBenefitChecked">
+                                <div id="accordion" role="tablist" class="col-md-12 accordion md-accordion">
+                                    <div class="card card-collapse last-collapse">
+                                        <a class="collapsed" data-toggle="collapse" href="#collapse8" aria-expanded="false" aria-controls="collapse8">
+                                        <div class="card-header" role="tab" id="heading8">
+                                        <h5 class="mb-0 accordion-header-txt">
+                                            Pet Shipment
+                                            <i class="material-icons tabError"
+                                                style="float:right;"
+                                                matTooltip="Error" 
+                                                *ngIf="!petShipmentObj.isTabFormsValid() || !petShipmentObj.formValid">error</i>
+                                            <!-- <i class="material-icons">keyboard_arrow_down</i> -->
+                                            <img src="./assets/img/Vector.png" alt="expand more" class="expandicon"/>
+                                        </h5>
+                                        </div>
+                                        </a>
+                                      <div id="collapse8" class="collapse" role="tabpanel" aria-labelledby="heading8" data-parent="#accordion">
+                                        <div class="card-body">
+                                            <!--Pet Shipment-->
+                                            <app-pet-shipment
+                                                *ngIf="petShipmentObj.param.isBenefitChecked && !petShipmentObj.showTab()"
+                                                [notified]="notify"
+                                                [tabName]="" 
+                                                [parentForm]="parentForm"
+                                                [factoryObj]="petShipmentObj"
+                                                (onSaveSubmitClick)="getPetShipmentFormData($event)"></app-pet-shipment>
+
+                                            <mat-tab-group *ngIf="petShipmentObj.param.isBenefitChecked && petShipmentObj.showTab()">
+                                            <mat-tab *ngFor="let tab of petShipmentTabs; let index = index">
+                                                <ng-template mat-tab-label>{{ tab }}
+                                                    <i class="material-icons tabError"
+                                                        matTooltip="Error" 
+                                                        *ngIf="petShipmentObj.showError(tab)">error</i>
+                                                </ng-template>
+                                                <app-pet-shipment 
+                                                    [notified]="notify" 
+                                                    [tabName]="tab" 
+                                                    [parentForm]="parentForm"
+                                                    [factoryObj]="petShipmentObj"
+                                                    (onSaveSubmitClick)="getPetShipmentFormData($event)"></app-pet-shipment>
+                                            </mat-tab>
+                                        </mat-tab-group>
+                                        </div>
+                                      </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!--Discard And Donate-->
+                            <div class="row" *ngIf="discardAndDonateObj.param.isBenefitChecked">
+                                <div id="accordion" role="tablist" class="col-md-12 accordion md-accordion">
+                                    <div class="card card-collapse last-collapse">
+                                        <a class="collapsed" data-toggle="collapse" href="#collapse9" aria-expanded="false" aria-controls="collapse9">
+                                        <div class="card-header" role="tab" id="heading9">
+                                        <h5 class="mb-0 accordion-header-txt">
+                                            Discard and Donate
+                                            <i class="material-icons tabError"
+                                                style="float:right;"
+                                                matTooltip="Error" 
+                                                *ngIf="!discardAndDonateObj.isTabFormsValid() || !discardAndDonateObj.formValid">error</i>
+                                            <!-- <i class="material-icons">keyboard_arrow_down</i> -->
+                                            <img src="./assets/img/Vector.png" alt="expand more" class="expandicon"/>
+                                        </h5>
+                                        </div>
+                                        </a>
+                                      <div id="collapse9" class="collapse" role="tabpanel" aria-labelledby="heading9" data-parent="#accordion">
+                                        <div class="card-body">
+                                            <!--Discard And Donate-->
+                                            <app-discard-and-donate
+                                                *ngIf="discardAndDonateObj.param.isBenefitChecked && !discardAndDonateObj.showTab()"
+                                                [notified]="notify"
+                                                [tabName]="" 
+                                                [parentForm]="parentForm"
+                                                [factoryObj]="discardAndDonateObj"
+                                                (onSaveSubmitClick)="getDiscardAndDonateFormData($event)"></app-discard-and-donate>
+
+                                            <mat-tab-group *ngIf="discardAndDonateObj.param.isBenefitChecked && discardAndDonateObj.showTab()">
+                                            <mat-tab *ngFor="let tab of discardAndDonateTabs; let index = index">
+                                                <ng-template mat-tab-label>{{ tab }}
+                                                    <i class="material-icons tabError"
+                                                        matTooltip="Error" 
+                                                        *ngIf="discardAndDonateObj.showError(tab)">error</i>
+                                                </ng-template>
+                                                <app-discard-and-donate 
+                                                    [notified]="notify" 
+                                                    [tabName]="tab" 
+                                                    [parentForm]="parentForm"
+                                                    [factoryObj]="discardAndDonateObj"
+                                                    (onSaveSubmitClick)="getDiscardAndDonateFormData($event)"></app-discard-and-donate>
+                                            </mat-tab>
+                                        </mat-tab-group>
+                                        </div>
+                                      </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!--International Mover Shipment-->
+                            <!-- <div class="row" *ngIf="internationalMoverShipmentObj.param.isBenefitChecked">
+                                <div id="accordion" role="tablist" class="col-md-12">
+                                    <div class="card card-collapse last-collapse">
+                                        <a class="collapsed" data-toggle="collapse" href="#collapse10" aria-expanded="false" aria-controls="collapse10">
+                                        <div class="card-header" role="tab" id="heading10">
+                                        <h5 class="mb-0 accordion-header-txt" style="width: fit-content;">
+                                            International Mover (IMVR) Shipment
+                                            <i class="material-icons tabError"
+                                                style="float:right;"
+                                                matTooltip="Error" 
+                                                *ngIf="!internationalMoverShipmentObj.isTabFormsValid() || !internationalMoverShipmentObj.formValid">error</i>
+                                            <i class="material-icons">keyboard_arrow_down</i>
+                                        </h5>
+                                        </div>
+                                        </a>
+                                      <div id="collapse10" class="collapse" role="tabpanel" aria-labelledby="heading10" data-parent="#accordion">
+                                        <div class="card-body">                                            
+                                            <app-international-mover-shipment
+                                                *ngIf="internationalMoverShipmentObj.param.isBenefitChecked && !internationalMoverShipmentObj.showTab()"
+                                                [notified]="notify"
+                                                [tabName]="" 
+                                                [factoryObj]="internationalMoverShipmentObj"
+                                                (onSaveSubmitClick)="getInternationalMoverShipmentFormData($event)"></app-international-mover-shipment>
+
+                                            <mat-tab-group *ngIf="internationalMoverShipmentObj.param.isBenefitChecked && internationalMoverShipmentObj.showTab()">
+                                            <mat-tab *ngFor="let tab of internationalMoverShipmentTabs; let index = index">
+                                                <ng-template mat-tab-label>{{ tab }}
+                                                    <i class="material-icons tabError"
+                                                        matTooltip="Error" 
+                                                        *ngIf="internationalMoverShipmentObj.showError(tab)">error</i>
+                                                </ng-template>
+                                                <app-international-mover-shipment 
+                                                    [notified]="notify" 
+                                                    [tabName]="tab" 
+                                                    [factoryObj]="internationalMoverShipmentObj"
+                                                    (onSaveSubmitClick)="getInternationalMoverShipmentFormData($event)"></app-international-mover-shipment>
+                                            </mat-tab>
+                                        </mat-tab-group>
+                                        </div>
+                                      </div>
+                                    </div>
+                                </div>
+                            </div> -->
+
+                            <!--Household Good Insurance-->
+                            <div class="row" *ngIf="showHHGOnUSDomestic || showHHGOnAutoShipment">
+                                <div id="accordion" role="tablist" class="col-md-12 accordion md-accordion">
+                                    <div class="card card-collapse last-collapse">
+                                        <a class="collapsed" data-toggle="collapse" href="#collapse11" aria-expanded="true" aria-controls="collapse11">
+                                        <div class="card-header" role="tab" id="heading11">
+                                        <h5 class="mb-0 accordion-header-txt">
+                                            Household Goods Insurance
+                                            <i class="material-icons tabError"
+                                                style="float:right;"
+                                                matTooltip="Error" 
+                                                *ngIf="!householdGoodsInsuranceObj.formValid">error</i>
+                                            <!-- <i class="material-icons">keyboard_arrow_down</i> -->
+                                            <img src="./assets/img/Vector.png" alt="expand more" class="expandicon"/>
+                                        </h5>
+                                        </div>
+                                        </a>
+                                      <div id="collapse11" class="collapse" role="tabpanel" aria-labelledby="heading11" data-parent="#accordion">
+                                        <div class="card-body">
+                                           <!--Household Good Insurance-->
+                                           <app-household-goods-insurance
+                                                [notified]="notify"
+                                                [tabName]="" 
+                                                [parentForm]="parentForm"
+                                                [factoryObj]="householdGoodsInsuranceObj"
+                                                (onSaveSubmitClick)="getHouseHoldGoodsInsuranceFormData($event)"></app-household-goods-insurance>
+                                        </div>
+                                      </div>
+                                    </div>
+                                </div>
+                            </div>
+    
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="form-group">
+                                        <label class="control-label">Comment</label>
+                                        <textarea class="form-control" formControlName="householdGoodsComment"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+    
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="form-group">
+                                        <div class="pull-left">
+                                            <button mat-raised-button type="submit" class="btn btn-info btn-back" (click)="back()">BACK</button>   
+                                            <button type="submit" class="btn-exit" (click)="exit()">EXIT</button>                                                                               
+                                        </div>
+    
+                                        <div class="pull-right">
+                                            <button mat-raised-button type="submit" class="btn btn-info btn-save" (click)="save(actionType.Save)">SAVE AS DRAFT</button>
+                                            <button mat-raised-button type="submit" class="btn btn-info btn-next" (click)="save(isSubmit ? actionType.Submit : actionType.Next)">{{showButtonLabel()}}</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+  </div>
+  

@@ -1,0 +1,156 @@
+<div class="card-body">
+    <form [formGroup]="formObj">
+    <div class="row" *ngIf="tabName">
+        <div class="col-md-12">
+            <div class="form-check">
+                <label class="form-check-label">
+                    <input 
+                        class="form-check-input"
+                        type="checkbox"
+                        formControlName="benefitNotAuthorized"
+                        (change)="benefitNotAuthorized_onChange()">
+                    Benefit not authorized
+                    <span class="form-check-sign">
+                        <span class="check"></span>
+                    </span>
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <ng-container *ngIf="!form.benefitNotAuthorized.value">
+    <div class="row">
+        <div class="col-md-4">
+            <div class="form-group required">
+                <label class="control-label">{{formLabel.GrossUp}}</label>
+                <div class="form-check form-check-radio">
+                    <label class="form-check-label">
+                        <input 
+                          class="form-check-input" 
+                          type="radio" 
+                          value="Y" 
+                          formControlName="airportPickupGrossedUp">
+                        Yes &nbsp;
+                        <span class="circle">
+                            <span class="check"></span>
+                        </span>
+                    </label>
+                    <label class="form-check-label">
+                        <input 
+                          class="form-check-input" 
+                          type="radio" 
+                          value="N" 
+                          formControlName="airportPickupGrossedUp">
+                        No &nbsp;
+                        <span class="circle">
+                            <span class="check"></span>
+                        </span>
+                    </label>
+                  </div>
+                  <div *ngIf="isNext && form.airportPickupGrossedUp.errors" class="input-error">
+                    <div *ngIf="form.airportPickupGrossedUp.errors.required">Field is required</div>
+                  </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="form-group required">
+                <label class="control-label">Reimbursed By</label>
+                <div class="form-check form-check-radio" (change)="airportPickupPaidByOther_onChange()">
+                    <label class="form-check-label">
+                        <input 
+                          class="form-check-input" 
+                          type="radio" 
+                          value="AIRES" 
+                          formControlName="airportPickupPaidBy">
+                        Aires &nbsp;
+                        <span class="circle">
+                            <span class="check"></span>
+                        </span>
+                    </label>
+                    <label class="form-check-label" (change)="airportPickupPaidByOther_onChange()">
+                        <input 
+                          class="form-check-input" 
+                          type="radio" 
+                          value="CLIENT" 
+                          formControlName="airportPickupPaidBy">
+                        Client &nbsp;
+                        <span class="circle">
+                            <span class="check"></span>
+                        </span>
+                    </label>
+                    <label class="form-check-label" (change)="airportPickupPaidByOther_onChange()">
+                        <input
+                            class="form-check-input"
+                            type="radio"
+                            formControlName="airportPickupPaidBy"
+                            value="OTHER">Other
+                        <span class="circle">
+                            <span class="check"></span>
+                        </span>
+                    </label>
+                  </div>
+                  <div *ngIf="isNext && form.airportPickupPaidBy.errors" class="input-error">
+                    <div *ngIf="form.airportPickupPaidBy.errors.required">Field is required</div>
+                  </div>
+            </div>
+        </div>
+        <div class="col-md-4" *ngIf="form.airportPickupPaidBy.value=='OTHER'">
+            <div class="form-group required">
+                <label class="control-label">{{reimbursedByOtherLabel}}</label>
+                <input
+                    type="text"
+                    class="form-control"
+                    formControlName="airportPickupPaidByOther"
+                    (blur)="checkEmptyString('airportPickupPaidByOther')">
+                    <div *ngIf="isNext && form.airportPickupPaidByOther.errors && form.airportPickupPaidBy.value=='OTHER'" class="input-error">
+                        <div *ngIf="form.airportPickupPaidByOther.errors.required">Field is required</div>
+                    </div>
+            </div>
+          </div>
+         
+    </div>
+    <div class="row">
+        <div class="col-md-4">
+            <div class="form-group">
+                <label class="control-label">Comments</label>
+                <textarea 
+                  class="form-control" 
+                  formControlName="airportPickupComment"></textarea>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="form-group required" *ngIf="form.showCoreFlexField.value">
+                <label class="control-label">Core or Flex Benefit</label>
+                <div class="form-check form-check-radio">
+                    <label class="form-check-label">
+                        <input 
+                          class="form-check-input" 
+                          type="radio" 
+                          value="CORE" 
+                          formControlName="airportPickupCoreOrFlexBenefit">
+                        Core &nbsp;
+                        <span class="circle">
+                            <span class="check"></span>
+                        </span>
+                    </label>
+                    <label class="form-check-label">
+                        <input 
+                          class="form-check-input" 
+                          type="radio" 
+                          value="FLEX" 
+                          formControlName="airportPickupCoreOrFlexBenefit">
+                        Flex
+                        <span class="circle">
+                            <span class="check"></span>
+                        </span>
+                    </label>
+                    <div *ngIf="isNext && form.airportPickupCoreOrFlexBenefit.errors" class="input-error">
+                        <div *ngIf="form.airportPickupCoreOrFlexBenefit.errors.required">Field is required</div>
+                      </div>
+                  </div>
+            </div>
+        </div>
+    </div>
+    </ng-container>
+    </form>
+  </div>

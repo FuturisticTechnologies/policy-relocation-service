@@ -1,0 +1,78 @@
+<div class="card-body">
+  <form [formGroup]="formObj">
+    <div class="row">
+      <div class="col-md-4">
+          <div class="form-group">
+              <label class="control-label">Max. Amount (if applicable)</label>
+              <input type="text" appDecimalNumber formControlName="currencyExchangeLossMaxAmount" class="form-control">
+          </div>
+      </div>
+      <div class="col-md-4">
+          <div class="form-group">
+              <label class="control-label">Currency</label>
+              <ng-select [items]="currencyList"
+                  #select
+                  bindLabel="name"
+                  bindValue="value"
+                  placeholder="Please Select"
+                  [clearable]="true" 
+                  [searchable]="false"
+                  formControlName="currencyExchangeLossCurrency">
+              </ng-select>
+          </div>
+      </div>
+  </div>
+  <div class="row">
+      <div class="col-md-4">
+          <div class="form-group required">
+              <label class="control-label">{{formLabel.GrossUp}}</label>
+              <div class="form-check form-check-radio">
+                  <label class="form-check-label">
+                      <input class="form-check-input" formControlName="currencyExchangeLossGrossedUp" type="radio" name="currencyExchangeLossGrossedUp" id="yes" value="Y" >
+                      Yes &nbsp;
+                      <span class="circle">
+                          <span class="check"></span>
+                      </span>
+                  </label>
+                  <label class="form-check-label">
+                      <input class="form-check-input" type="radio" formControlName="currencyExchangeLossGrossedUp" name="currencyExchangeLossGrossedUp" id="no" value="N" >
+                      No &nbsp;
+                      <span class="circle">
+                          <span class="check"></span>
+                      </span>
+                  </label>
+                </div>
+          </div>
+      </div>
+      <div class="col-md-4">
+          <div class="form-group required">
+              <label class="control-label">Paid By</label>
+              <div class="form-check form-check-radio">
+                  <label class="form-check-label">
+                      <input class="form-check-input" type="radio" formControlName="currencyExchangeLossPaidBy" name="currencyExchangeLossPaidBy" id="yes" value="AIRES" >
+                      Aires &nbsp;
+                      <span class="circle">
+                          <span class="check"></span>
+                      </span>
+                  </label>
+                  <label class="form-check-label">
+                      <input class="form-check-input" type="radio" formControlName="currencyExchangeLossPaidBy" name="currencyExchangeLossPaidBy" id="no" value="CLIENT" >
+                      Client
+                      <span class="circle">
+                          <span class="check"></span>
+                      </span>
+                  </label>
+                </div>
+          </div>
+      </div>
+  </div>
+  <div class="row">
+      <div class="col-md-8">
+          <div class="form-group">
+              <label class="control-label">Comments</label>
+              <textarea class="form-control" formControlName="currencyExchangeLossComment"></textarea>
+          </div>
+      </div>
+  </div>
+  </form>
+</div>

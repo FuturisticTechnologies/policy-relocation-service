@@ -1,0 +1,903 @@
+  <!--Main Code-->
+  <div class="main-content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+                  <div class="card-header card-header-info pcard-header" style="background-color:lightslategray">
+                        <h4 class="card-title">General Information</h4>                        
+                    </div>
+                    <div class="card-body">
+                        <form [formGroup]="formObj">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h4 class="title-info"> Corporation Policy Details: </h4> <hr />                                        
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="form-group">
+                                        <label class="control-label"> The following fields are read-only and should be updated in Corporation > Accounting > Policy Table. </label>
+                                    </div>                                        
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label class="control-label">Client Id</label>
+                                        <input 
+                                            type="number"                                             
+                                            placeholder="" 
+                                            class="form-control" 
+                                            formControlName="clientId"
+                                            readonly/>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label class="control-label">Client Name</label>
+                                        <input 
+                                            type="text" 
+                                            value="" 
+                                            placeholder="" 
+                                            class="form-control" 
+                                            formControlName="clientName"
+                                            readonly />
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label class="control-label">Policy Name</label>
+                                        <input 
+                                            type="text" 
+                                            class="form-control" 
+                                            formControlName="policyName"
+                                            readonly />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label class="control-label">Policy Effective Date</label>                                        
+                                          <input 
+                                            type="text" 
+                                            [value]="formObj.get('startDate').value | slice:0:10"
+                                            placeholder="" 
+                                            class="form-control" 
+                                            formControlName="startDate"
+                                            readonly />
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label class="control-label">Policy End Date</label>
+                                        <input 
+                                          type="text" 
+                                          [value]="formObj.get('endDate').value | slice:0:10"
+                                          class="form-control" 
+                                          formControlName="endDate"
+                                          readonly />
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label class="control-label">Tracing Set</label>
+                                        <ng-select [items]="tracingSetList"
+                                            #select
+                                            bindLabel="name"
+                                            bindValue="value"
+                                            placeholder="Please Select"
+                                            formControlName="tracingSet"
+                                            [clearable]="true" 
+                                            [searchable]="false"
+                                            [readonly]="true">
+                                        </ng-select>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label class="control-label">Tax Treatment</label>
+                                        <input 
+                                            type="text" 
+                                            class="form-control" 
+                                            formControlName="taxTreatment"
+                                            readonly />
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label class="control-label">{{formLabel.GrossUp}}</label>
+                                        <input 
+                                            type="text" 
+                                            class="form-control" 
+                                            formControlName="grossupPolicyCode"
+                                            readonly />
+                                        <!-- <ng-select [items]="grossUpList"
+                                            #select
+                                            bindLabel="name"
+                                            bindValue="value"
+                                            placeholder="Please Select"
+                                            formControlName="grossup"
+                                            [clearable]="true" 
+                                            [searchable]="false"
+                                            [readonly]="true">
+                                        </ng-select> -->
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label class="control-label">Tax Assistance Policy</label>
+                                        <input 
+                                            type="text" 
+                                            class="form-control" 
+                                            formControlName="taxAssistancePolicyCode"
+                                            readonly />
+                                        <!-- <ng-select [items]="taxAssistancePolicyList"
+                                            #select
+                                            bindLabel="name"
+                                            bindValue="value"
+                                            placeholder="Please Select"
+                                            formControlName="taxAssistancePolicy"
+                                            [clearable]="true" 
+                                            [searchable]="false"
+                                            [readonly]="true">
+                                        </ng-select> -->
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label class="control-label">Cost Estimate Required?</label>
+                                        <ng-select [items]="yesNoList"
+                                        #select
+                                        bindLabel="name"
+                                        bindValue="value"
+                                        placeholder="Please Select"
+                                        formControlName="costEstimateRequiredInd"
+                                        [clearable]="true" 
+                                        [searchable]="false"
+                                        [readonly]="true">
+                                        </ng-select>
+                                    </div>    
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label class="control-label">Relocation Tax Report (RTR) Required?</label>
+                                        <ng-select [items]="yesNoList"
+                                            #select
+                                            bindLabel="name"
+                                            bindValue="value"
+                                            placeholder="Please Select"
+                                            formControlName="rtrInd"
+                                            [clearable]="true" 
+                                            [searchable]="false"
+                                            [readonly]="true">
+                                        </ng-select>
+                                    </div>    
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label class="control-label">Repayment Agreement Required?</label>
+                                        <ng-select [items]="yesNoList"
+                                            #select
+                                            bindLabel="name"
+                                            bindValue="value"
+                                            placeholder="Please Select"
+                                            formControlName="repaymentAgreementInd"
+                                            [clearable]="true" 
+                                            [searchable]="false"
+                                            [readonly]="true">
+                                        </ng-select>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label class="control-label">No Welcome Kit/Relo Planner</label>
+                                        <ng-select [items]="welcomeKit"
+                                            #select
+                                            bindLabel="name"
+                                            bindValue="value"
+                                            placeholder="Please Select"
+                                            formControlName="noReloPlannerInd"
+                                            [clearable]="true" 
+                                            [searchable]="false"
+                                            [readonly]="true">
+                                        </ng-select>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label class="control-label">FAR Guidlines Apply?</label>
+                                        <ng-select [items]="yesNoList"
+                                            #select
+                                            bindLabel="name"
+                                            bindValue="value"
+                                            placeholder="Please Select"
+                                            formControlName="farGuidelineApplyInd"
+                                            [clearable]="true" 
+                                            [searchable]="false"
+                                            [readonly]="true">
+                                        </ng-select>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label class="control-label">LS/Intern Policy?</label>
+                                        <ng-select [items]="yesNoList"
+                                            #select
+                                            bindLabel="name"
+                                            bindValue="value"
+                                            placeholder="Please Select"
+                                            formControlName="lsInternInd"
+                                            [clearable]="true" 
+                                            [searchable]="false"
+                                            [readonly]="true">
+                                        </ng-select>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label class="control-label">Payment Only Invoices (POI) Apply?</label>
+                                        <ng-select [items]="yesNoList"
+                                            #select
+                                            bindLabel="name"
+                                            bindValue="value"
+                                            placeholder="Please Select"
+                                            formControlName="poiInd"                                            
+                                            [readonly]="true">
+                                        </ng-select>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label class="control-label">Expense Only Policy?</label>
+                                        <ng-select [items]="yesNoList"
+                                            #select
+                                            bindLabel="name"
+                                            bindValue="value"
+                                            placeholder="Please Select"
+                                            formControlName="expenseOnlyPolicyInd"                                            
+                                            [readonly]="true">
+                                        </ng-select>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label class="control-label">Springboard Enabled Policy?</label>
+                                        <ng-select [items]="yesNoList"
+                                            #select
+                                            bindLabel="name"
+                                            bindValue="value"
+                                            placeholder="Please Select"
+                                            formControlName="springboardEnabledPolicyInd"                                            
+                                            [readonly]="true">
+                                        </ng-select>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label class="control-label">Assignment Type(s)</label>
+                                        <ng-select [items]="assignmentTypeList"
+                                            #select
+                                            bindLabel="name"
+                                            bindValue="value"
+                                            [multiple]="true"
+                                            formControlName="assignmentTypeArray"
+                                            [clearable]="true" 
+                                            [searchable]="false"
+                                            [readonly]="true">
+                                        </ng-select>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label class="control-label">Core/Flex Policy</label>
+                                        <ng-select [items]="yesNoList"
+                                            #select
+                                            bindLabel="name"
+                                            bindValue="value"
+                                            placeholder="Please Select"
+                                            formControlName="coreFlexInd"
+                                            [clearable]="true" 
+                                            [searchable]="false"
+                                            [readonly]="true">
+                                        </ng-select>
+                                        <div *ngIf="isNext && form.coreFlexInd.errors" class="input-error">
+                                            <div *ngIf="form.coreFlexInd.errors.required">Field is required</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h4 class="title-info"> Additional Policy Details: </h4> <hr />                                        
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="form-group required">
+                                        <label class="control-label">Policy Type</label>
+                                        <ng-select [items]="policyTypeList"
+                                            #select
+                                            bindLabel="name"
+                                            bindValue="value"
+                                            placeholder="Please Select"
+                                            formControlName="policyTypeCode"
+                                            [clearable]="true" 
+                                            [searchable]="false">
+                                        </ng-select>
+                                        <div *ngIf="isNext && form.policyTypeCode.errors" class="input-error">
+                                            <div *ngIf="form.policyTypeCode.errors.required">Field is required</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group required">
+                                        <label class="control-label">Employee Type</label>
+                                        <ng-select [items]="employeeTypeList"
+                                            #select
+                                            bindLabel="name"
+                                            bindValue="value"
+                                            placeholder="Please Select"
+                                            formControlName="employeeTypeCode"
+                                            [clearable]="true" 
+                                            [searchable]="false"
+                                            (change)="onEmployeeType_change($event)">
+                                        </ng-select>
+                                        <div *ngIf="isNext && form.employeeTypeCode.errors" class="input-error">
+                                            <div *ngIf="form.employeeTypeCode.errors.required">Field is required</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group required">
+                                        <label class="control-label">Homeowner Type</label>
+                                        <ng-select [items]="homeOwnerTypeList"
+                                        #select
+                                        bindLabel="name"
+                                        bindValue="value"
+                                        placeholder="Please Select"
+                                        formControlName="homeownerTypeCode"
+                                        [clearable]="true" 
+                                        [searchable]="false"
+                                        (change)="onHomeOwnerType_change($event)">
+                                    </ng-select>
+                                    <div *ngIf="isNext && form.homeownerTypeCode.errors" class="input-error">
+                                        <div *ngIf="form.homeownerTypeCode.errors.required">Field is required</div>
+                                    </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group required">
+                                        <label class="control-label">Benefit Package Type</label>
+                                        <ng-select [items]="benefitPackageTypeList"
+                                        #select
+                                        bindLabel="name"
+                                        bindValue="value"
+                                        placeholder="Please Select"
+                                        formControlName="benefitPackageTypeCode"
+                                        [clearable]="true" 
+                                        [searchable]="false">
+                                    </ng-select>
+                                    <div *ngIf="isNext && form.benefitPackageTypeCode.errors" class="input-error">
+                                        <div *ngIf="form.benefitPackageTypeCode.errors.required">Field is required</div>
+                                    </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group required">
+                                        <label class="control-label">Capped Policy?</label>
+                                        <ng-select [items]="cappedPolicyList"
+                                        #select
+                                        bindLabel="name"
+                                        bindValue="value"
+                                        placeholder="Please Select"
+                                        formControlName="cappedPolicyCode"
+                                        [clearable]="true" 
+                                        [searchable]="false">
+                                        </ng-select>
+                                        <div *ngIf="isNext && form.cappedPolicyCode.errors" class="input-error">
+                                            <div *ngIf="form.cappedPolicyCode.errors.required">Field is required</div>
+                                        </div>
+                                </div>
+                                </div>
+                                <div class="col-md-4" *ngIf="form.coreFlexInd.value=='Y'">
+                                    <div class="form-group required">
+                                        <label class="control-label">Points Based Flex Policy</label>
+                                        <ng-select [items]="yesNoList"
+                                            #select
+                                            bindLabel="name"
+                                            bindValue="value"
+                                            placeholder="Please Select"
+                                            formControlName="pointBasedFlexInd"
+                                            [clearable]="true" 
+                                            [searchable]="false"
+                                            [readonly]="false"
+                                            (change)="onPointBasedChange($event)">
+                                        </ng-select>
+                                        <div *ngIf="isNext && form.pointBasedFlexInd.errors" class="input-error">
+                                            <div *ngIf="form.pointBasedFlexInd.errors.required">Field is required</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4" *ngIf="form.lsInternInd.value=='Y'">
+                                        <div class="form-group">
+                                            <label class="control-label">Indicate Lump sum / Intern Policy?</label>
+                                            <ng-select [items]="lumpsumInternPolicyList"
+                                            #select
+                                            bindLabel="name"
+                                            bindValue="value"
+                                            placeholder="Please Select"
+                                            formControlName="lumpSumInternPolicy"
+                                            [clearable]="true" 
+                                            [searchable]="false">
+                                            </ng-select>
+                                            <div *ngIf="isNext && form.lumpSumInternPolicy.errors" class="input-error">
+                                                <div *ngIf="form.lumpSumInternPolicy.errors.required">Field is required</div>
+                                            </div>
+                                        </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h4 class="title-info">Expense Management Client Details (if applicable):</h4>                                        
+                                    <hr>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="form-group required">
+                                        <label class="control-label">Expense Management Client</label>
+                                        <div class="form-check form-check-radio">
+                                            <label class="form-check-label" (change)="expenseManagement_onChange()">
+                                                <input
+                                                  class="form-check-input"
+                                                  type="radio"
+                                                  formControlName="expnMgmtInd"
+                                                  [value]="true" > Yes &nbsp;
+                                                <span class="circle">
+                                                    <span class="check"></span>
+                                                </span>
+                                            </label>
+                                       
+                                            <label class="form-check-label" (change)="expenseManagement_onChange()">
+                                                <input
+                                                  class="form-check-input"
+                                                  type="radio"
+                                                  formControlName="expnMgmtInd"
+                                                  [value]="false" > No
+                                                <span class="circle">
+                                                    <span class="check"></span>
+                                                </span>
+                                            </label>
+                                            <div *ngIf="isNext && form.expnMgmtInd.errors" class="input-error">
+                                              <div *ngIf="form.expnMgmtInd.errors.required">Field is required</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>    
+                            
+                            <div class="card-body" *ngIf="form.expnMgmtInd.value == true">
+                                <div class="row">
+                                    <div class="col-md-4">
+                                    <div class="form-group required">
+                                        <label class="control-label">Are receipts required for reimbursement?</label>
+                                        <div class="form-check form-check-radio">
+                                            <label class="form-check-label">
+                                                <input class="form-check-input" type="radio" [value]="true" formControlName="expnRcptReqInd" >
+                                                Yes &nbsp;
+                                                <span class="circle">
+                                                    <span class="check"></span>
+                                                </span>
+                                            </label>
+                                            <label class="form-check-label">
+                                                <input class="form-check-input" type="radio" [value]="false" formControlName="expnRcptReqInd" >
+                                                No &nbsp;
+                                                <span class="circle">
+                                                    <span class="check"></span>
+                                                </span>
+                                            </label>
+                                            <div *ngIf="isNext && form.expnRcptReqInd.errors" class="input-error">
+                                                <div *ngIf="form.expnRcptReqInd.errors.required">Field is required</div>
+                                              </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label class="control-label">Currency</label>
+                                        <ng-select [items]="currencyList"
+                                            #select
+                                            bindLabel="name"
+                                            bindValue="value"
+                                            placeholder="Please Select"
+                                            [clearable]="true" 
+                                            [searchable]="false"
+                                            formControlName="expnCurrencyCode">
+                                        </ng-select>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label class="control-label">Receipts only required over TOTAL amount:</label>
+                                        <input  type="text" appDecimalNumber class="form-control" formControlName="expnRcptReqTotalAmt">
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label class="control-label">Receipts only required over INDIVIDUAL amount:</label>
+                                        <input type="text" appDecimalNumber class="form-control" formControlName="expnRcptReqIndvlAmt">
+                                    </div>
+                                </div>
+                            </div>
+
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="form-group required">
+                                            <label class="control-label">Is {{formLabel.GrossUp}} applied to most benefits?</label>
+                                            <div class="form-check form-check-radio">
+                                                <label class="font-italic small text-danger">(The selected response will carry over to each individual policy benefit; modifications can be made as needed.)</label><br>
+                                                <label class="form-check-label">
+                                                    <input 
+                                                      class="form-check-input" 
+                                                      type="radio"
+                                                      [value]="true" 
+                                                      formControlName="grossUpInd"
+                                                      (change)="onGrossupChange()">
+                                                    Yes &nbsp;
+                                                    <span class="circle">
+                                                        <span class="check"></span>
+                                                    </span>
+                                                </label><br>
+                                                <label class="form-check-label">
+                                                    <input 
+                                                      class="form-check-input" 
+                                                      type="radio" 
+                                                      [value]="false"
+                                                      formControlName="grossUpInd"
+                                                      (change)="onGrossupChange()">
+                                                    No &nbsp;
+                                                    <span class="circle">
+                                                        <span class="check"></span>
+                                                    </span>
+                                                </label>
+                                                <div *ngIf="isNext && form.grossUpInd.errors" class="input-error">
+                                                    <div *ngIf="form.grossUpInd.errors.required">Field is required</div>
+                                                  </div>
+                                              </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="form-group required">
+                                            <label class="control-label">Who reimburses most benefits?</label>
+                                            <div class="form-check form-check-radio">
+                                                <label class="font-italic small text-danger">(The selected response will carry over to each individual policy benefit; modifications can be made as needed.)</label><br>
+                                                <label class="form-check-label">
+                                                    <input 
+                                                      class="form-check-input" 
+                                                      type="radio"
+                                                      value="AIRES" 
+                                                      formControlName="paidByCode"
+                                                      (change)="onRemburseChange()">
+                                                    Aires &nbsp;
+                                                    <span class="circle">
+                                                        <span class="check"></span>
+                                                    </span>
+                                                </label><br>
+                                                <label class="form-check-label">
+                                                    <input 
+                                                      class="form-check-input" 
+                                                      type="radio" 
+                                                      value="CLIENT" 
+                                                      formControlName="paidByCode"
+                                                      (change)="onRemburseChange()">
+                                                    Client &nbsp;
+                                                    <span class="circle">
+                                                        <span class="check"></span>
+                                                    </span>
+                                                </label>
+                                                <div *ngIf="isNext && form.paidByCode.errors" class="input-error">
+                                                    <div *ngIf="form.paidByCode.errors.required">Field is required</div>
+                                                  </div>
+                                              </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>  
+
+                            <!--Bank Fees-->
+                            <div class="row" *ngIf="form.expnMgmtInd.value == true">
+                                <div class="col-md-4">
+                                    <div class="form-group required">
+                                        <label class="control-label">Bank Fees</label>
+                                        <div class="form-check form-check-radio">
+                                            <label class="form-check-label" (change)="expenseManagement_onChange()">
+                                                <input
+                                                  class="form-check-input"
+                                                  type="radio"
+                                                  formControlName="bankFeeInd"
+                                                  [value]="true" > Yes &nbsp;
+                                                <span class="circle">
+                                                    <span class="check"></span>
+                                                </span>
+                                            </label>
+                                       
+                                            <label class="form-check-label" (change)="expenseManagement_onChange()">
+                                                <input
+                                                  class="form-check-input"
+                                                  type="radio"
+                                                  formControlName="bankFeeInd"
+                                                  [value]="false" > No
+                                                <span class="circle">
+                                                    <span class="check"></span>
+                                                </span>
+                                            </label>
+                                            <div *ngIf="isNext && form.bankFeeInd.errors" class="input-error">
+                                              <div *ngIf="form.bankFeeInd.errors.required">Field is required</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>    
+                            
+                            <div class="card-body" *ngIf="form.expnMgmtInd.value == true  &&  form.bankFeeInd.value ==true">
+                                  <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label class="control-label">Max. Amount (if applicable)</label>
+                                            <input type="text" appDecimalNumber formControlName="bankFeeMaxAmt" class="form-control">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label class="control-label">Currency</label>
+                                              <ng-select [items]="currencyList"
+                                                #select
+                                                bindLabel="name"
+                                                bindValue="value"
+                                                placeholder="Please Select"
+                                                [clearable]="true" 
+                                                [searchable]="false"
+                                                formControlName="bankFeeCurrencyCode">
+                                            </ng-select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="form-group required">
+                                            <label class="control-label">{{formLabel.GrossUp}}</label>
+                                            <div class="form-check form-check-radio">
+                                                <label class="form-check-label">
+                                                    <input class="form-check-input" 
+                                                    formControlName="bankFeeGrossedUpInd" 
+                                                    type="radio"
+                                                    [value]="true" >
+                                                    Yes &nbsp;
+                                                    <span class="circle">
+                                                        <span class="check"></span>
+                                                    </span>
+                                                </label>
+                                                <label class="form-check-label">
+                                                    <input class="form-check-input" 
+                                                    formControlName="bankFeeGrossedUpInd" 
+                                                    type="radio" 
+                                                    [value]="false" >
+                                                    No &nbsp;
+                                                    <span class="circle">
+                                                        <span class="check"></span>
+                                                    </span>
+                                                </label>
+                                                <div *ngIf="isNext && form.bankFeeGrossedUpInd.errors" class="input-error">
+                                                    <div *ngIf="form.bankFeeGrossedUpInd.errors.required">Field is required</div>
+                                                  </div>
+                                              </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group required">
+                                            <label class="control-label">Reimbursed By</label>
+                                            <div class="form-check form-check-radio">
+                                                <label class="form-check-label">
+                                                    <input class="form-check-input" 
+                                                    formControlName="bankFeePaidByCode" 
+                                                    type="radio"                                                      
+                                                    value="AIRES" >
+                                                    Aires &nbsp;
+                                                    <span class="circle">
+                                                        <span class="check"></span>
+                                                    </span>
+                                                </label>
+                                                <label class="form-check-label">
+                                                    <input class="form-check-input" 
+                                                    formControlName="bankFeePaidByCode" 
+                                                    type="radio"
+                                                    value="CLIENT" >
+                                                    Client
+                                                    <span class="circle">
+                                                        <span class="check"></span>
+                                                    </span>
+                                                </label>
+                                                <div *ngIf="isNext && form.bankFeePaidByCode.errors" class="input-error">
+                                                    <div *ngIf="form.bankFeePaidByCode.errors.required">Field is required</div>
+                                                  </div>
+                                              </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-8">
+                                        <div class="form-group">
+                                            <label class="control-label">Comments</label>
+                                            <textarea class="form-control" formControlName="bankFeeComment"></textarea>
+                                        </div>
+                                    </div>
+                                </div>
+                              </div>
+                            <!--Currency on loss-->
+                            <div class="row" *ngIf="form.expnMgmtInd.value == true" >
+                                <div class="col-md-4">
+                                    <div class="form-group required">
+                                        <label class="control-label">Currency Exchange Loss</label>
+                                        <div class="form-check form-check-radio">
+                                            <label class="form-check-label">
+                                                <input
+                                                  class="form-check-input"
+                                                  type="radio"
+                                                  formControlName="exchgLossInd"
+                                                  [value]="true" 
+                                                  (change)="expenseManagement_onChange()"> Yes &nbsp;
+                                                <span class="circle">
+                                                    <span class="check"></span>
+                                                </span>
+                                            </label>
+                                       
+                                            <label class="form-check-label">
+                                                <input
+                                                  class="form-check-input"
+                                                  type="radio"
+                                                  formControlName="exchgLossInd"
+                                                  [value]="false" 
+                                                  (change)="expenseManagement_onChange()"> No
+                                                <span class="circle">
+                                                    <span class="check"></span>
+                                                </span>
+                                            </label>
+                                            <div *ngIf="isNext && form.exchgLossInd.errors" class="input-error">
+                                              <div *ngIf="form.exchgLossInd.errors.required">Field is required</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>    
+                            
+                            <div class="card-body" *ngIf="form.expnMgmtInd.value == true  
+                                                          && form.exchgLossInd.value ==true">
+                                  <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label class="control-label">Max. Amount (if applicable)</label>
+                                            <input type="text" 
+                                            appDecimalNumber 
+                                            formControlName="exchgLossMaxAmt" class="form-control">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label class="control-label">Currency</label>
+                                            <ng-select [items]="currencyList"
+                                                #select
+                                                bindLabel="name"
+                                                bindValue="value"
+                                                placeholder="Please Select"
+                                                [clearable]="true" 
+                                                [searchable]="false"
+                                                formControlName="exchgLossCurrencyCode">
+                                            </ng-select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="form-group required">
+                                            <label class="control-label">{{formLabel.GrossUp}}</label>
+                                            <div class="form-check form-check-radio">
+                                                <label class="form-check-label">
+                                                    <input class="form-check-input" 
+                                                    formControlName="exchgLossGrossedUpInd" 
+                                                    type="radio"                                                      
+                                                    [value]="true" >
+                                                    Yes &nbsp;
+                                                    <span class="circle">
+                                                        <span class="check"></span>
+                                                    </span>
+                                                </label>
+                                                <label class="form-check-label">
+                                                    <input class="form-check-input" 
+                                                    type="radio" 
+                                                    formControlName="exchgLossGrossedUpInd"                                                     
+                                                    [value]="false" >
+                                                    No &nbsp;
+                                                    <span class="circle">
+                                                        <span class="check"></span>
+                                                    </span>
+                                                </label>
+                                                <div *ngIf="isNext && form.exchgLossGrossedUpInd.errors" class="input-error">
+                                                    <div *ngIf="form.exchgLossGrossedUpInd.errors.required">Field is required</div>
+                                                  </div>
+                                              </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group required">
+                                            <label class="control-label">Reimbursed By</label>
+                                            <div class="form-check form-check-radio">
+                                                <label class="form-check-label">
+                                                    <input class="form-check-input" 
+                                                    type="radio" 
+                                                    formControlName="exchgLossPaidByCode"                                                      
+                                                    value="AIRES" >
+                                                    Aires &nbsp;
+                                                    <span class="circle">
+                                                        <span class="check"></span>
+                                                    </span>
+                                                </label>
+                                                <label class="form-check-label">
+                                                    <input class="form-check-input" 
+                                                    type="radio" 
+                                                    formControlName="exchgLossPaidByCode"                                                      
+                                                    value="CLIENT" >
+                                                    Client
+                                                    <span class="circle">
+                                                        <span class="check"></span>
+                                                    </span>
+                                                </label>
+                                                <div *ngIf="isNext && form.exchgLossPaidByCode.errors" class="input-error">
+                                                    <div *ngIf="form.exchgLossPaidByCode.errors.required">Field is required</div>
+                                                  </div>
+                                              </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-8">
+                                        <div class="form-group">
+                                            <label class="control-label">Comments</label>
+                                            <textarea class="form-control" formControlName="exchgLossComment"></textarea>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                                
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="form-group">    
+                                        <div class="pull-left" style="padding-top: 7px;">                                             
+                                            <button type="submit" class="btn-exit" (click)="exit()">EXIT</button>                                                                               
+                                        </div>
+
+                                        <div class="pull-right">
+                                            <button mat-raised-button type="button" class="btn btn-info btn-next" (click)="moveNext()">NEXT</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- <div class="clearfix"></div> -->
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+  </div>
+  

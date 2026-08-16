@@ -1,0 +1,505 @@
+<div class="card-body">
+  <form [formGroup]="formObj">
+    <div class="row" *ngIf="tabName">
+        <div class="col-md-4">
+            <div class="form-check">
+                <label class="form-check-label">
+                    <input 
+                        class="form-check-input"
+                        type="checkbox"
+                        formControlName="benefitNotAuthorized"
+                        (change)="benefitNotAuthorized_onChange()">
+                    Benefit not authorized
+                    <span class="form-check-sign">
+                        <span class="check"></span>
+                    </span>
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <ng-container *ngIf="!form.benefitNotAuthorized.value">
+
+    <div class="row">
+      <div class="col-md-4">
+          <div class="form-check">
+              <label class="form-check-label">
+                  <input 
+                    class="form-check-input" 
+                    type="checkbox" 
+                    formControlName="airNowVolCostCapOrContLimit">
+                    No Weight/Volume Cap or Container Limitations
+                  <span class="form-check-sign">
+                      <span class="check"></span>
+                  </span>
+              </label>
+          </div>
+      </div>
+  </div>
+  <div class="row" *ngIf="form.airNowVolCostCapOrContLimit.value===false">
+      <div class="col-md-3">
+          <div class="form-group">
+              <label class="control-label">Weight Cap (if applicable)</label>
+              <input 
+                type="number" 
+                class="form-control"
+                formControlName="airWeightCap"
+                appNumeric>
+          </div>
+      </div>
+      <div class="col-md-3">
+          <div class="form-group">
+              <label class="control-label">Unit of Weight Cap</label>
+              <div class="form-check form-check-radio">
+                  <label class="form-check-label">
+                      <input 
+                        class="form-check-input" 
+                        type="radio" 
+                        name="airNoUnitOfWeightCap" 
+                        value="LBS" 
+                        formControlName="airNoUnitOfWeightCap">
+                      lbs &nbsp;
+                      <span class="circle">
+                          <span class="check"></span>
+                      </span>
+                  </label>
+                  <label class="form-check-label">
+                      <input 
+                        class="form-check-input" 
+                        type="radio" 
+                        name="airNoUnitOfWeightCap" 
+                        value="KG" 
+                        formControlName="airNoUnitOfWeightCap">
+                      Kg &nbsp;
+                      <span class="circle">
+                          <span class="check"></span>
+                      </span>
+                  </label>
+                </div>
+          </div>
+      </div>
+      <div class="col-md-4">
+          <div class="form-group">
+              <label class="control-label">Weight Cap Applies To</label>
+              <div class="form-check form-check-radio">
+                  <label class="form-check-label">
+                      <input 
+                        class="form-check-input" 
+                        type="radio" 
+                        name="airWeightCapAppliesTo" 
+                        value="TOTAL" 
+                        formControlName="airWeightCapAppliesTo">
+                      Total &nbsp;
+                      <span class="circle">
+                          <span class="check"></span>
+                      </span>
+                  </label>
+                  <label class="form-check-label">
+                      <input 
+                        class="form-check-input" 
+                        type="radio" 
+                        name="airWeightCapAppliesTo" 
+                        value="PER PERSON" 
+                        formControlName="airWeightCapAppliesTo">
+                      Per Person
+                      <span class="circle">
+                          <span class="check"></span>
+                      </span>
+                  </label>
+                </div>
+          </div>
+      </div>
+  </div>
+  <div class="row" *ngIf="form.airNowVolCostCapOrContLimit.value===false">
+      <div class="col-md-3">
+          <div class="form-group">
+              <label class="control-label">Volume Cap (if applicable)</label>
+              <input 
+                type="number" 
+                class="form-control"
+                formControlName="airVolumeCap"
+                appNumeric>
+          </div>
+      </div>
+      <div class="col-md-3">
+          <div class="form-group">
+              <label class="control-label">Unit of Volume Cap</label>
+              <div class="form-check form-check-radio">
+                  <label class="form-check-label">
+                      <input 
+                        class="form-check-input" 
+                        type="radio" 
+                        name="airUnitOfVolumeCap" 
+                        value="CUFT" 
+                        formControlName="airUnitOfVolumeCap">
+                      cuft &nbsp;
+                      <span class="circle">
+                          <span class="check"></span>
+                      </span>
+                  </label>
+                  <label class="form-check-label">
+                      <input 
+                        class="form-check-input" 
+                        type="radio" 
+                        name="airUnitOfVolumeCap" 
+                        value="CBM" 
+                        formControlName="airUnitOfVolumeCap">
+                      cbm &nbsp;
+                      <span class="circle">
+                          <span class="check"></span>
+                      </span>
+                  </label>
+                </div>
+          </div>
+      </div>
+      <div class="col-md-4">
+          <div class="form-group">
+              <label class="control-label">Volume Cap Applies To</label>
+              <div class="form-check form-check-radio">
+                  <label class="form-check-label">
+                      <input 
+                        class="form-check-input" 
+                        type="radio" 
+                        name="airVolumeCapAppliesTo" 
+                        value="TOTAL" 
+                        formControlName="airVolumeCapAppliesTo">
+                      Total &nbsp;
+                      <span class="circle">
+                          <span class="check"></span>
+                      </span>
+                  </label>
+                  <label class="form-check-label">
+                      <input 
+                        class="form-check-input" 
+                        type="radio" 
+                        name="airVolumeCapAppliesTo" 
+                        value="PER PERSON" 
+                        formControlName="airVolumeCapAppliesTo">
+                      Per Person
+                      <span class="circle">
+                          <span class="check"></span>
+                      </span>
+                  </label>
+                </div>
+          </div>
+      </div>
+  </div>
+  <div class="row" *ngIf="form.airNowVolCostCapOrContLimit.value===false">
+      <div class="col-md-3">
+          <div class="form-group">
+              <label class="control-label">Number of E Containers (if applicable)</label>
+              <input 
+                type="number" 
+                class="form-control"
+                formControlName="airNoOfEContainers"
+                appNumeric>
+          </div>
+      </div>
+      <div class="col-md-3">
+          <div class="form-group required">
+              <label class="control-label">E Container Applies To</label>
+              <div class="form-check form-check-radio">
+                  <label class="form-check-label">
+                      <input 
+                        class="form-check-input" 
+                        type="radio" 
+                        name="airEContainerAppliesTo" 
+                        value="TOTAL" 
+                        formControlName="airEContainerAppliesTo">
+                      Total &nbsp;
+                      <span class="circle">
+                          <span class="check"></span>
+                      </span>
+                  </label>
+                  <label class="form-check-label">
+                      <input 
+                        class="form-check-input" 
+                        type="radio" 
+                        name="airEContainerAppliesTo" 
+                        value="PER PERSON" 
+                        formControlName="airEContainerAppliesTo">
+                      Per Person &nbsp;
+                      <span class="circle">
+                          <span class="check"></span>
+                      </span>
+                  </label>
+                </div>
+                <div *ngIf="isNext && form.airEContainerAppliesTo.errors" class="input-error">
+                    <div *ngIf="form.airEContainerAppliesTo.errors.required">Field is required</div>
+                </div>
+          </div>
+      </div>
+  </div>
+  <div class="row" *ngIf="form.airNowVolCostCapOrContLimit.value===false">
+      <div class="col-md-3">
+          <div class="form-group">
+              <label class="control-label">Number of D Containers (if applicable)</label>
+              <input 
+              type="number" 
+              class="form-control"
+              formControlName="airNoOfDContainers"
+              appNumeric>
+          </div>
+      </div>
+      <div class="col-md-3">
+          <div class="form-group">
+              <label class="control-label">D Container Applies To</label>
+              <div class="form-check form-check-radio">
+                  <label class="form-check-label">
+                      <input 
+                        class="form-check-input" 
+                        type="radio" 
+                        name="airDContainerAppliesTo" 
+                        value="TOTAL" 
+                        formControlName="airDContainerAppliesTo">
+                      Total &nbsp;
+                      <span class="circle">
+                          <span class="check"></span>
+                      </span>
+                  </label>
+                  <label class="form-check-label">
+                      <input 
+                        class="form-check-input" 
+                        type="radio" 
+                        name="airDContainerAppliesTo" 
+                        value="PER PERSON" 
+                        formControlName="airDContainerAppliesTo">
+                      Per Person &nbsp;
+                      <span class="circle">
+                          <span class="check"></span>
+                      </span>
+                  </label>
+                </div>
+          </div>
+      </div>
+  </div>
+  <div class="row" *ngIf="form.airNowVolCostCapOrContLimit.value===false">
+      <div class="col-md-3">
+          <div class="form-group">
+              <label class="control-label">Number of LDN Containers (if applicable)</label>
+              <input 
+                type="number" 
+                class="form-control"
+                formControlName="airNoOfLDNContainers"
+                appNumeric>
+          </div>
+      </div>
+      <div class="col-md-3">
+          <div class="form-group">
+              <label class="control-label">LDN Container Applies To</label>
+              <div class="form-check form-check-radio">
+                  <label class="form-check-label">
+                      <input 
+                        class="form-check-input" 
+                        type="radio" 
+                        name="airLdnContainerAppliesTo" 
+                        value="TOTAL" 
+                        formControlName="airLdnContainerAppliesTo">
+                      Total &nbsp;
+                      <span class="circle">
+                          <span class="check"></span>
+                      </span>
+                  </label>
+                  <label class="form-check-label">
+                      <input 
+                        class="form-check-input" 
+                        type="radio" 
+                        name="airLdnContainerAppliesTo" 
+                        value="PER PERSON" 
+                        formControlName="airLdnContainerAppliesTo">
+                      Per Person &nbsp;
+                      <span class="circle">
+                          <span class="check"></span>
+                      </span>
+                  </label>
+                </div>
+          </div>
+      </div>
+  </div>
+  <div class="row">
+      <div class="col-md-3">
+          <div class="form-group">
+              <label class="control-label">Number of Days in Temporary Storage (SIT)</label>
+              <input 
+                type="number" 
+                maxlength="10"                
+                class="form-control"
+                formControlName="airNoOfDaysInTempStorage"
+                appNumeric>
+          </div>
+      </div>   
+  </div>
+  <div class="row">
+    <div class="col-md-6">
+        <div class="form-group">
+            <label class="control-label">Insurance Type</label>
+            <div class="form-check form-check-radio">
+                <label class="form-check-label">
+                    <input 
+                      class="form-check-input" 
+                      type="radio" 
+                      name="insuranceType" 
+                      value="AI" 
+                      formControlName="insuranceType">
+                    Aires Insurance &nbsp;
+                    <span class="circle">
+                        <span class="check"></span>
+                    </span>
+                </label>
+                <label class="form-check-label">
+                    <input 
+                      class="form-check-input" 
+                      type="radio" 
+                      name="insuranceType" 
+                      value="OTHER" 
+                      formControlName="insuranceType">
+                    Other &nbsp;
+                    <span class="circle">
+                        <span class="check"></span>
+                    </span>
+                </label>
+              </div>
+        </div>
+    </div>
+    <div class="col-md-4" *ngIf="form.insuranceType.value === 'OTHER'">
+      <div class="form-group">
+          <label class="control-label">Other Insurance Type</label>
+          <input 
+            type="text" 
+            class="form-control"
+            formControlName="insuranceTypeOther">
+      </div>
+    </div>
+  </div>
+  <div class="row">
+      <div class="col-md-3">
+          <div class="form-group">
+              <label class="control-label">{{formLabel.GrossUp}}</label>
+              <div class="form-check form-check-radio">
+                  <label class="form-check-label">
+                      <input 
+                        class="form-check-input" 
+                        type="radio" 
+                        name="airGrossedUp" 
+                        value="Y" 
+                        formControlName="airGrossedUp">
+                      Yes &nbsp;
+                      <span class="circle">
+                          <span class="check"></span>
+                      </span>
+                  </label>
+                  <label class="form-check-label">
+                      <input 
+                        class="form-check-input" 
+                        type="radio" 
+                        name="airGrossedUp" 
+                        value="N" 
+                        formControlName="airGrossedUp">
+                      No &nbsp;
+                      <span class="circle">
+                          <span class="check"></span>
+                      </span>
+                  </label>
+                </div>
+          </div>
+      </div>
+      <div class="col-md-3">
+          <div class="form-group">
+              <label class="control-label">Reimbursed By</label>
+              <div class="form-check form-check-radio">
+                  <label class="form-check-label" (change)="airPaidByOther_onChange()">
+                      <input 
+                        class="form-check-input" 
+                        type="radio" 
+                        name="airPaidBy" 
+                        value="AIRES" 
+                        formControlName="airPaidBy">
+                      Aires &nbsp;
+                      <span class="circle">
+                          <span class="check"></span>
+                      </span>
+                  </label>
+                  <label class="form-check-label" (change)="airPaidByOther_onChange()">
+                      <input 
+                        class="form-check-input" 
+                        type="radio" 
+                        name="airPaidBy" 
+                        value="CLIENT" 
+                        formControlName="airPaidBy">
+                      Client &nbsp;
+                      <span class="circle">
+                          <span class="check"></span>
+                      </span>
+                  </label>
+                  <label class="form-check-label" (change)="airPaidByOther_onChange()">
+                    <input
+                        class="form-check-input"
+                        type="radio"
+                        formControlName="airPaidBy"
+                        value="OTHER">Other
+                    <span class="circle">
+                        <span class="check"></span>
+                    </span>
+                </label>
+                </div>
+          </div>
+      </div>
+      <div class="col-md-4" *ngIf="form.airPaidBy.value=='OTHER'">
+        <div class="form-group required">
+            <label class="control-label">{{reimbursedByOtherLabel}}</label>
+            <input
+                type="text"
+                class="form-control"
+                formControlName="airPaidByOther"
+                (blur)="checkEmptyString('airPaidByOther')">
+                <div *ngIf="isNext && form.airPaidByOther.errors && form.airPaidBy.value=='OTHER'" class="input-error">
+                    <div *ngIf="form.airPaidByOther.errors.required">Field is required</div>
+                </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+          <div class="form-group required" *ngIf="form.showCoreFlexField.value">
+              <label class="control-label">Core or Flex Benefit</label>
+              <div class="form-check form-check-radio">
+                  <label class="form-check-label">
+                      <input 
+                        class="form-check-input" 
+                        type="radio" 
+                        name="airCoreOrFlexBenefit" 
+                        value="CORE" 
+                        formControlName="airCoreOrFlexBenefit">
+                      Core &nbsp;
+                      <span class="circle">
+                          <span class="check"></span>
+                      </span>
+                  </label>
+                  <label class="form-check-label">
+                      <input 
+                        class="form-check-input" 
+                        type="radio" 
+                        name="airCoreOrFlexBenefit" 
+                        value="FLEX" 
+                        formControlName="airCoreOrFlexBenefit">
+                      Flex
+                      <span class="circle">
+                          <span class="check"></span>
+                      </span>
+                  </label>
+                  <div *ngIf="isNext && form.airCoreOrFlexBenefit.errors" class="input-error">
+                    <div *ngIf="form.airCoreOrFlexBenefit.errors.required">Field is required</div>
+                  </div>
+                </div>
+          </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="form-group">
+            <label class="control-label">Comments</label>
+            <textarea class="form-control" formControlName="airComment"></textarea>
+        </div>
+    </div>
+  </div>
+
+    </ng-container>
+  </form>
+</div>

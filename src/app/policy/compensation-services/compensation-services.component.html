@@ -1,0 +1,598 @@
+<div class="main-content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-header card-header-info pcard-header" style="background-color:lightslategray">
+                        <h4 class="card-title">Compensation Services</h4>
+                    </div>
+                    <div class="card-body">
+                    <form [formGroup]="formObj">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="control-label">Select all compensation service benefits that are applicable to this policy. Based on your selection, a sub-section will be displayed dynamically below these options.</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="form-check">
+                                    <label class="form-check-label">
+                                        <input
+                                         class="form-check-input"
+                                         type="checkbox"
+                                         formControlName="letterOfAssignInd"                                         
+                                         (change)="letterOfAssignmentCheckBoxes_onChange($event, chkEnum.ChkBenefit)"> Letter of Assignment
+                                        <span class="form-check-sign">
+                                            <span class="check"></span>
+                                        </span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-md-4" *ngIf="employeeType === 'BOTHDIFF'">
+                                <div class="form-check">
+                                    <label class="form-check-label font-italic">
+                                        <input
+                                         class="form-check-input"
+                                         type="checkbox"
+                                         formControlName="letterOfAssignEmpTypeInd"
+                                         (change)="letterOfAssignmentCheckBoxes_onChange($event, chkEnum.ChkEmpType)">
+                                         Benefit differs for Employee types
+                                        <span class="form-check-sign">
+                                            <span class="check"></span>
+                                        </span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-md-4" *ngIf="homeOwnerType === 'BOTHDIFF'">
+                                <div class="form-check">
+                                    <label class="form-check-label font-italic">
+                                        <input
+                                         class="form-check-input"
+                                         type="checkbox"
+                                         formControlName="letterOfAssignHomeTypeInd"
+                                         (change)="letterOfAssignmentCheckBoxes_onChange($event, chkEnum.ChkHomeOwner)">
+                                         Benefit differs for Homeowner types
+                                        <span class="form-check-sign">
+                                            <span class="check"></span>
+                                        </span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="form-check">
+                                    <label class="form-check-label">
+                                        <input
+                                         class="form-check-input"
+                                         type="checkbox"
+                                         formControlName="costEstWithTaxInd"                                         
+                                         (change)="costEstimateWithTaxCheckBoxes_onChange($event, chkEnum.ChkBenefit)"> Cost Estimate with Tax
+                                        <span class="form-check-sign">
+                                            <span class="check"></span>
+                                        </span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-md-4" *ngIf="employeeType === 'BOTHDIFF'">
+                                <div class="form-check">
+                                    <label class="form-check-label font-italic">
+                                        <input
+                                         class="form-check-input"
+                                         type="checkbox"
+                                         formControlName="costEstWithTaxEmpTypeInd"
+                                         (change)="costEstimateWithTaxCheckBoxes_onChange($event, chkEnum.ChkEmpType)">
+                                         Benefit differs for Employee types
+                                        <span class="form-check-sign">
+                                            <span class="check"></span>
+                                        </span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-md-4" *ngIf="homeOwnerType === 'BOTHDIFF'">
+                                <div class="form-check">
+                                    <label class="form-check-label font-italic">
+                                        <input
+                                         class="form-check-input"
+                                         type="checkbox"
+                                         formControlName="costEstWithTaxHomeTypeInd"
+                                         (change)="costEstimateWithTaxCheckBoxes_onChange($event, chkEnum.ChkHomeOwner)">
+                                         Benefit differs for Homeowner types
+                                        <span class="form-check-sign">
+                                            <span class="check"></span>
+                                        </span>
+                                    </label>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="form-check">
+                                    <label class="form-check-label">
+                                        <input
+                                         class="form-check-input"
+                                         type="checkbox"
+                                         formControlName="costEstWithoutTaxInd"                                         
+                                         (change)="costEstimateWithoutTaxCheckBoxes_onChange($event, chkEnum.ChkBenefit)"> Cost Estimate without Tax
+                                        <span class="form-check-sign">
+                                            <span class="check"></span>
+                                        </span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-md-4" *ngIf="employeeType === 'BOTHDIFF'">
+                                <div class="form-check">
+                                    <label class="form-check-label font-italic">
+                                        <input
+                                         class="form-check-input"
+                                         type="checkbox"
+                                         formControlName="costEstWithoutTaxEmpTypeInd"
+                                         (change)="costEstimateWithoutTaxCheckBoxes_onChange($event, chkEnum.ChkEmpType)">
+                                         Benefit differs for Employee types
+                                        <span class="form-check-sign">
+                                            <span class="check"></span>
+                                        </span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-md-4" *ngIf="homeOwnerType === 'BOTHDIFF'">
+                                <div class="form-check">
+                                    <label class="form-check-label font-italic">
+                                        <input
+                                         class="form-check-input"
+                                         type="checkbox"
+                                         formControlName="costEstWithoutTaxHomeTypeInd"
+                                         (change)="costEstimateWithoutTaxCheckBoxes_onChange($event, chkEnum.ChkHomeOwner)">
+                                         Benefit differs for Homeowner types
+                                        <span class="form-check-sign">
+                                            <span class="check"></span>
+                                        </span>
+                                    </label>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="form-check">
+                                    <label class="form-check-label">
+                                        <input
+                                         class="form-check-input"
+                                         type="checkbox"
+                                         formControlName="balanceSheetInd"                                         
+                                         (change)="balanceSheetCheckBoxes_onChange($event, chkEnum.ChkBenefit)"> Balance Sheets
+                                        <span class="form-check-sign">
+                                            <span class="check"></span>
+                                        </span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-md-4" *ngIf="employeeType === 'BOTHDIFF'">
+                                <div class="form-check">
+                                    <label class="form-check-label font-italic">
+                                        <input
+                                         class="form-check-input"
+                                         type="checkbox"
+                                         formControlName="balanceSheetEmpTypeInd"
+                                         (change)="balanceSheetCheckBoxes_onChange($event, chkEnum.ChkEmpType)">
+                                         Benefit differs for Employee types
+                                        <span class="form-check-sign">
+                                            <span class="check"></span>
+                                        </span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-md-4" *ngIf="homeOwnerType === 'BOTHDIFF'">
+                                <div class="form-check">
+                                    <label class="form-check-label font-italic">
+                                        <input
+                                         class="form-check-input"
+                                         type="checkbox"
+                                         formControlName="balanceSheetHomeTypeInd"
+                                         (change)="balanceSheetCheckBoxes_onChange($event, chkEnum.ChkHomeOwner)">
+                                         Benefit differs for Homeowner types
+                                        <span class="form-check-sign">
+                                            <span class="check"></span>
+                                        </span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="form-check">
+                                    <label class="form-check-label">
+                                        <input
+                                         class="form-check-input"
+                                         type="checkbox"
+                                         formControlName="allowanceUpdateInd"                                         
+                                         (change)="allowanceUpdateCheckBoxes_onChange($event, chkEnum.ChkBenefit)"> Allowance Updates (no balance sheet)
+                                        <span class="form-check-sign">
+                                            <span class="check"></span>
+                                        </span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-md-4" *ngIf="employeeType === 'BOTHDIFF'">
+                                <div class="form-check">
+                                    <label class="form-check-label font-italic">
+                                        <input
+                                         class="form-check-input"
+                                         type="checkbox"
+                                         formControlName="allowanceUpdateEmpTypeInd"
+                                         (change)="allowanceUpdateCheckBoxes_onChange($event, chkEnum.ChkEmpType)">
+                                         Benefit differs for Employee types
+                                        <span class="form-check-sign">
+                                            <span class="check"></span>
+                                        </span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-md-4" *ngIf="homeOwnerType === 'BOTHDIFF'">
+                                <div class="form-check">
+                                    <label class="form-check-label font-italic">
+                                        <input
+                                         class="form-check-input"
+                                         type="checkbox"
+                                         formControlName="allowanceUpdateHomeTypeInd"
+                                         (change)="allowanceUpdateCheckBoxes_onChange($event, chkEnum.ChkHomeOwner)">
+                                         Benefit differs for Homeowner types
+                                        <span class="form-check-sign">
+                                            <span class="check"></span>
+                                        </span>
+                                    </label>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="form-check">
+                                    <label class="form-check-label">
+                                        <input
+                                         class="form-check-input"
+                                         type="checkbox"
+                                         formControlName="globalDataColInd"                                         
+                                         (change)="globalDataCollectionCheckBoxes_onChange($event, chkEnum.ChkBenefit)"> Global Data Collection
+                                        <span class="form-check-sign">
+                                            <span class="check"></span>
+                                        </span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-md-4" *ngIf="employeeType === 'BOTHDIFF'">
+                                <div class="form-check">
+                                    <label class="form-check-label font-italic">
+                                        <input
+                                         class="form-check-input"
+                                         type="checkbox"
+                                         formControlName="globalDataColEmpTypeInd"
+                                         (change)="globalDataCollectionCheckBoxes_onChange($event, chkEnum.ChkEmpType)">
+                                         Benefit differs for Employee types
+                                        <span class="form-check-sign">
+                                            <span class="check"></span>
+                                        </span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-md-4" *ngIf="homeOwnerType === 'BOTHDIFF'">
+                                <div class="form-check">
+                                    <label class="form-check-label font-italic">
+                                        <input
+                                         class="form-check-input"
+                                         type="checkbox"
+                                         formControlName="globalDataColHomeTypeInd"
+                                         (change)="globalDataCollectionCheckBoxes_onChange($event, chkEnum.ChkHomeOwner)">
+                                         Benefit differs for Homeowner types
+                                        <span class="form-check-sign">
+                                            <span class="check"></span>
+                                        </span>
+                                    </label>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="form-check">
+                                    <label class="form-check-label">
+                                        <input
+                                         class="form-check-input"
+                                         type="checkbox"
+                                         formControlName="payrollInstructionInd"                                         
+                                         (change)="payrollInstructionCheckBoxes_onChange($event, chkEnum.ChkBenefit)"> Payroll Instructions
+                                        <span class="form-check-sign">
+                                            <span class="check"></span>
+                                        </span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-md-4" *ngIf="employeeType === 'BOTHDIFF'">
+                                <div class="form-check">
+                                    <label class="form-check-label font-italic">
+                                        <input
+                                         class="form-check-input"
+                                         type="checkbox"
+                                         formControlName="payrollInstructionEmpTypeInd"
+                                         (change)="payrollInstructionCheckBoxes_onChange($event, chkEnum.ChkEmpType)">
+                                         Benefit differs for Employee types
+                                        <span class="form-check-sign">
+                                            <span class="check"></span>
+                                        </span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-md-4" *ngIf="homeOwnerType === 'BOTHDIFF'">
+                                <div class="form-check">
+                                    <label class="form-check-label font-italic">
+                                        <input
+                                         class="form-check-input"
+                                         type="checkbox"
+                                         formControlName="payrollInstructionHomeTypeInd"
+                                         (change)="payrollInstructionCheckBoxes_onChange($event, chkEnum.ChkHomeOwner)">
+                                         Benefit differs for Homeowner types
+                                        <span class="form-check-sign">
+                                            <span class="check"></span>
+                                        </span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div id="accordion" role="tablist" class="col-md-12">
+                                <div class="card card-collapse" *ngIf="letterOfAssignmentObj.param.isBenefitChecked">
+                                    <a data-toggle="collapse" href="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                    <div class="card-header" role="tab" id="headingOne">
+                                    <h5 class="mb-0 accordion-header-txt">
+                                            Letter of Assignment
+                                        <i class="material-icons">keyboard_arrow_down</i>
+                                    </h5>
+                                    </div>
+                                    </a>
+                                    <div id="collapseOne" class="collapse show" role="tabpanel" aria-labelledby="headingOne" data-parent="#accordion">
+                                        <app-letter-of-assignment 
+                                        *ngIf="letterOfAssignmentObj.param.isBenefitChecked && !letterOfAssignmentObj.showTab()"
+                                        [notified]="notify"
+                                        [tabName]="" 
+                                        [parentForm]="parentForm"
+                                        [factoryObj]="letterOfAssignmentObj"
+                                        (onSaveSubmitClick)="getLetterOfAssignmentFormData($event)"></app-letter-of-assignment>
+
+                                       <mat-tab-group *ngIf="letterOfAssignmentObj.param.isBenefitChecked && letterOfAssignmentObj.showTab()">
+                                        <mat-tab *ngFor="let tab of letterOfAssignmentTabs; let index = index" [label]="tab">
+                                            <app-letter-of-assignment 
+                                                [notified]="notify" 
+                                                [tabName]="tab"
+                                                [parentForm]="parentForm" 
+                                                [factoryObj]="letterOfAssignmentObj"
+                                                (onSaveSubmitClick)="getLetterOfAssignmentFormData($event)"></app-letter-of-assignment>
+                                        </mat-tab>
+                                    </mat-tab-group>
+                                    </div>
+                                </div>
+                                <div class="card card-collapse last-collapse" *ngIf="costEstimateWithTaxObj.param.isBenefitChecked">
+                                    <a class="collapsed" data-toggle="collapse" href="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                    <div class="card-header" role="tab" id="headingTwo">
+                                    <h5 class="mb-0 accordion-header-txt">
+                                        Cost Estimate with Tax
+                                        <i class="material-icons">keyboard_arrow_down</i>
+                                    </h5>
+                                    </div></a>
+                                  <div id="collapseTwo" class="collapse" role="tabpanel" aria-labelledby="headingTwo" data-parent="#accordion">                                    
+
+                                    <app-cost-estimate-with-tax 
+                                        *ngIf="costEstimateWithTaxObj.param.isBenefitChecked && !costEstimateWithTaxObj.showTab()"
+                                        [notified]="notify"
+                                        [tabName]="" 
+                                        [parentForm]="parentForm"
+                                        [factoryObj]="costEstimateWithTaxObj"
+                                        (onSaveSubmitClick)="getCostEstimateWithTaxFormData($event)"></app-cost-estimate-with-tax>
+
+                                       <mat-tab-group *ngIf="costEstimateWithTaxObj.param.isBenefitChecked && costEstimateWithTaxObj.showTab()">
+                                        <mat-tab *ngFor="let tab of costEstimateWithTaxTabs; let index = index" [label]="tab">
+                                            <app-cost-estimate-with-tax 
+                                                [notified]="notify" 
+                                                [tabName]="tab" 
+                                                [parentForm]="parentForm"
+                                                [factoryObj]="costEstimateWithTaxObj"
+                                                (onSaveSubmitClick)="getCostEstimateWithTaxFormData($event)"></app-cost-estimate-with-tax>
+                                        </mat-tab>
+                                    </mat-tab-group>
+
+                                  </div>
+                                </div>
+                                <div class="card card-collapse last-collapse" *ngIf="costEstimateWithoutTaxObj.param.isBenefitChecked">
+                                    <a class="collapsed" data-toggle="collapse" href="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                    <div class="card-header" role="tab" id="headingThree">
+                                    <h5 class="mb-0 accordion-header-txt">
+                                        Cost Estimate without Tax
+                                        <i class="material-icons">keyboard_arrow_down</i>
+                                    </h5>
+                                    </div></a>
+                                  <div id="collapseThree" class="collapse" role="tabpanel" aria-labelledby="headingThree" data-parent="#accordion">                                    
+                                    <app-cost-estimate-without-tax 
+                                        *ngIf="costEstimateWithoutTaxObj.param.isBenefitChecked && !costEstimateWithoutTaxObj.showTab()"
+                                        [notified]="notify"
+                                        [tabName]=""
+                                        [parentForm]="parentForm" 
+                                        [factoryObj]="costEstimateWithoutTaxObj"
+                                        (onSaveSubmitClick)="getCostEstimateWithoutTaxFormData($event)"></app-cost-estimate-without-tax>
+
+                                       <mat-tab-group *ngIf="costEstimateWithoutTaxObj.param.isBenefitChecked && costEstimateWithoutTaxObj.showTab()">
+                                        <mat-tab *ngFor="let tab of costEstimateWithoutTaxTabs; let index = index" [label]="tab">
+                                            <app-cost-estimate-without-tax 
+                                                [notified]="notify" 
+                                                [tabName]="tab"
+                                                [parentForm]="parentForm" 
+                                                [factoryObj]="costEstimateWithoutTaxObj"
+                                                (onSaveSubmitClick)="getCostEstimateWithoutTaxFormData($event)"></app-cost-estimate-without-tax>
+                                        </mat-tab>
+                                    </mat-tab-group>
+
+                                  </div>
+                                </div>
+                                <div class="card card-collapse last-collapse" *ngIf="balanceSheetObj.param.isBenefitChecked">
+                                    <a class="collapsed" data-toggle="collapse" href="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                                    <div class="card-header" role="tab" id="headingFour">
+                                      <h5 class="mb-0 accordion-header-txt">
+                                          Balance Sheets
+                                          <i class="material-icons">keyboard_arrow_down</i>
+                                      </h5>
+                                    </div></a>
+                                    <div id="collapseFour" class="collapse" role="tabpanel" aria-labelledby="headingFour" data-parent="#accordion">                                     
+
+                                      <app-balance-sheets 
+                                        *ngIf="balanceSheetObj.param.isBenefitChecked && !balanceSheetObj.showTab()"
+                                        [notified]="notify"
+                                        [tabName]="" 
+                                        [parentForm]="parentForm"
+                                        [factoryObj]="balanceSheetObj"
+                                        (onSaveSubmitClick)="getBalanceSheetFormData($event)"></app-balance-sheets>
+
+                                       <mat-tab-group *ngIf="balanceSheetObj.param.isBenefitChecked && balanceSheetObj.showTab()">
+                                        <mat-tab *ngFor="let tab of balanceSheetTabs; let index = index" [label]="tab">
+                                            <app-balance-sheets 
+                                                [notified]="notify" 
+                                                [tabName]="tab" 
+                                                [parentForm]="parentForm"
+                                                [factoryObj]="balanceSheetObj"
+                                                (onSaveSubmitClick)="getBalanceSheetFormData($event)"></app-balance-sheets>
+                                        </mat-tab>
+                                    </mat-tab-group>
+
+                                    </div>
+                                  </div>
+                                  <div class="card card-collapse last-collapse" *ngIf="allowanceUpdateObj.param.isBenefitChecked">
+                                    <a class="collapsed" data-toggle="collapse" href="#collapseFive" aria-expanded="false" aria-controls="collapseFive">
+                                    <div class="card-header" role="tab" id="headingFive">
+                                      <h5 class="mb-0 accordion-header-txt">
+                                          Allowance Updates (no balance sheet)
+                                          <i class="material-icons">keyboard_arrow_down</i>
+                                      </h5>
+                                    </div></a>
+                                    <div id="collapseFive" class="collapse" role="tabpanel" aria-labelledby="headingFive" data-parent="#accordion">
+
+                                      <app-allowance-update 
+                                        *ngIf="allowanceUpdateObj.param.isBenefitChecked && !allowanceUpdateObj.showTab()"
+                                        [notified]="notify"
+                                        [tabName]="" 
+                                        [parentForm]="parentForm"
+                                        [factoryObj]="allowanceUpdateObj"
+                                        (onSaveSubmitClick)="getAllowanceUpdateFormData($event)"></app-allowance-update>
+
+                                       <mat-tab-group *ngIf="allowanceUpdateObj.param.isBenefitChecked && allowanceUpdateObj.showTab()">
+                                        <mat-tab *ngFor="let tab of allowanceUpdateTabs; let index = index" [label]="tab">
+                                            <app-allowance-update 
+                                                [notified]="notify" 
+                                                [tabName]="tab" 
+                                                [parentForm]="parentForm"
+                                                [factoryObj]="allowanceUpdateObj"
+                                                (onSaveSubmitClick)="getAllowanceUpdateFormData($event)"></app-allowance-update>
+                                        </mat-tab>
+                                    </mat-tab-group>
+
+                                    </div>
+                                  </div>
+                                  <div class="card card-collapse last-collapse" *ngIf="globalDataCollectionObj.param.isBenefitChecked">
+                                    <a class="collapsed" data-toggle="collapse" href="#collapseSix" aria-expanded="false" aria-controls="collapseSix">
+                                    <div class="card-header" role="tab" id="headingSix">
+                                      <h5 class="mb-0 accordion-header-txt">
+                                            Global Data Collection
+                                          <i class="material-icons">keyboard_arrow_down</i>
+                                      </h5>
+                                    </div></a>
+                                    <div id="collapseSix" class="collapse" role="tabpanel" aria-labelledby="headingSix" data-parent="#accordion">                                     
+
+                                      <app-global-data-collection 
+                                        *ngIf="globalDataCollectionObj.param.isBenefitChecked && !globalDataCollectionObj.showTab()"
+                                        [notified]="notify"
+                                        [tabName]="" 
+                                        [parentForm]="parentForm"
+                                        [factoryObj]="globalDataCollectionObj"
+                                        (onSaveSubmitClick)="getGlobalDataCollectionFormData($event)"></app-global-data-collection>
+
+                                       <mat-tab-group *ngIf="globalDataCollectionObj.param.isBenefitChecked && globalDataCollectionObj.showTab()">
+                                        <mat-tab *ngFor="let tab of globalDataCollectionTabs; let index = index" [label]="tab">
+                                            <app-global-data-collection 
+                                                [notified]="notify" 
+                                                [tabName]="tab" 
+                                                [parentForm]="parentForm"
+                                                [factoryObj]="globalDataCollectionObj"
+                                                (onSaveSubmitClick)="getGlobalDataCollectionFormData($event)"></app-global-data-collection>
+                                        </mat-tab>
+                                    </mat-tab-group>
+
+                                    </div>
+                                  </div>
+                                  <div class="card card-collapse last-collapse" *ngIf="payrollInstructionObj.param.isBenefitChecked">
+                                    <a class="collapsed" data-toggle="collapse" href="#collapseSeven" aria-expanded="false" aria-controls="collapseSeven">
+                                    <div class="card-header" role="tab" id="headingSeven">
+                                      <h5 class="mb-0 accordion-header-txt">
+                                            Payroll Instructions
+                                          <i class="material-icons">keyboard_arrow_down</i>
+                                      </h5>
+                                    </div></a>
+                                    <div id="collapseSeven" class="collapse" role="tabpanel" aria-labelledby="headingSeven" data-parent="#accordion">                                      
+
+                                      <app-payroll-instructions 
+                                        *ngIf="payrollInstructionObj.param.isBenefitChecked && !payrollInstructionObj.showTab()"
+                                        [notified]="notify"
+                                        [tabName]="" 
+                                        [parentForm]="parentForm"
+                                        [factoryObj]="payrollInstructionObj"
+                                        (onSaveSubmitClick)="getPayrollInstrctionFormData($event)"></app-payroll-instructions>
+
+                                       <mat-tab-group *ngIf="payrollInstructionObj.param.isBenefitChecked && payrollInstructionObj.showTab()">
+                                        <mat-tab *ngFor="let tab of payrollInstructionTabs; let index = index" [label]="tab">
+                                            <app-payroll-instructions 
+                                                [notified]="notify" 
+                                                [tabName]="tab"
+                                                [parentForm]="parentForm" 
+                                                [factoryObj]="payrollInstructionObj"
+                                                (onSaveSubmitClick)="getPayrollInstrctionFormData($event)"></app-payroll-instructions>
+                                        </mat-tab>
+                                    </mat-tab-group>
+
+                                    </div>
+                                  </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="control-label">Comments</label>
+                                    <textarea 
+                                     class="form-control"
+                                     formControlName="compensationServiceComment"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-8">
+                                <div class="form-group"> 
+                                    <div class="pull-left">
+                                        <button mat-raised-button type="submit" class="btn btn-info btn-back" (click)="back()">BACK</button>   
+                                        <button type="submit" class="btn-exit" (click)="exit()">EXIT</button>                                                                               
+                                    </div>
+
+                                    <div class="pull-right">
+                                        <button mat-raised-button type="submit" class="btn btn-info" (click)="save(actionType.Save)">SAVE AS DRAFT</button>
+                                        <button mat-raised-button type="submit" class="btn btn-info btn-next" (click)="save(isSubmit ? actionType.Submit : actionType.Next)">{{showButtonLabel()}}</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+  </div>
+  

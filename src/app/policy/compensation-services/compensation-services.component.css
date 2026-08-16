@@ -1,0 +1,22 @@
+.pcard-header {
+    padding: 5px 15px !important;
+  }
+  
+  .fa-ban:hover {
+    color: red !important;
+    /*border: 1px solid red;*/
+  }
+  
+  .fa-pause:hover {
+    color: #ff9800 !important;
+    /*border: 1px solid #ff9800;*/
+  }
+  
+  .fa-times:hover {
+    color: darkred !important;
+    /*border: 1px solid red;*/
+  }
+  
+  .fa-hand-holding-usd:hover {
+    color: #ff9800 !important;
+  }

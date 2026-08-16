@@ -1,0 +1,147 @@
+
+
+ul {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: white;
+  margin-left: 40px;
+}
+
+
+
+li {
+  float: left;
+  display: block;
+  color: rgb(37, 36, 36);
+  text-align: center;
+  padding: 10px 40px  10px 40px;
+  text-decoration: none;
+  background-color: #F1F2F5;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.pull-right button:first-child{
+  width: 137px !important;
+}
+
+
+.checkbox:checked:before{
+  background-color:green;
+  }
+
+
+input[type="checkbox"][id^="myCheckbox"] {
+  display: none;
+}
+
+
+
+
+
+label {
+  font: var(--unnamed-font-style-normal) normal var(--unnamed-font-weight-normal) 18px/22px var(--unnamed-font-family-roboto);
+  letter-spacing: var(--unnamed-character-spacing-0);
+  color: var(--unnamed-color-565656);
+  text-align: left;
+  font: normal normal normal 14px/22px Roboto !important;
+  letter-spacing: 0px;
+  color: #565656 !important;
+  opacity: 1;
+  /* border: 2px solid gray; */
+  padding: 2px;
+  /* display: inline;
+  position: relative;
+  margin: 10px;
+  cursor: pointer;
+  padding-left: 15px; */
+ 
+display: inline;
+position: absolute;
+/* margin: -15px 0px 0px 5px !important; */
+cursor: pointer;
+padding-left: 15px;
+}
+
+label:before {
+  /* background-color: white;
+  color: rgb(192, 186, 186);
+  content:  "✓";
+  display: inline;
+  border-radius: 50%;
+  border: 3px solid rgb(192, 186, 186);
+  position: absolute;
+  top: 7px;
+  left: -18px;
+  font-size: 17px;
+  width: 25px;
+  height: 25px;
+  text-align: center;
+  line-height: 22px;
+  transition-duration: 0.4s;
+  transform: scale(1); */
+background-color: white;
+color: rgb(192, 186, 186);
+content:  "✓";
+display: inline;
+border-radius: 50%;
+border: 3px solid rgb(192, 186, 186);
+position: absolute;
+top: 0px;
+left: -18px;
+font-size: 17px;
+width: 25px;
+height: 25px;
+text-align: center;
+line-height: 22px;
+transition-duration: 0.4s;
+transform: scale(1);
+}
+
+
+
+:checked + label {
+  border-color: #ddd;
+}
+
+:checked + label:before {
+  content: "✓";
+  border: none;
+  color: white;
+  background-color: var(--color-aires-Peridot) !important;;
+  transform: scale(1);
+}
+
+i{
+
+  margin-left: 15px; 
+  margin-top: 3px;
+}
+
+
+[data-title] {
+  font-size: 18px;
+  position: relative;
+  cursor: help;
+}
+  
+[data-title]:hover::before {
+  content: attr(data-title);
+  position: absolute;
+  bottom: -46px;
+  padding: 10px;
+  background: #000;
+  color: #fff;
+  font-size: 14px;
+  white-space: nowrap;
+}
+[data-title]:hover::after {
+  content: '';
+  position: absolute;
+  bottom: -12px;
+  left: 8px;
+  border: 8px solid transparent;  
+  border-bottom: 8px solid #000;
+}

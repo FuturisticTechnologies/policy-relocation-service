@@ -1,0 +1,174 @@
+.row{
+    margin:0;
+}
+
+#container{
+    padding: 0;
+}
+
+.logos-section-wrapper,.login-section-wrapper{
+display: flex;
+justify-content: center;
+align-items: center;
+}
+
+.logos-section-wrapper {
+    background-color: #22355B;
+    color: var(--color-aires-white);
+    flex-direction: column;
+}
+
+.login-section-wrapper{
+    background: #E5E5E5;
+}
+
+.login-section-wrapper form{
+margin-bottom: 0px;
+}
+
+.logo{
+    max-width: 250px;
+    margin-bottom: 35px;
+}
+
+.logotext{
+    text-align: center;
+    color: var(--color-aires-white);
+    border-top: 1px solid var(--color-aires-white);;
+    border-bottom: 1px solid var(--color-aires-white);;
+    padding: 20px 60px;
+    margin-bottom: 20px;
+}
+
+.logotext h1{
+font-family: var(--font-family);
+font-style: var(--font-style);
+font-weight: normal;
+font-size: 32px;
+line-height: normal;
+    vertical-align: middle;
+    white-space: nowrap;
+text-align: center;
+color: var(--color-aires-white);
+margin-bottom: 0px;
+display: flex;
+}
+
+.RXBiggerTextMuted {
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-bold);
+    font-size: 28px;
+    line-height: var(--h2-line-height);
+    text-align: center;
+    color: #35363A;
+    font-family: var(--font-family);
+    margin-top: 20px;
+}
+
+.RXErrorText {
+    color: Red;
+    font-size: 12px;
+    font-weight: 400;
+    font-family: var(--font-family);
+}
+
+.RXSuccessText {
+    color: Green;
+    font-size: 12px;
+    font-weight: 400;
+    font-family: var(--font-family);
+}
+
+.RXLoginText{
+    font-size: 16px;
+    width: 100%;
+    padding: 17px 15px;
+    outline: none;
+    height: 52px;
+    margin-top: 20px;
+    background: #F0F3F6;
+    box-shadow: 0px 0px 7px 5px rgb(0 0 0 / 10%);
+    border-radius: 5px !important;
+    border: 1px solid #e5e5e5 !important;
+    font-style: var(--font-style);
+    font-weight: 500;
+    line-height: 19px;
+    color: #408DA4;
+    font-family: var(--font-family);
+}
+
+.RXLoginText:focus, .RXLoginText:active, 
+.RXLoginText:-internal-autofill-selected, .RXLoginText::placeholder
+{
+    color: #408DA4 !important;
+    font-family: var(--font-family);
+    /*font-weight: var(--font-weight-bold);*/
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.RXLoginText:-webkit-autofill,.RXLoginText:-webkit-autofill:hover, 
+.RXLoginText:-webkit-autofill:focus, .RXLoginText:-webkit-autofill:active,
+.RXLoginText:-webkit-autofill::first-line
+{
+    -webkit-text-fill-color: #408DA4 !important;
+    font-size: 16px;
+    font-weight: 500;
+    font-family: var(--font-family);
+}
+
+
+.button_link {
+    width: 152px;
+    margin: 30px 0 10px;
+    transition: all .15s ease-in-out;
+    background: #4BA4B8;
+    box-shadow: 0px 0px 13px rgb(0 0 0 / 25%);
+    border-radius: 5px;
+    font-family: var(--font-family);
+    font-weight: var(--font-weight-bold);
+    font-size: 19px;
+    line-height: 22px;
+    color: var(--color-aires-white);
+    padding: 13px 0;
+    text-align: center;
+    border: 1px solid #4ba4b8;
+}
+
+/*.center {
+  margin: auto;
+  width: 350px;
+  padding: 10px;
+}*/
+
+.RXLoginBackground {
+    background-color: var(--color-aires-white);
+    background-image: url(https://relonetapp.aires.com/mobilityx/resources/images/login-background.jpg);
+    background-size: 1535px;
+    background-repeat: no-repeat;
+}
+
+@media (max-width:767px){
+    .logotext{
+        display: none;
+    }
+
+}
+
+@media only screen and (min-device-width: 280px) and (max-device-width: 767px) and (orientation : portrait){
+    .logo {
+        max-width: 160px;
+    }
+}
+
+@media only screen and (min-device-width: 280px) and (max-device-width: 767px) and (orientation : landscape){
+    .logo {
+        max-width: 160px;
+        margin: 35px 0;
+    }
+
+   .login-section-wrapper{
+       padding:20px 0;
+   }
+    }
+

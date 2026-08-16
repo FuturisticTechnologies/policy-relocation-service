@@ -1,0 +1,155 @@
+<div class="card-body">
+    <form [formGroup]="formObj">
+        <div class="row" *ngIf="tabName">
+            <div class="col-md-12">
+                <div class="form-check">
+                    <label class="form-check-label">
+                        <input 
+                            class="form-check-input"
+                            type="checkbox"
+                            formControlName="benefitNotAuthorized"
+                            (change)="benefitNotAuthorized_onChange()">
+                        Benefit not authorized
+                        <span class="form-check-sign">
+                            <span class="check"></span>
+                        </span>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <ng-container *ngIf="!form.benefitNotAuthorized.value">
+            <div class="form-group">
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="form-group required">
+                            <label class="control-label">{{formLabel.GrossUp}}</label>
+                            <div class="form-check form-check-radio">
+                                <label class="form-check-label">
+                                    <input
+                                     class="form-check-input"
+                                     type="radio"
+                                     value="Y"
+                                     formControlName="mortgageDifferentialGrossup">
+                                    Yes &nbsp;
+                                    <span class="circle">
+                                        <span class="check"></span>
+                                    </span>
+                                </label>
+                                <label class="form-check-label">
+                                    <input
+                                     class="form-check-input"
+                                     type="radio"
+                                     value="N"
+                                     formControlName="mortgageDifferentialGrossup"> No &nbsp;
+                                    <span class="circle">
+                                        <span class="check"></span>
+                                    </span>
+                                </label>
+                                <div *ngIf="isNext && form.mortgageDifferentialGrossup.errors" class="input-error">
+                                    <div *ngIf="form.mortgageDifferentialGrossup.errors.required">Field is required</div>
+                                  </div>
+                              </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group required">
+                            <label class="control-label">Reimbursed By</label>
+                            <div class="form-check form-check-radio">
+                                <label class="form-check-label" (change)="mortgageDifferentialPaidByOther_onChange()">
+                                    <input
+                                     class="form-check-input"
+                                     type="radio"
+                                     value="AIRES"
+                                     formControlName="mortgageDifferentialPaidBy">Aires &nbsp;
+                                    <span class="circle">
+                                        <span class="check"></span>
+                                    </span>
+                                </label>
+                                <label class="form-check-label" (change)="mortgageDifferentialPaidByOther_onChange()">
+                                    <input
+                                     class="form-check-input"
+                                     type="radio"
+                                     value="CLIENT"
+                                     formControlName="mortgageDifferentialPaidBy">Client &nbsp;
+                                    <span class="circle">
+                                        <span class="check"></span>
+                                    </span>
+                                </label>
+                                <label class="form-check-label" (change)="mortgageDifferentialPaidByOther_onChange()">
+                                    <input
+                                        class="form-check-input"
+                                        type="radio"
+                                        formControlName="mortgageDifferentialPaidBy"
+                                        value="OTHER">Other
+                                    <span class="circle">
+                                        <span class="check"></span>
+                                    </span>
+                                </label>
+                                <div *ngIf="isNext && form.mortgageDifferentialPaidBy.errors" class="input-error">
+                                    <div *ngIf="form.mortgageDifferentialPaidBy.errors.required">Field is required</div>
+                                  </div>
+                              </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4" *ngIf="form.mortgageDifferentialPaidBy.value=='OTHER'">
+                        <div class="form-group required">
+                            <label class="control-label">{{reimbursedByOtherLabel}}</label>
+                            <input
+                                type="text"
+                                class="form-control"
+                                formControlName="mortgageDifferentialPaidByOther"
+                                (blur)="checkEmptyString('mortgageDifferentialPaidByOther')">
+                                <div *ngIf="isNext && form.mortgageDifferentialPaidByOther.errors && form.mortgageDifferentialPaidBy.value=='OTHER'" class="input-error">
+                                    <div *ngIf="form.mortgageDifferentialPaidByOther.errors.required">Field is required</div>
+                                </div>
+                        </div>
+                    </div>
+            
+                </div>
+                <div class="row">
+                    <div class="col-md-4" *ngIf="form.showCoreFlexField.value">
+                        <div class="form-group required">
+                            <label class="control-label">Core or Flex Benefit</label>
+                            <div class="form-check form-check-radio">
+                                <label class="form-check-label">
+                                    <input
+                                     class="form-check-input"
+                                     type="radio"
+                                     value="CORE"
+                                     formControlName="mortgageDifferentialCoreOrFlexBenefit">Core &nbsp;
+                                    <span class="circle">
+                                        <span class="check"></span>
+                                    </span>
+                                </label>
+                                <label class="form-check-label">
+                                    <input
+                                     class="form-check-input"
+                                     type="radio"
+                                     value="FLEX"
+                                     formControlName="mortgageDifferentialCoreOrFlexBenefit">Flex
+                                    <span class="circle">
+                                        <span class="check"></span>
+                                    </span>
+                                </label>
+                                <div *ngIf="isNext && form.mortgageDifferentialCoreOrFlexBenefit.errors" class="input-error">
+                                    <div *ngIf="form.mortgageDifferentialCoreOrFlexBenefit.errors.required">Field is required</div>
+                                  </div>
+                              </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="control-label">Comments</label>
+                            <textarea 
+                            class="form-control"
+                            formControlName="mortgageDifferentialComment"></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </ng-container>
+   
+    </form>
+</div>

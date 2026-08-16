@@ -1,0 +1,292 @@
+<div class="card-body">
+<form [formGroup]="formObj">
+<div class="row" *ngIf="tabName">
+    <div class="col-md-4">
+        <div class="form-check">
+            <label class="form-check-label">
+                <input 
+                    class="form-check-input"
+                    type="checkbox"
+                    formControlName="benefitNotAuthorized"
+                    (change)="benefitNotAuthorized_onChange()">
+                Benefit not authorized
+                <span class="form-check-sign">
+                    <span class="check"></span>
+                </span>
+            </label>
+        </div>
+    </div>
+</div>
+
+<ng-container *ngIf="!form.benefitNotAuthorized.value">
+<div class="row">
+    <div class="col-md-4">
+        <div class="form-group required">
+            <label class="control-label">Type of Payment</label>
+            <div class="form-check form-check-radio">
+                <label class="form-check-label">
+                    <input
+                        class="form-check-input"
+                        type="radio"
+                        formControlName="colaTypeOfPayment"
+                        value="Consistent">Consistent &nbsp;
+                    <span class="circle">
+                        <span class="check"></span>
+                    </span>
+                </label>
+                <label class="form-check-label">
+                    <input
+                        class="form-check-input"
+                        type="radio"
+                        formControlName="colaTypeOfPayment"
+                        value="Step-down">Step-down &nbsp;
+                    <span class="circle">
+                        <span class="check"></span>
+                    </span>
+                </label>
+                <div *ngIf="isNext && form.colaTypeOfPayment.errors" class="input-error">
+                    <div *ngIf="form.colaTypeOfPayment.errors.required">Field is required</div>
+                </div>
+              </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="form-group required">
+            <label class="control-label">Calculation Method</label>
+            <ng-select [items]="calculationMethodList"
+                #select
+                bindLabel="name"
+                bindValue="value"
+                placeholder=""
+                formControlName="colaCalculationMethod"
+                [clearable]="true" 
+                [searchable]="true"
+                (change)="colaCalculationMethodOther_onChange()">
+            </ng-select>
+            <div *ngIf="isNext && form.colaCalculationMethod.errors" class="input-error">
+                <div *ngIf="form.colaCalculationMethod.errors.required">Field is required</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4" *ngIf="form.colaCalculationMethod.value=='OTHER'">
+        <div class="form-group">
+        <label class="control-label">Other Calculation Method</label>
+        <input
+            class="form-control"
+            type="text"
+            formControlName="colaCalculationMethodOther">
+            <div *ngIf="isNext && form.colaCalculationMethodOther.errors && form.colaCalculationMethod.value=='OTHER'" class="input-error">
+                <div *ngIf="form.colaCalculationMethodOther.errors.required">Field is required</div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-4">
+        <div class="form-group">
+            <label class="control-label">Min. Differential to Qualify (if applicable)</label>
+            <input
+                class="form-control"
+                type="text"
+                formControlName="colaMinDiffToQulify"
+                appNumeric>
+            <p>input should be a percentage (%)</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="form-group">
+            <label class="control-label">Payment Frequency</label>
+            <ng-select [items]="frequencyTypeList"
+                #select
+                bindLabel="name"
+                bindValue="value"
+                placeholder=""
+                formControlName="colaPaymentFrequency"
+                [clearable]="true" 
+                [searchable]="true"
+                (change)="colaPaymentFrequencyOther_onChange()">
+            </ng-select>
+        </div>
+    </div>
+    <div class="col-md-4" *ngIf="form.colaPaymentFrequency.value=='OTHER'">
+        <div class="form-group">
+        <label class="control-label">Other Payment Frequency</label>
+        <input
+            class="form-control"
+            type="text"
+            formControlName="colaPaymentFrequencyOther">
+            <div *ngIf="isNext && form.colaPaymentFrequencyOther.errors && form.colaPaymentFrequency.value=='OTHER'" class="input-error">
+                <div *ngIf="form.colaPaymentFrequencyOther.errors.required">Field is required</div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-4">
+        <div class="form-group">
+            <label class="control-label">Currency</label>
+            <ng-select [items]="currencyTypeList"
+                #select
+                bindLabel="name"
+                bindValue="value"
+                placeholder="Currency"
+                formControlName="colaCurrency"
+                [clearable]="true" 
+                [searchable]="true">
+            </ng-select>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="form-group required">
+            <label class="control-label">Payment Duration</label>
+            <ng-select [items]="durationList"
+                #select
+                bindLabel="name"
+                bindValue="value"
+                placeholder=""
+                formControlName="colaPaymentDuration"
+                [clearable]="true" 
+                [searchable]="true"
+                (change)="colaPaymentDurationOther_onChange()">
+            </ng-select>
+        </div>
+    </div>
+    <div class="col-md-4" *ngIf="form.colaPaymentDuration.value=='OTHER'">
+        <div class="form-group">
+        <label class="control-label">Other Payment Duration</label>
+        <input
+            class="form-control"
+            type="text"
+            formControlName="colaPaymentDurationOther">
+            <div *ngIf="isNext && form.colaPaymentDurationOther.errors && form.colaPaymentDuration.value=='OTHER'" class="input-error">
+                <div *ngIf="form.colaPaymentDurationOther.errors.required">Field is required</div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-4">
+        <div class="form-group required">
+            <label class="control-label">{{formLabel.GrossUp}}</label>
+            <div class="form-check form-check-radio">
+                <label class="form-check-label">
+                    <input
+                        class="form-check-input"
+                        type="radio"
+                        formControlName="colaGrossedUp"
+                        value="Y">Yes &nbsp;
+                    <span class="circle">
+                        <span class="check"></span>
+                    </span>
+                </label>
+                <label class="form-check-label">
+                    <input
+                        class="form-check-input"
+                        type="radio"
+                        formControlName="colaGrossedUp"
+                        value="N">No &nbsp;
+                    <span class="circle">
+                        <span class="check"></span>
+                    </span>
+                </label>
+                <div *ngIf="isNext && form.colaGrossedUp.errors" class="input-error">
+                    <div *ngIf="form.colaGrossedUp.errors.required">Field is required</div>
+                </div>
+              </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="form-group required">
+            <label class="control-label">Reimbursed By</label>
+            <div class="form-check form-check-radio">
+                <label class="form-check-label" (change)="colaPaidByOther_onChange()">
+                    <input
+                        class="form-check-input"
+                        type="radio"
+                        formControlName="colaPaidBy"
+                        value="AIRES">Aires &nbsp;
+                    <span class="circle">
+                        <span class="check"></span>
+                    </span>
+                </label>
+                <label class="form-check-label" (change)="colaPaidByOther_onChange()">
+                    <input
+                        class="form-check-input"
+                        type="radio"
+                        formControlName="colaPaidBy"
+                        value="CLIENT">Client &nbsp;
+                    <span class="circle">
+                        <span class="check"></span>
+                    </span>
+                </label>
+                <label class="form-check-label" (change)="colaPaidByOther_onChange()">
+                    <input
+                        class="form-check-input"
+                        type="radio"
+                        formControlName="colaPaidBy"
+                        value="OTHER">Other
+                    <span class="circle">
+                        <span class="check"></span>
+                    </span>
+                </label>
+                <div *ngIf="isNext && form.colaPaidBy.errors" class="input-error">
+                    <div *ngIf="form.colaPaidBy.errors.required">Field is required</div>
+                </div>
+              </div>
+        </div>
+    </div>
+    <div class="col-md-4" *ngIf="form.colaPaidBy.value=='OTHER'">
+        <div class="form-group required">
+            <label class="control-label">{{reimbursedByOtherLabel}}</label>
+            <input
+                type="text"
+                class="form-control"
+                formControlName="colaPaidByOther"
+                (blur)="checkEmptyString('colaPaidByOther')">
+                <div *ngIf="isNext && form.colaPaidByOther.errors && form.colaPaidBy.value=='OTHER'" class="input-error">
+                    <div *ngIf="form.colaPaidByOther.errors.required">Field is required</div>
+                </div>
+        </div>
+    </div>
+    <div class="col-md-4" *ngIf="form.showCoreFlexField.value">
+        <div class="form-group required">
+            <label class="control-label">Core or Flex Benefit</label>
+            <div class="form-check form-check-radio">
+                <label class="form-check-label">
+                    <input
+                        class="form-check-input"
+                        type="radio"
+                        formControlName="colaGrossedUpCoreOrFlexBenefit"
+                        value="CORE">Core &nbsp;
+                    <span class="circle">
+                        <span class="check"></span>
+                    </span>
+                </label>
+                <label class="form-check-label">
+                    <input
+                        class="form-check-input"
+                        type="radio"
+                        formControlName="colaGrossedUpCoreOrFlexBenefit"
+                        value="FLEX">Flex
+                    <span class="circle">
+                        <span class="check"></span>
+                    </span>
+                </label>
+                <div *ngIf="isNext && form.colaGrossedUpCoreOrFlexBenefit.errors" class="input-error">
+                    <div *ngIf="form.colaGrossedUpCoreOrFlexBenefit.errors.required">Field is required</div>
+                </div>
+              </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="form-group">
+            <label class="control-label">Comments</label>
+            <textarea
+                class="form-control"
+                formControlName="colaComment"></textarea>
+        </div>
+    </div>
+</div>
+</ng-container>
+</form>
+</div>

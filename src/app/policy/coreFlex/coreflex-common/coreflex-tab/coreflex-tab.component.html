@@ -1,0 +1,51 @@
+<form [formGroup]="formObj">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                <p class="benefitHeading">Display Name and Description</p>
+                <div *ngFor="let form of formFields; let index = index">
+                    <div class="form-group required " *ngIf="form.desc == formConst.benefitName">
+                        <label for="benefitName" class="control-label text-secondary">{{form.label}}</label>
+                        <input type="text" id="benefitName" spellcheck="true" maxlength="70" name="benefitName" [formControlName]="form.id" class="form-control Pform-input"
+                            placeholder="Benefit Display Name">
+                        <div *ngIf="isNext && formObj.controls[form.id].errors" class="input-error">
+                            <div *ngIf="formObj.controls[form.id].errors.required">Field is required</div>
+                        </div>
+                    </div>
+                    <div class="form-check" *ngIf="benefitType == formConst.type && form.desc == formConst.multiAddInd">
+                        <label class="form-check-label cbx-label" matTooltipClass="custom-tooltip" matTooltip="">
+                            <input class="form-check-input" id="multiAddInd" name="multiAddInd" [formControlName]="form.id" type="checkbox"
+                                [checked]="false">{{form.label}}
+                            <span class="form-check-sign">
+                                <span class="check"></span>
+                            </span>
+                        </label>
+                    </div>
+                    <div class="form-group required" *ngIf="form.desc == formConst.shortDesc">
+                        <label class="control-label">{{form.label}}</label>
+                        <textarea  rows="3" maxlength="70"  minlength="0"  spellcheck="true" name="shortDesc" [formControlName]="form.id" placeholder="Allowance / Amount Message"
+                            class="form-control Pform-input"></textarea>
+                            
+                        <span style="float: right;" class="benefitText">{{formObj.controls[form.id].value.length > 0 ? formObj.controls[form.id].value.length : 0}}/70 Chars. </span>
+                        <div *ngIf="isNext && (formObj.controls[form.id].errors || formObj.controls[form.id].errors)" class="input-error">
+                            <div *ngIf="formObj.controls[form.id].errors.required">Field is required</div>
+                        </div>
+                    </div>
+                    <div class="form-group required" *ngIf="form.desc == formConst.longDesc">
+                        <div class="form-group">
+                            <label class="control-label">{{form.label}}</label>
+                            <textarea  rows="6" maxlength="500"  spellcheck="true" name="longDesc" [formControlName]="form.id"
+                                placeholder="Benefit Long Description" class="form-control Pform-input"></textarea>
+
+                            <span style="float: right;" class="benefitText">{{formObj.controls[form.id].value.length > 0 ? formObj.controls[form.id].value.length : 0}}/500 Chars. </span>
+                            <div *ngIf="isNext && (formObj.controls[form.id].errors || formObj.controls[form.id].errors)" class="input-error">
+                                <div *ngIf="formObj.controls[form.id].errors.required">Field is required</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="clearfix"></div>
+</form>

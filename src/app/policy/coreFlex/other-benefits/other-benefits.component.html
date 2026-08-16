@@ -1,0 +1,251 @@
+<div class="main-content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-header card-header-info pcard-header">
+                        <h4 class="card-title">Other Benefit Services</h4>
+                    </div>
+                    <form [formGroup]="formObj" class="container-fluid">
+                        <app-common-benefit-header>
+                            <div>
+                                <input type="text" formControlName="pointValue" required
+                                    class="flexPointInput form-control Pform-input" id="pointValue" name="pointValue">
+                                <span class="flexPoint">Pts.</span>
+                                <div *ngIf="isNext && formObj.controls['pointValue'].errors" class="input-error">
+                                    <div *ngIf="formObj.controls['pointValue'].errors.required">Field is required</div>
+                                </div>
+                            </div>
+                        </app-common-benefit-header>
+
+                        <!--Main Code-->
+                        <div class="main-content">
+                            <div class="container-fluid">
+                                <div class="row">
+                                    <div class="col-md-12 p-0">
+                                        <div class="card">
+                                            <!-- <div class="card-header card-header-info pcard-header" style="background-color:lightslategray">
+                        <h4 class="card-title">Other Benefit</h4>
+                    </div> -->
+                                            <div class="card-body">
+                                                <form [formGroup]="formObj">
+                                                    <div class="row" formArrayName="otherBenefits">
+                                                        <ng-container
+                                                            *ngFor="let benefit of getOtherBenefits().controls; let i=index">
+
+
+
+                                                            <div id="accordion" role="tablist"
+                                                                class="accordion md-accordion col-md-12">
+                                                                <div [formGroupName]="i" class="card card-collapse"
+                                                                    style="margin-top: 0px;">
+                                                                    <div class="row panel-heading mx-0" role="tab"
+                                                                        [id]="'heading'+i">
+                                                                        <div class="col-9 px-0">
+                                                                            <a role="button" data-toggle="collapse"
+                                                                                data-parent="#accordion"
+                                                                                [href]="'#collapse'+i"
+                                                                                aria-expanded="true"
+                                                                                [attr.aria-controls]="'collapse'+i"
+                                                                                class="collapsed">
+                                                                                <div class="card-header" role="tab"
+                                                                                    id="headingOne"
+                                                                                    style="border-radius: 10px 0px 0px 0px !important;">
+                                                                                    <h5
+                                                                                        class="mb-0 accordion-header-txt">
+                                                                                        <span
+                                                                                            *ngIf="getBenefitName(benefit)">
+                                                                                            {{getBenefitName(benefit)}}
+                                                                                        </span>
+                                                                                        <span
+                                                                                            *ngIf="!getBenefitName(benefit)">
+                                                                                            Other Benefit #{{i+1}}
+                                                                                        </span>
+
+
+                                                                                        <img src="./assets/img/Vector.png"
+                                                                                            alt="expand more"
+                                                                                            class="expandicon" />
+                                                                                    </h5>
+                                                                                </div>
+                                                                            </a>
+                                                                        </div>
+                                                                        <div class="col"
+                                                                            style="background-color: #90C5DE !important; color: #FFFFFF; border-radius: 0px 10px 0px 0px !important; padding: 14px;">
+
+                                                                            <i class="material-icons tabError"
+                                                                                style="float:right; font-size: 30px; margin-left: 5px;"
+                                                                                matTooltip="Error"
+                                                                                *ngIf="benefit.status=='INVALID'">error</i>
+                                                                            <span
+                                                                                *ngIf="getOtherBenefits().controls.length>1 && !showActions(i)"
+                                                                                (click)="ToggleDeleteConfirmation(i)"
+                                                                                style="cursor: pointer;">
+                                                                                <span style="float:right; font-size: 16px;
+                                                        margin-top: 5px; font-weight: 500;">
+                                                                                    Delete
+                                                                                </span>
+                                                                                <i class="material-icons"
+                                                                                    style="float:right;font-size: 30px;"
+                                                                                    matTooltip="Error">delete_forever</i>
+                                                                            </span>
+                                                                            <span *ngIf="showActions(i)"
+                                                                                (click)="ToggleDeleteConfirmation(i)"
+                                                                                style="cursor: pointer;">
+                                                                                <span style="float:right; font-size: 16px;
+                                                        margin-top: 5px; font-weight: 500;">
+                                                                                    No
+                                                                                </span>
+                                                                                <i class="material-icons ml-2 mt-1"
+                                                                                    style="float:right;font-size: 25px;"
+                                                                                    matTooltip="Error">clear</i>
+                                                                            </span>
+                                                                            <span *ngIf="showActions(i)"
+                                                                                (click)="removeOtherBenefit(i)"
+                                                                                style="cursor: pointer;">
+                                                                                <span style="float:right; font-size: 16px;
+                                                        margin-top: 5px; font-weight: 500;">
+                                                                                    Yes
+                                                                                </span>
+                                                                                <i class="material-icons ml-2 mt-1"
+                                                                                    style="float:right;font-size: 25px;"
+                                                                                    matTooltip="Error">done</i>
+                                                                            </span>
+
+                                                                        </div>
+
+
+                                                                    </div>
+
+
+
+                                                                    <div [id]="'collapse'+i"
+                                                                        class="panel-collapse collapse" role="tabpanel"
+                                                                        [attr.aria-labelledby]="'heading'+i">
+                                                                        <div class="card-body row">
+                                                                            <div class="col-12">
+                                                                                <label class="control-label"
+                                                                                    style="font-weight: 600;">Display
+                                                                                    Name and Descriptions</label>
+                                                                            </div>
+                                                                            <div class="col-12">
+                                                                                <div class="form-group required">
+                                                                                    <label class="control-label">Benefit
+                                                                                        Display Name</label>
+
+                                                                                    <input type="text"
+                                                                                        class="form-control"
+                                                                                        formControlName="BenefitDisplayName" />
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="col-12">
+                                                                                <div class="form-group required">
+                                                                                    <label class="control-label">Grossed
+                                                                                        Up</label>
+                                                                                    <div
+                                                                                        class="form-check form-check-radio">
+                                                                                        <label class="form-check-label">
+                                                                                            <input
+                                                                                                class="form-check-input"
+                                                                                                type="radio"
+                                                                                                formControlName="GrossedUp"
+                                                                                                value="Y"> Yes
+                                                                                            &nbsp;
+                                                                                            <span class="circle">
+                                                                                                <span
+                                                                                                    class="check"></span>
+                                                                                            </span>
+                                                                                        </label>
+
+                                                                                        <label class="form-check-label">
+                                                                                            <input
+                                                                                                class="form-check-input"
+                                                                                                type="radio"
+                                                                                                formControlName="GrossedUp"
+                                                                                                value="N"> No
+                                                                                            <span class="circle">
+                                                                                                <span
+                                                                                                    class="check"></span>
+                                                                                            </span>
+                                                                                        </label>
+                                                                                        <div *ngIf="isNext && form.expMgmtClient.errors"
+                                                                                            class="input-error">
+                                                                                            <div
+                                                                                                *ngIf="form.expMgmtClient.errors.required">
+                                                                                                Field is required</div>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="col-12">
+                                                                                <div class="form-group">
+                                                                                    <label
+                                                                                        class="control-label">Paid/Reimbursed
+                                                                                        By</label>
+                                                                                    <ng-select [items]="PaidByList"
+                                                                                        #select bindLabel="name"
+                                                                                        bindValue="value"
+                                                                                        placeholder="Select or start typing"
+                                                                                        formControlName="ReimbursedBy"
+                                                                                        [clearable]="true"
+                                                                                        [searchable]="false">
+                                                                                    </ng-select>
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="col-12">
+                                                                                <div class="form-group">
+                                                                                    <label class="control-label">Benefit
+                                                                                        Details</label>
+                                                                                    <textarea class="form-control"
+                                                                                        formControlName="BenefitDetails"></textarea>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </ng-container>
+                                                    </div>
+                                                </form>
+                                                <div class="p-2" style="text-align: center; background-color: #43AC93 ;"
+                                                    (click)="addOtherBenefit()">
+                                                    <span style="text-align: center;
+                            font: normal normal medium 21px/25px Roboto;
+                            letter-spacing: 0px;
+                            color: #FFFFFF;
+                            opacity: 1;font-weight: 500;">
+                                                        Add Another Benefit
+                                                    </span>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="col-md-12">
+                                                        <div class="form-group">
+                                                            <div class="pull-left">
+                                                                <!-- <button mat-raised-button type="submit"
+                                                                    class="btn btn-info btn-back"
+                                                                    (click)="back()">BACK</button>
+                                                                <button type="submit" class="btn-exit"
+                                                                    (click)="exit()">EXIT</button> -->
+                                                            </div>
+                                                            <div class="pull-right">
+                                                                <button mat-raised-button type="submit"
+                                                                    class="btn btn-info btn-save">SAVE AS DRAFT</button>
+                                                                <button mat-raised-button type="submit"
+                                                                    class="btn btn-info btn-next">SAVE</button>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </form><br>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

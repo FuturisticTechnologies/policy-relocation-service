@@ -1,0 +1,222 @@
+<div class="card-body">
+  <form [formGroup]="formObj">
+    <div class="row" *ngIf="tabName">
+        <div class="col-md-4">
+            <div class="form-check">
+                <label class="form-check-label">
+                    <input 
+                        class="form-check-input"
+                        type="checkbox"
+                        formControlName="benefitNotAuthorized"
+                        (change)="benefitNotAuthorized_onChange()">
+                    Benefit not authorized
+                    <span class="form-check-sign">
+                        <span class="check"></span>
+                    </span>
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <ng-container *ngIf="!form.benefitNotAuthorized.value">
+    <div class="row">
+      <div class="col-md-3">
+          <div class="form-group">
+              <label class="control-label">Number of Pets (if applicable)</label>
+              <input 
+                type="number" 
+                class="form-control"
+                formControlName="petNoOfPets"
+                appNumeric>
+          </div>
+      </div>
+  </div>
+  <div class="row">
+    <div class="col-md-3">
+        <div class="form-group">
+            <label class="control-label">Max. Amount (if applicable)</label>
+            <input 
+              type="number" 
+              appDecimalNumber 
+              class="form-control"
+              formControlName="petMaxAmount">
+        </div>
+    </div>
+      <div class="col-md-3">
+          <div class="form-group">
+              <label class="control-label">Currency</label>
+              <ng-select [items]="currencyTypeList"
+                    #select
+                    bindLabel="name"
+                    bindValue="value"
+                    placeholder="Currency"
+                    formControlName="petCurrency"
+                    [clearable]="true" 
+                    [searchable]="true">
+                </ng-select>
+          </div>
+      </div>
+      <div class="col-md-3">
+          <div class="form-group">
+              <label class="control-label">Detail</label>
+              <div class="form-check form-check-radio">
+                  <label class="form-check-label">
+                      <input 
+                        class="form-check-input" 
+                        type="radio" 
+                        name="petDetail" 
+                        value="TOTAL" 
+                        formControlName="petDetail">
+                      Total &nbsp;
+                      <span class="circle">
+                          <span class="check"></span>
+                      </span>
+                  </label>
+                  <label class="form-check-label">
+                    <input 
+                    class="form-check-input" 
+                    type="radio" 
+                    name="petDetail" 
+                    value="PERPET" 
+                    formControlName="petDetail">
+                      Per Pet &nbsp;
+                      <span class="circle">
+                          <span class="check"></span>
+                      </span>
+                  </label>
+                </div>
+          </div>
+      </div>
+  </div>
+  <div class="row">
+      <div class="col-md-3">
+          <div class="form-group">
+              <label class="control-label">{{formLabel.GrossUp}}</label>
+              <div class="form-check form-check-radio">
+                  <label class="form-check-label">
+                      <input 
+                        class="form-check-input" 
+                        type="radio" 
+                        name="petGrossedUp" 
+                        value="Y" 
+                        formControlName="petGrossedUp">
+                      Yes &nbsp;
+                      <span class="circle">
+                          <span class="check"></span>
+                      </span>
+                  </label>
+                  <label class="form-check-label">
+                    <input 
+                        class="form-check-input" 
+                        type="radio" 
+                        name="petGrossedUp" 
+                        value="N" 
+                        formControlName="petGrossedUp">
+                      No &nbsp;
+                      <span class="circle">
+                          <span class="check"></span>
+                      </span>
+                  </label>
+                </div>
+          </div>
+      </div>
+      <div class="col-md-3">
+          <div class="form-group">
+              <label class="control-label">Reimbursed By</label>
+              <div class="form-check form-check-radio">
+                  <label class="form-check-label" (change)="petPaidByOther_onChange()">
+                      <input 
+                        class="form-check-input" 
+                        type="radio" 
+                        name="petPaidBy" 
+                        value="AIRES" 
+                        formControlName="petPaidBy">
+                      Aires &nbsp;
+                      <span class="circle">
+                          <span class="check"></span>
+                      </span>
+                  </label>
+                  <label class="form-check-label" (change)="petPaidByOther_onChange()">
+                    <input 
+                        class="form-check-input" 
+                        type="radio" 
+                        name="petPaidBy" 
+                        value="CLIENT" 
+                        formControlName="petPaidBy">
+                      Client &nbsp;
+                      <span class="circle">
+                          <span class="check"></span>
+                      </span>
+                  </label>
+                  <label class="form-check-label" (change)="petPaidByOther_onChange()">
+                    <input
+                        class="form-check-input"
+                        type="radio"
+                        formControlName="petPaidBy"
+                        value="OTHER">Other
+                    <span class="circle">
+                        <span class="check"></span>
+                    </span>
+                </label>
+                </div>
+          </div>
+      </div>
+      <div class="col-md-4" *ngIf="form.petPaidBy.value=='OTHER'">
+        <div class="form-group required">
+            <label class="control-label">{{reimbursedByOtherLabel}}</label>
+            <input
+                type="text"
+                class="form-control"
+                formControlName="petPaidByOther"
+                (blur)="checkEmptyString('petPaidByOther')">
+                <div *ngIf="isNext && form.petPaidByOther.errors && form.petPaidBy.value=='OTHER'" class="input-error">
+                    <div *ngIf="form.petPaidByOther.errors.required">Field is required</div>
+                </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+          <div class="form-group required" *ngIf="form.showCoreFlexField.value">
+              <label class="control-label">Core or Flex Benefit</label>
+              <div class="form-check form-check-radio">
+                  <label class="form-check-label">
+                      <input 
+                        class="form-check-input" 
+                        type="radio" 
+                        name="petCoreOrFlexBenefit" 
+                        value="CORE" 
+                        formControlName="petCoreOrFlexBenefit">
+                      Core &nbsp;
+                      <span class="circle">
+                          <span class="check"></span>
+                      </span>
+                  </label>
+                  <label class="form-check-label">
+                    <input 
+                        class="form-check-input" 
+                        type="radio" 
+                        name="petCoreOrFlexBenefit" 
+                        value="FLEX" 
+                        formControlName="petCoreOrFlexBenefit">
+                      Flex
+                      <span class="circle">
+                          <span class="check"></span>
+                      </span>
+                  </label>
+                  <div *ngIf="isNext && form.petCoreOrFlexBenefit.errors" class="input-error">
+                    <div *ngIf="form.petCoreOrFlexBenefit.errors.required">Field is required</div>
+                  </div>
+                </div>
+          </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="form-group">
+            <label class="control-label">Comments</label>
+            <textarea class="form-control" formControlName="petComment"></textarea>
+        </div>
+    </div>
+  </div>
+  
+  </ng-container>
+  </form>
+</div>

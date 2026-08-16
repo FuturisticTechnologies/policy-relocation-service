@@ -1,0 +1,1954 @@
+/*
+https://www.figma.com/file/NSanh8QXebB0ysktkPFiaM/Mylo-Design-Language?node-id=0%3A4959
+*/
+
+@import url('https://fonts.googleapis.com/css?family=Roboto:300,400,400i,500');
+
+:root {
+    --color-aires-charcoal: #555655;
+    --color-aires-cement: #8D8D8C;
+    --color-aires-smoke: #BCBDC0;
+    --color-aires-white: #FFFFFF;
+    --color-aires-auqua: #408DA4;
+    --color-aires-blueberry: #223560;
+    --color-aires-tangerine: #D86939;
+    --color-aires-plum: #362358;
+    --color-aires-potato: #EEEAB0;
+    --color-aires-mushroom: #D4D0C0;
+    --color-aires-marine: #C9D3DA;
+    --color-aires-apple: #B14130;
+    --color-aires-Peridot : #43AC93;
+
+    --font-family: Roboto;
+    --font-style: normal;
+    --font-weight-bold: bold;
+    --font-weight-light: 300;
+
+    --text-line-height: 40px;
+    --h1-line-height: 36px;
+    --h2-line-height: 28px;
+    --h3-line-height: 24px;
+    --body-line-height: 20px;
+    --body2-line-height: 18px;
+    --caption-line-height: 18px;
+    --label-line-height: 14px;
+}
+
+
+/*font Grey*/
+
+/* Hero/Left/DarkGrey */
+.text-greydark {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-bold);
+    font-size: 36px;
+    line-height: var(--text-line-height);
+    color: var(--color-aires-charcoal);
+   
+}
+
+/* Hero/Centered/DarkGrey */
+.text-greydark-ctr {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-bold);
+    font-size: 36px;
+    line-height: var(--text-line-height);
+    color: var(--color-aires-charcoal);
+    text-align: center;
+}
+
+/* Hero /Right/DarkGrey */
+.text-greydark-rt {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-bold);
+    font-size: 36px;
+    line-height: var(--text-line-height);
+    color: var(--color-aires-charcoal);
+    text-align: right;
+}
+
+/* Hero Light/Left/DarkGrey */
+.text-greylight {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-light);
+    font-size: 36px;
+    line-height: var(--text-line-height);
+    color: var(--color-aires-charcoal);
+}
+
+/* Hero Light/Centered/DarkGrey */
+.text-greylight-ctr {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-light);
+    font-size: 36px;
+    line-height: var(--text-line-height);
+    color: var(--color-aires-charcoal);
+    text-align: center;
+}
+
+/* Hero Light /Right/DarkGrey */
+.text-greylight-rt {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-light);
+    font-size: 36px;
+    line-height: var(--text-line-height);
+    color: var(--color-aires-charcoal);
+    text-align: right;
+}
+
+
+/* H1/Left/DarkGrey */
+.h1-greydark {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-bold);
+    font-size: 32px;
+    line-height: var(--h1-line-height);
+    color: var(--color-aires-charcoal);
+}
+
+/* H1/Centered/DarkGrey */
+.h1-greydark-ctr {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-bold);
+    font-size: 32px;
+    line-height: var(--h1-line-height);
+    color: var(--color-aires-charcoal);
+    text-align: center;
+}
+
+/* H1/Right/DarkGrey */
+.h1-greydark-rt {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-bold);
+    font-size: 32px;
+    line-height: var(--h1-line-height);
+    color: var(--color-aires-charcoal);
+    text-align: right;
+}
+
+/* H1 Light/Left/DarkGrey */
+.h1-greylight {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-light);
+    font-size: 32px;
+    line-height: var(--h1-line-height);
+    color: var(--color-aires-charcoal);
+}
+
+/* H1 Light/Centered/DarkGrey */
+.h1-greylight-ctr {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-light);
+    font-size: 32px;
+    line-height: var(--h1-line-height);
+    color: var(--color-aires-charcoal);
+    text-align: center;
+}
+
+/* H1 Light/Right/DarkGrey */
+.h1-greylight-rt {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-light);
+    font-size: 32px;
+    line-height: var(--h1-line-height);
+    color: var(--color-aires-charcoal);
+    text-align: right;
+}
+
+/* H2/Left/DarkGrey */
+.h2-greydark {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-bold);
+    font-size: 24px;
+    line-height: var(--h2-line-height);
+    color: var(--color-aires-charcoal);
+}
+
+/* H2/Centered/DarkGrey */
+.h2-greydark-ctr {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-bold);
+    font-size: 24px;
+    line-height: var(--h2-line-height);
+    color: var(--color-aires-charcoal);
+    text-align: center;
+}
+
+/* H2/Right/DarkGrey */
+.h2-greydark-rt {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-bold);
+    font-size: 24px;
+    line-height: var(--h2-line-height);
+    color: var(--color-aires-charcoal);
+    text-align: right;
+}
+
+/* H2 Light/Left/DarkGrey */
+.h2-greylight {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-light);
+    font-size: 24px;
+    line-height: var(--h2-line-height);
+    color: var(--color-aires-charcoal);
+}
+
+/* H2 Light/Centered/DarkGrey */
+.h2-greylight-ctr {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-light);
+    font-size: 24px;
+    line-height: var(--h2-line-height);
+    color: var(--color-aires-charcoal);
+    text-align: center;
+}
+
+/* H2 Light/Right/DarkGrey */
+.h2-greylight-rt {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-light);
+    font-size: 24px;
+    line-height: var(--h2-line-height);
+    color: var(--color-aires-charcoal);
+    text-align: right;
+}
+
+/* H3/Left/DarkGrey */
+.h3-greydark {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-bold);
+    font-size: 20px;
+    line-height: var(--h3-line-height);
+    color: var(--color-aires-charcoal);
+}
+
+/* H3/Centered/DarkGrey */
+.h3-greydark-ctr {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-bold);
+    font-size: 20px;
+    line-height: var(--h3-line-height);
+    color: var(--color-aires-charcoal);
+    text-align: center
+}
+
+/* H3/Right/DarkGrey */
+.h3-greydark-rt {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-bold);
+    font-size: 20px;
+    line-height: var(--h3-line-height);
+    color: var(--color-aires-charcoal);
+    text-align: right;
+}
+
+
+/* H3 Light/Left/DarkGrey */
+.h3-greylight {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-light);
+    font-size: 20px;
+    line-height: var(--h3-line-height);
+    color: var(--color-aires-charcoal);
+}
+
+/* H3 Light/Centered/DarkGrey */
+.h3-greylight-ctr {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-light);
+    font-size: 20px;
+    line-height: var(--h3-line-height);
+    color: var(--color-aires-charcoal);
+    text-align: center;
+}
+
+/* H3 Light/Right/DarkGrey */
+.h3-greylight-rt {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-light);
+    font-size: 20px;
+    line-height: var(--h3-line-height);
+    color: var(--color-aires-charcoal);
+    text-align: right;
+}
+
+
+/* Body/Left/DarkGrey */
+.body-greydark {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-bold);
+    font-size: 16px;
+    line-height: var(--body-line-height);
+    color: var(--color-aires-charcoal);
+}
+
+/* Body Regular/Left/DarkGrey */
+.body-greydark-regular {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: normal;
+    font-size: 16px;
+    line-height: var(--body-line-height);
+    color: var(--color-aires-charcoal);
+}
+
+/* Body Regular/Centered/DarkGrey */
+.body-greydark-regular-ctr {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: normal;
+    font-size: 16px;
+    line-height: var(--body-line-height);
+    color: var(--color-aires-charcoal);
+    text-align: center;
+}
+
+/* Body/Right/DarkGrey */
+.body-greydark-regular-rt {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-bold);
+    font-size: 16px;
+    line-height: var(--body-line-height);
+    color: var(--color-aires-charcoal);
+    text-align: right;
+}
+
+/* Body/Centered/DarkGrey */
+/* .body-greydark-regular-ctr {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: normal;
+    font-size: 16px;
+    line-height: 20px;
+    color: var(--color-aires-charcoal);
+    text-align: center;
+} */
+
+/* Body Regular/Right/DarkGrey */
+.body-greydark-regular-rt {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: normal;
+    font-size: 16px;
+    line-height: var(--body-line-height);
+    color: var(--color-aires-charcoal);
+    text-align: right;
+}
+
+/* Body Italic/Left/DarkGrey */
+.body-greydark-italic {
+    font-family: var(--font-family);
+    font-style: italic;
+    font-weight: normal;
+    font-size: 16px;
+    line-height: var(--body-line-height);
+    color: var(--color-aires-charcoal);
+}
+
+/* Body Italic/Centered/DarkGrey */
+.body-greydark-italic-ctr {
+    font-family: var(--font-family);
+    font-style: italic;
+    font-weight: normal;
+    font-size: 16px;
+    line-height: var(--body-line-height);
+    color: var(--color-aires-charcoal);
+    text-align: center;
+}
+
+/* Body Italic/Right/DarkGrey */
+.body-greydark-italic-rt {
+    font-family: var(--font-family);
+    font-style: italic;
+    font-weight: normal;
+    font-size: 16px;
+    line-height: var(--body-line-height);
+    color: var(--color-aires-charcoal);
+    text-align: right;
+}
+
+/* Body2/Left/DarkGrey */
+.body2-greydark {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-bold);
+    font-size: 14px;
+    line-height: var(--body2-line-height);
+    color: var(--color-aires-charcoal);
+}
+
+/* Body2/Centered/DarkGrey Copy */
+.body2-greydark-ctr {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-bold);
+    font-size: 14px;
+    line-height: var(--body2-line-height);
+    color: var(--color-aires-charcoal);
+    text-align: center;
+}
+
+/* Body2/Left/DarkGrey Copy 2 */
+.body2-greydark-rt {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-bold);
+    font-size: 14px;
+    line-height: var(--body2-line-height);
+    color: var(--color-aires-charcoal);
+    text-align: right;
+}
+
+/* Body2 Regular/Left/DarkGrey */
+.body2-grey-regular {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: normal;
+    font-size: 14px;
+    line-height: var(--body2-line-height);
+    color: var(--color-aires-charcoal);
+}
+
+/* Body2 Regular/Centered/DarkGrey Copy */
+.body2-grey-regular-ctr {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: normal;
+    font-size: 14px;
+    line-height: var(--body2-line-height);
+    color: var(--color-aires-charcoal);
+    text-align: center;
+}
+
+/* Body2 Regular/Left/DarkGrey Copy 2 */
+.body2-grey-regular-rt {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: normal;
+    font-size: 14px;
+    line-height: var(--body2-line-height);
+    color: var(--color-aires-charcoal);
+    text-align: right;
+}
+
+/* Caption/Left/DarkGrey */
+.caption-greydark {
+    font-family: var(--font-family);
+    font-style: italic;
+    font-weight: var(--font-weight-bold);
+    font-size: 14px;
+    line-height: var(--caption-line-height);
+    color: var(--color-aires-charcoal);
+}
+
+/* Caption/Centered/DarkGrey */
+.caption-greydark-ctr {
+    font-family: var(--font-family);
+    font-style: italic;
+    font-weight: var(--font-weight-bold);
+    font-size: 14px;
+    line-height: var(--caption-line-height);
+    color: var(--color-aires-charcoal);
+    text-align: center;
+}
+
+/* Caption/Right/DarkGrey */
+.caption-greydark-rt {
+    font-family: var(--font-family);
+    font-style: italic;
+    font-weight: var(--font-weight-bold);
+    font-size: 14px;
+    line-height: var(--caption-line-height);
+    color: var(--color-aires-charcoal);
+    text-align: right;
+}
+
+/* Caption Italic/Left/DarkGrey */
+.caption-grey-italic {
+    font-family: var(--font-family);
+    font-style: italic;
+    font-weight: normal;
+    font-size: 14px;
+    line-height: var(--caption-line-height);
+    color: var(--color-aires-charcoal);
+}
+
+/* Caption Italic/Centered/DarkGrey */
+.caption-grey-italic-ctr {
+    font-family: var(--font-family);
+    font-style: italic;
+    font-weight: normal;
+    font-size: 14px;
+    line-height: var(--caption-line-height);
+    color: var(--color-aires-charcoal);
+    text-align: center;
+}
+
+/* Caption Italic/Right/DarkGrey */
+.caption-grey-italic-rt {
+    font-family: var(--font-family);
+    font-style: italic;
+    font-weight: normal;
+    font-size: 14px;
+    line-height: var(--caption-line-height);
+    color: var(--color-aires-charcoal);
+    text-align: right;
+}
+
+/* Label/Left/DarkGrey */
+.label-greydark {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-bold);
+    font-size: 11px;
+    line-height: var(--label-line-height);
+    color: var(--color-aires-charcoal);
+}
+
+/* Label/Centered/DarkGrey */
+.label-greydark-ctr {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-bold);
+    font-size: 11px;
+    line-height: var(--label-line-height);
+    color: var(--color-aires-charcoal);
+    text-align: center;
+}
+
+/* Label/Right/DarkGrey */
+.label-greydark-rt {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-bold);
+    font-size: 11px;
+    line-height: var(--label-line-height);
+    color: var(--color-aires-charcoal);
+    text-align: right;
+}
+
+/* font blue */
+
+/* Hero/Left/Blue */
+.text-bluedark {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-bold);
+    font-size: 36px;
+    line-height: var(--text-line-height);
+    color: var(--color-aires-auqua);
+}
+
+/* Hero/Centered/Blue */
+.text-bluedark-ctr {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-bold);
+    font-size: 36px;
+    line-height: var(--text-line-height);
+    color: var(--color-aires-auqua);
+    text-align: center;
+}
+
+/* Hero/Right/Blue */
+.text-bluedark-rt {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-bold);
+    font-size: 36px;
+    line-height: var(--text-line-height);
+    color: var(--color-aires-auqua);
+    text-align: right;
+}
+
+/* Hero Light/Left/Blue */
+.text-bluelight {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-light);
+    font-size: 36px;
+    line-height: var(--text-line-height);
+    color: var(--color-aires-auqua);
+}
+
+/* Hero Light/Centered/Blue */
+.text-bluelight-ctr {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-light);
+    font-size: 36px;
+    line-height: var(--text-line-height);
+    color: var(--color-aires-auqua);
+    text-align: center;
+}
+
+/* Hero Light/Right/Blue */
+.text-bluelight-rt {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-light);
+    font-size: 36px;
+    line-height: var(--text-line-height);
+    color: var(--color-aires-auqua);
+    text-align: right;
+}
+
+/* H1/Left/Blue */
+.h1-bluedark {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-bold);
+    font-size: 32px;
+    line-height: var(--h1-line-height);
+    color: var(--color-aires-auqua);
+}
+
+/* H1/Centered/Blue */
+.h1-bluedark-ctr {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-bold);
+    font-size: 32px;
+    line-height: var(--h1-line-height);
+    color: var(--color-aires-auqua);
+    text-align: center;
+}
+
+/* H1/Right/Blue */
+.h1-bluedark-rt {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-bold);
+    font-size: 32px;
+    line-height: var(--h1-line-height);
+    color: var(--color-aires-auqua);
+    text-align: right;
+}
+
+/* H1 Light/Left/Blue */
+.h1-bluelight {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-light);
+    font-size: 32px;
+    line-height: var(--h1-line-height);
+    color: var(--color-aires-auqua);
+}
+
+/* H1 Light/Centered/Blue */
+.h1-bluelight-ctr {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-light);
+    font-size: 32px;
+    line-height: var(--h1-line-height);
+    color: var(--color-aires-auqua);
+    text-align: center;
+}
+
+/* H1 Light/Right/Blue */
+.h1-bluelight-rt {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-light);
+    font-size: 32px;
+    line-height: var(--h1-line-height);
+    color: var(--color-aires-auqua);
+    text-align: right;
+}
+
+
+/* H2/Left/Blue */
+.h2-bluedark {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-bold);
+    font-size: 24px;
+    line-height: 28px;
+    color: var(--color-aires-auqua);
+}
+
+/* H2/Centered/Blue */
+.h2-bluedark-ctr {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-bold);
+    font-size: 24px;
+    line-height: var(--h2-line-height);
+    color: var(--color-aires-auqua);
+    text-align: center;
+}
+
+/* H2/Right/Blue */
+.h2-bluedark-rt {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-bold);
+    font-size: 24px;
+    line-height: var(--h2-line-height);
+    color: var(--color-aires-auqua);
+    text-align: right;
+}
+
+/* H2 Light/Left/Blue */
+.h2-bluelight {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-light);
+    font-size: 24px;
+    line-height: 28px;
+    color: var(--color-aires-auqua);
+}
+
+/* H2 Light/Centered/Blue */
+.h2-bluelight-ctr {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-light);
+    font-size: 24px;
+    line-height: var(--h2-line-height);
+    color: var(--color-aires-auqua);
+    text-align: center;
+}
+
+/* H3/Left/Blue */
+.h3-bluedark {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-bold);
+    font-size: 20px;
+    line-height: var(--h3-line-height);
+    color: var(--color-aires-auqua);
+}
+
+/* H3/Centered/Blue */
+.h3-bluedark-ctr {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-bold);
+    font-size: 20px;
+    line-height: var(--h3-line-height);
+    color: var(--color-aires-auqua);
+    text-align: center;
+}
+
+/* H3/Right/Blue */
+.h3-bluedark-rt {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-bold);
+    font-size: 20px;
+    line-height: var(--h3-line-height);
+    color: var(--color-aires-auqua);
+    text-align: right;
+}
+
+/* H3 Light/Left/Blue */
+.h3-bluelight {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-light);
+    font-size: 20px;
+    line-height: 24px;
+    color: var(--color-aires-auqua);
+}
+
+/* H3 Light/Centered/Blue */
+.h3-bluelight-ctr {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-light);
+    font-size: 20px;
+    line-height: var(--h3-line-height);
+    color: var(--color-aires-auqua);
+    text-align: center;
+}
+
+/* H3 Light/Right/Blue */
+.h3-bluelight-rt {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-light);
+    font-size: 20px;
+    line-height: var(--h3-line-height);
+    color: var(--color-aires-auqua);
+    text-align: right;
+}
+
+/* Body/Left/Blue */
+.body-bluedark {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-bold);
+    font-size: 16px;
+    line-height: var(--body-line-height);
+    color: var(--color-aires-auqua);
+}
+
+/* Body/Centered/Blue */
+.body-bluedark-ctr {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-bold);
+    font-size: 16px;
+    line-height: var(--body-line-height);
+    color: var(--color-aires-auqua);
+    text-align: center;
+}
+
+/* Body/Right/Blue */
+.body-bluedark-rt {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-bold);
+    font-size: 16px;
+    line-height: var(--body-line-height);
+    color: var(--color-aires-auqua);
+    text-align: right;
+}
+
+/* Body Regular/Left/Blue */
+.body-bluedark-regular {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: normal;
+    font-size: 16px;
+    line-height: var(--body-line-height);
+    color: var(--color-aires-auqua);
+}
+
+/* Body Regular/Centered/Blue */
+.body-bluedark-regular-ctr {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: normal;
+    font-size: 16px;
+    line-height: var(--body-line-height);
+    color: var(--color-aires-auqua);
+    text-align: center;
+}
+
+/* Body Regular/Right/Blue */
+.body-bluedark-regular-rt {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: normal;
+    font-size: 16px;
+    line-height: var(--body-line-height);
+    color: var(--color-aires-auqua);
+    text-align: right;
+}
+
+/* Body Italic/Left/Blue */
+.body-bluedark-italic {
+    font-family: var(--font-family);
+    font-style: italic;
+    font-weight: normal;
+    font-size: 16px;
+    line-height: var(--body-line-height);
+    color: var(--color-aires-auqua);
+}
+
+/* Body Italic/Centered/Blue */
+.body-bluedark-italic-ctr {
+    font-family: var(--font-family);
+    font-style: italic;
+    font-weight: normal;
+    font-size: 16px;
+    line-height: var(--body-line-height);
+    color: var(--color-aires-auqua);
+    text-align: center;
+}
+
+/* Body Italic/Right/Blue */
+.body-bluedark-italic-rt {
+    font-family: var(--font-family);
+    font-style: italic;
+    font-weight: normal;
+    font-size: 16px;
+    line-height: var(--body-line-height);
+    color: var(--color-aires-auqua);
+    text-align: right;
+}
+
+/* Body2 */
+.body2-bluedark {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-bold);
+    font-size: 14px;
+    line-height: 18px;
+    color: var(--color-aires-auqua);
+}
+
+/* Body2 Copy */
+.body2-bluedark-ctr {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-bold);
+    font-size: 14px;
+    line-height: var(--body2-line-height);
+    color: var(--color-aires-auqua);
+    text-align: center;
+}
+
+/* Body2 Copy 4 */
+.body2-bluedark-rt {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-bold);
+    font-size: 14px;
+    line-height: var(--body2-line-height);
+    color: var(--color-aires-auqua);
+    text-align: right;
+}
+
+/* Body2 Regular */
+.body2-blue-regular {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: normal;
+    font-size: 14px;
+    line-height: var(--body2-line-height);
+    color: var(--color-aires-auqua);
+}
+
+/* Body2 Centered Regular Copy */
+.body2-blue-regular-ctr {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: normal;
+    font-size: 14px;
+    line-height: var(--body2-line-height);
+    color: var(--color-aires-auqua);
+    text-align: center;
+}
+
+/* Body2 Regular Copy 4 */
+.body2-blue-regular-rt {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: normal;
+    font-size: 14px;
+    line-height: var(--body2-line-height);
+    color: var(--color-aires-auqua);
+    text-align: right;
+}
+
+/* Caption/Left/Blue */
+.caption-bluedark {
+    font-family: var(--font-family);
+    font-style: italic;
+    font-weight: var(--font-weight-bold);
+    font-size: 14px;
+    line-height: var(--caption-line-height);
+    color: var(--color-aires-auqua);
+}
+
+/* Caption/Centered/Blue */
+.caption-bluedark-ctr {
+    font-family: var(--font-family);
+    font-style: italic;
+    font-weight: var(--font-weight-bold);
+    font-size: 14px;
+    line-height: var(--caption-line-height);
+    color: var(--color-aires-auqua);
+    text-align: center;
+}
+
+/* Caption/Right/Blue */
+.caption-bluedark-rt {
+    font-family: var(--font-family);
+    font-style: italic;
+    font-weight: var(--font-weight-bold);
+    font-size: 14px;
+    line-height: var(--caption-line-height);
+    color: var(--color-aires-auqua);
+    text-align: right;
+}
+
+/* Caption Italic/Left/Blue */
+.caption-blue-italic {
+    font-family: var(--font-family);
+    font-style: italic;
+    font-weight: normal;
+    font-size: 14px;
+    line-height: var(--caption-line-height);
+    color: var(--color-aires-auqua);
+}
+
+/* Caption Italic/Centered/Blue */
+.caption-blue-italic-ctr {
+    font-family: var(--font-family);
+    font-style: italic;
+    font-weight: normal;
+    font-size: 14px;
+    line-height: 18px;
+    color: var(--color-aires-auqua);
+    text-align: center;
+}
+
+/* Caption Italic/Right/Blue */
+.caption-blue-italic-rt {
+    font-family: var(--font-family);
+    font-style: italic;
+    font-weight: normal;
+    font-size: 14px;
+    line-height: var(--caption-line-height);
+    color: var(--color-aires-auqua);
+    text-align: right;
+}
+
+/* Label/Left/Blue */
+.label-bluedark {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-bold);
+    font-size: 11px;
+    line-height: var(--label-line-height);
+    color: var(--color-aires-auqua);
+}
+
+/* Label/Centered/Blue */
+.label-bluedark-ctr {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-bold);
+    font-size: 11px;
+    line-height: var(--label-line-height);
+    color: var(--color-aires-auqua);
+    text-align: center;
+}
+
+/* Label/Right/Blue */
+.label-bluedark-rt {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-bold);
+    font-size: 11px;
+    line-height: var(--label-line-height);
+    color: var(--color-aires-auqua);
+    text-align: right;
+}
+
+/*Light*/
+
+/* Hero/Left/White */
+
+.text-left-seaform {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-bold);
+    font-size: 36px;
+    line-height: var(--text-line-height);
+    color: var(--color-aires-white);
+}
+
+/* Hero/Centered/White */
+.text-seaform-ctr {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-bold);
+    font-size: 36px;
+    line-height: var(--text-line-height);
+    color: var(--color-aires-white);
+    text-align: center;
+}
+
+/* Hero/Right/White */
+.text-seaform-rt {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-bold);
+    font-size: 36px;
+    line-height: var(--text-line-height);
+    color: var(--color-aires-white);
+    text-align: right;
+}
+
+/* H1/Left/White */
+.h1-left-seaform {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-bold);
+    font-size: 32px;
+    line-height: var(--h1-line-height);
+    color: var(--color-aires-white);
+}
+
+/* H1/Centered/White */
+.h1-seaform-ctr {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-bold);
+    font-size: 32px;
+    line-height: var(--h1-line-height);
+    color: var(--color-aires-white);
+    text-align: center;
+}
+
+/* H1/Right/White */
+.h1-seaform-rt {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-bold);
+    font-size: 32px;
+    line-height: var(--h1-line-height);
+    color: var(--color-aires-white);
+    text-align: right;
+}
+
+/* H2/Left/White */
+.h2-left-seaform {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-bold);
+    font-size: 24px;
+    line-height: 28px;
+    color: var(--color-aires-white);
+}
+
+/* H2/Centered/White */
+.h2-seaform-ctr {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-bold);
+    font-size: 24px;
+    line-height: var(--h2-line-height);
+    color: var(--color-aires-white);
+    text-align: center;
+}
+
+/* H2/Right/White */
+.h2-seaform-rt {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-bold);
+    font-size: 24px;
+    line-height: var(--h2-line-height);
+    color: var(--color-aires-white);
+    text-align: right;
+}
+
+/* H3/Left/White */
+.h3-left-seaform {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-bold);
+    font-size: 20px;
+    line-height: var(--h3-line-height);
+    color: var(--color-aires-white);
+}
+
+/* H3/Centered/White */
+.h3-seaform-ctr {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-bold);
+    font-size: 20px;
+    line-height: var(--h3-line-height);
+    color: var(--color-aires-white);
+    text-align: center;
+}
+
+/* H3/Right/White */
+.h3-seaform-rt {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-bold);
+    font-size: 20px;
+    line-height: var(--h3-line-height);
+    color: var(--color-aires-white);
+    text-align: right;
+}
+
+/* Body/Left/White */
+.body-left-seaform {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-bold);
+    font-size: 16px;
+    line-height: var(--body-line-height);
+    color: var(--color-aires-white);
+}
+
+/* Body/Centered/White */
+.body-seaform-ctr {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-bold);
+    font-size: 16px;
+    line-height: var(--body-line-height);
+    color: var(--color-aires-white);
+    text-align: center;
+}
+
+/* Body/Right/White */
+.body-seaform-rt {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-bold);
+    font-size: 16px;
+    line-height: var(--body-line-height);
+    color: var(--color-aires-white);
+    text-align: right;
+}
+
+/* Body2 */
+.body2-left-seaform {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-bold);
+    font-size: 14px;
+    line-height: var(--body2-line-height);
+    color: var(--color-aires-white);
+}
+
+/* Body2 Copy 3 */
+.body2-seaform-ctr {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-bold);
+    font-size: 14px;
+    line-height: var(--body2-line-height);
+    color: var(--color-aires-white);
+    text-align: center;
+}
+
+/* Body2 Copy 6 */
+.body2-seaform-rt {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-bold);
+    font-size: 14px;
+    line-height: var(--body2-line-height);
+    color: var(--color-aires-white);
+    text-align: right;
+}
+
+/* Caption/Left/White */
+.caption-left-seaform {
+    font-family: var(--font-family);
+    font-style: italic;
+    font-weight: var(--font-weight-bold);
+    font-size: 14px;
+    line-height: var(--caption-line-height);
+    color: var(--color-aires-white);
+}
+
+/* Caption/Centered/White */
+.caption-seaform-ctr {
+    font-family: var(--font-family);
+    font-style: italic;
+    font-weight: var(--font-weight-bold);
+    font-size: 14px;
+    line-height: var(--caption-line-height);
+    color: var(--color-aires-white);
+    text-align: center;
+}
+
+/* Caption/Right/White */
+.caption-seaform-rt {
+    font-family: var(--font-family);
+    font-style: italic;
+    font-weight: var(--font-weight-bold);
+    font-size: 14px;
+    line-height: var(--caption-line-height);
+    color: var(--color-aires-white);
+    text-align: right;
+}
+
+/* Label/Left/White */
+.label-seaform {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-bold);
+    font-size: 11px;
+    line-height: var(--label-line-height);
+    color: var(--color-aires-white);
+}
+
+/* Label/Centered/White */
+.label-seaform-ctr {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-bold);
+    font-size: 11px;
+    line-height: var(--label-line-height);
+    color: var(--color-aires-white);
+    text-align: center;
+}
+
+/* Label/Right/White */
+.label-seaform-rt {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-bold);
+    font-size: 11px;
+    line-height: var(--label-line-height);
+    color: var(--color-aires-white);
+    text-align: right;
+}
+
+/* Hero Light/Left/White */
+.text-seaform-light {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-light);
+    font-size: 36px;
+    line-height: var(--text-line-height);
+    color: var(--color-aires-white);
+}
+
+/*Hero Light/Centered/White*/
+.text-seaform-light-ctr {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-light);
+    font-size: 36px;
+    line-height: var(--text-line-height);
+    color: var(--color-aires-white);
+    text-align: center;
+}
+
+/* Hero Light/Right/White */
+.text-seaform-light-rt {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-light);
+    font-size: 36px;
+    line-height: var(--text-line-height);
+    color: var(--color-aires-white);
+    text-align: right;
+}
+
+/* H1 Light/Left/White */
+.h1-seaform-light {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-light);
+    font-size: 32px;
+    line-height: var(--h1-line-height);
+    color: var(--color-aires-white);
+}
+
+/* H1 Light/Centered/White */
+.h1-seaform-light-ctr {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-light);
+    font-size: 32px;
+    line-height: var(--h1-line-height);
+    color: var(--color-aires-white);
+    text-align: center;
+}
+
+/* H1 Light/Right/White */
+.h1-seaform-light-rt {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-light);
+    font-size: 32px;
+    line-height: var(--h1-line-height);
+    color: var(--color-aires-white);
+    text-align: right;
+}
+
+/* H2 Light/Left/White */
+.h2-seaform-light {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-light);
+    font-size: 24px;
+    line-height: 28px;
+    color: var(--color-aires-white);
+}
+
+/* H2 Light/Centered/White */
+.h2-seaform-light-ctr {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-light);
+    font-size: 24px;
+    line-height: var(--h2-line-height);
+    color: var(--color-aires-white);
+    text-align: center;
+}
+
+/* H2 Light/Right/White */
+.h2-seaform-light-rt {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-light);
+    font-size: 24px;
+    line-height: var(--h2-line-height);
+    color: var(--color-aires-white);
+    text-align: right;
+}
+
+/* H3 Light/Left/White */
+.h3-seaform-light {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-light);
+    font-size: 20px;
+    line-height: 24px;
+    color: var(--color-aires-white);
+}
+
+/* H3 Light/Centered/White */
+.h3-seaform-light-ctr {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-light);
+    font-size: 20px;
+    line-height: var(--h3-line-height);
+    color: var(--color-aires-white);
+    text-align: center;
+}
+
+/* H3 Light/Right/White */
+.h3-seaform-light-rt {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-light);
+    font-size: 20px;
+    line-height: var(--h3-line-height);
+    color: var(--color-aires-white);
+    text-align: right;
+}
+
+/* Body Regular/Left/White */
+.body-seaform-light {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-light);
+    font-size: 16px;
+    line-height: 20px;
+    color: var(--color-aires-white);
+}
+
+/* Body Regular/Centered/White */
+.body-seaform-light-ctr {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-light);
+    font-size: 16px;
+    line-height: var(--body-line-height);
+    color: var(--color-aires-white);
+    text-align: center;
+}
+
+/* Body Regular/Right/White */
+.body-seaform-light-rt {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-light);
+    font-size: 16px;
+    line-height: var(--body-line-height);
+    color: var(--color-aires-white);
+    text-align: right;
+}
+
+/* Body Italic/Left/White */
+.body-seaform-light-italic {
+    font-family: var(--font-family);
+    font-style: italic;
+    font-weight: var(--font-weight-light);
+    font-size: 16px;
+    line-height: var(--body-line-height);
+    color: var(--color-aires-white);
+}
+
+/* Body Italic/Centered/White */
+.body-seaform-light-italic-ctr {
+    font-family: var(--font-family);
+    font-style: italic;
+    font-weight: var(--font-weight-light);
+    font-size: 16px;
+    line-height: var(--body-line-height);
+    color: var(--color-aires-white);
+    text-align: center;
+}
+
+/* Body Italic/Right/White */
+.body-seaform-light-italic-rt {
+    font-family: var(--font-family);
+    font-style: italic;
+    font-weight: var(--font-weight-light);
+    font-size: 16px;
+    line-height: 20px;
+    color: var(--color-aires-white);
+    text-align: right;
+}
+
+/* Body2 Regular */
+.body2-seaform-light-regular {
+    font-family: var(--font-family);
+    font-style: italic;
+    font-weight: var(--font-weight-light);
+    font-size: 14px;
+    line-height: var(--body2-line-height);
+    color: var(--color-aires-white);
+}
+
+/* Body2 Regular Copy 3 */
+.body2-seaform-light-regular-ctr {
+    font-family: var(--font-family);
+    font-style: italic;
+    font-weight: var(--font-weight-light);
+    font-size: 14px;
+    line-height: var(--body2-line-height);
+    color: var(--color-aires-white);
+    text-align: center;
+}
+
+/* Body2 Regular Copy 6 */
+.body2-seaform-light-regular-rt {
+    font-family: var(--font-family);
+    font-style: italic;
+    font-weight: var(--font-weight-light);
+    font-size: 14px;
+    line-height: var(--body2-line-height);
+    color: var(--color-aires-white);
+    text-align: right;
+}
+
+/* Caption Italic/Left/White */
+.caption-seaform-light-italic {
+    font-family: var(--font-family);
+    font-style: italic;
+    font-weight: var(--font-weight-light);
+    font-size: 14px;
+    line-height: var(--caption-line-height);
+    color: var(--color-aires-white);
+}
+
+/* Caption Italic/Centered/White */
+.caption-seaform-light-italic-ctr {
+    font-family: var(--font-family);
+    font-style: italic;
+    font-weight: var(--font-weight-light);
+    font-size: 14px;
+    line-height: var(--caption-line-height);
+    color: var(--color-aires-white);
+    text-align: center;
+}
+
+/* Caption Italic/Right/White */
+.caption-seaform-light-italic-rt {
+    font-family: var(--font-family);
+    font-style: italic;
+    font-weight: var(--font-weight-light);
+    font-size: 14px;
+    line-height: var(--caption-line-height);
+    color: var(--color-aires-white);
+    text-align: right;
+}
+
+/* Label/Centered/White */
+.label-seaform-light-ctr {
+    font-family: var(--font-family);
+    font-style: italic;
+    font-weight: var(--font-weight-light);
+    font-size: 14px;
+    line-height: var(--label-line-height);
+    color: var(--color-aires-white);
+    text-align: center;
+}
+
+/* Label/Right/White */
+.label-seaform-light-rt {
+    font-family: var(--font-family);
+    font-style: italic;
+    font-weight: var(--font-weight-light);
+    font-size: 14px;
+    line-height: var(--label-line-height);
+    color: var(--color-aires-white);
+    text-align: right;
+}
+
+/*Buttons and Links*/
+.mbtn-primary {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: 500;
+    font-size: 12px;
+    line-height: 14px;
+    text-align: center;
+    color: var(--color-aires-white);
+    height: 30px;
+    width: 125px;
+    border: none;
+    background: #5795B2 !important;
+    border-radius: 3px !important;
+}
+
+.mbtn-secondary {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: 500;
+    font-size: 12px;
+    line-height: 14px;
+    text-align: center;
+    height: 30px;
+    min-width: 125px;
+    color: #707070;
+
+    background: var(--color-aires-white);
+    border: 1px solid #707070;
+    box-sizing: border-box;
+    border-radius: 3px;
+
+
+}
+
+.mbtn-cancel-close {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 20px;
+    /* identical to box height, or 125% */
+
+    text-align: center;
+    color: #438BA3;
+
+    height: 30px;
+    min-width: 125px;
+    border: none;
+    background: none;
+}
+
+.mlink {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 20px;
+    /* identical to box height, or 125% */
+
+    text-align: center;
+    color: #438BA3;
+    height: 30px;
+    min-width: 125px;
+    border: none;
+    background: none;
+}
+
+/*Radial buttons and checkboxes*/
+
+/* .form-check .form-check-input:checked+.form-check-sign .check {
+    background: black !important;
+}
+
+.form-check .form-check-sign .check {
+    border: 2px solid #22355B !important;
+    border-radius: 0px !important;
+    height: 17px !important;
+    width:  17px !important;
+}
+
+.form-check .form-check-sign .check:before {
+    margin-top: -6px !important;
+    margin-left: 6px !important;
+}
+
+.form-check-label {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: 500 !important;
+    font-size: 14px !important;
+    line-height: 16px !important;
+    text-align: right !important;
+
+    color: #22355B !important;
+} */
+
+.check-label {
+  font-family: var(--font-family);
+  font-style: var(--font-style);
+  font-weight: 600 !important;
+  font-size: 14px !important;
+  line-height: 16px !important;
+  text-align: right !important;
+
+  color: #22355B !important;
+  margin-right: 7px;
+}
+
+ .checkbox {
+  /* border: 2px solid #22355B !important; */
+  border-radius: 0px !important;
+  /* height: 17px !important;
+  width:  17px !important; */
+}
+
+input[type=checkbox] {
+  border: 2px solid #22355B !important;
+  height: 13px;
+  width: 13px;
+}
+
+/*Forms*/
+
+.card {
+  background: var(--color-aires-white);
+  box-shadow: 0px 0px 7px 2px rgba(0, 0, 0, 0.15);
+  border-radius: 7px;
+  /* padding-bottom: 35px; */
+}
+
+.card-body {
+  padding: 0rem 1rem;
+}
+
+.card-title {
+  font-family: var(--font-family);
+  font-style: var(--font-style);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 19px;
+  color: #22355B;
+}
+
+.mylo-card-title {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: var(--font-weight-bold);
+    font-size: 24px;
+    line-height: 28px;
+    color: var(--color-aires-white);
+}
+
+label {
+  font-family: var(--font-family);
+  font-style: var(--font-style);
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 16px;
+  /* text-align: right; */
+  color: #22355B;
+  /* padding-top: 10px; */
+}
+
+input, select {
+  /* border: 1px solid #22355B !important; */
+  box-sizing: border-box;
+  border-radius: 3px !important;
+  height: 30px;
+  -webkit-appearance: menulist !important;
+}
+
+.sel-option {
+  font-family: var(--font-family);
+  font-style: var(--font-style);
+  font-weight: 500 !important;
+  font-size: 12px !important;
+  line-height: 14px !important;
+  color: #22355B !important;
+}
+
+.form-control {
+  font-family: var(--font-family);
+  font-style: var(--font-style);
+  font-weight: normal;
+  font-size: 14px;
+  line-height: 16px;
+
+  color: #22355B;
+}
+
+.row {
+  /* margin-bottom: 25px; */
+  height:inherit;    /* PDApp-login */
+}
+
+/* PDApp-login */
+html, body, .container-fluid{
+    height:100%;    
+}
+/* PDApp-login  end*/
+
+.form-control:disabled, .form-control[readonly] {
+  background: #C4C4C4 !important;
+  border: 1px solid #707070 !important;
+  color: #707070 !important
+}
+
+/* Material Icon css */
+.header-icon {
+  color: #898C8D;
+  font-size: 20px;
+}
+
+/* For slick buttons */
+.slick-prev:before,
+.slick-next:before {
+    color: #000 !important;
+    display: block;
+}
+
+.cancel-icon {
+  color: coral;
+}
+
+.grid-header {
+  font-family: var(--font-family) !important;
+  font-style: var(--font-style) !important;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 19px;
+  color: #22355B;
+  margin-top: 1.3rem;
+}
+
+.grid-row {
+  font-family: var(--font-family) !important;
+  font-style: var(--font-style) !important;
+  font-weight: normal;
+  font-size: 16px;
+  line-height: 19px;
+  color: #22355B;
+  margin-bottom: 5px !important;
+}
+
+.grid-row-sm {
+  font-family: var(--font-family) !important;
+  font-style: var(--font-style) !important;
+  font-weight: normal;
+  font-size: 12px;
+  line-height: 14px;
+  color: #000000;
+  margin-bottom: 12px !important;
+}
+
+.btn-clear-all {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: normal;
+    font-size: 10px;
+    line-height: 12px;
+    text-align: center;
+    height: 25px;
+    min-width: 72px;
+    color: #000000;
+    background: #FFFFFF;
+    border: 1px solid #BFBFBF;
+    box-sizing: border-box;
+    border-radius: 3px;
+}
+
+select {
+  /* font-family: var(--font-family);
+  font-style: var(--font-style);
+  font-weight: 500 !important;
+  font-size: 12px !important;
+  line-height: 14px !important;
+  color: #22355B !important; */
+  background: #FFFFFF;
+  border: 1px solid #22355B;
+  box-sizing: border-box;
+  border-radius: 3px;
+}
+
+
+/* Used in policy forms */
+.card .card-header{
+    background: #22355B !important;
+    box-shadow: 0px 0px 14px 3px rgb(0 0 0 / 25%) !important;
+    border-radius: 25px !important;
+    padding: 12px 30px !important;
+}
+
+.card{
+   border-radius: 10px !important; 
+}
+
+.card-title{
+font-size: 24px;
+line-height: var(--h3-line-height);
+color: var(--color-aires-white) !important;
+margin: 0px !important;
+vertical-align: middle;
+font-weight:700;
+}
+.ng-select .ng-select-container {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 19px;
+    background:var(--color-aires-white);
+    border: 2px solid #22355B !important;
+    box-sizing: border-box;
+    border-radius: 7px !important;
+    color: #8D8F90 !important;
+}
+
+.ng-select .ng-arrow-wrapper .ng-arrow {
+    border-color: #22355B transparent transparent !important;
+}
+
+.ng-select .ng-clear-wrapper {
+    color: #22355B !important;
+    height: 15px !important;
+    width: 15px !important;
+}
+
+.ng-dropdown-panel{
+    border: 2px solid #22355B !important;
+    box-sizing: border-box;
+    border-radius: 0px;
+    color: #8D8F90 !important;
+    border-top: 0px !important;
+    border-bottom-left-radius: 7px;
+    border-bottom-right-radius: 7px;
+}
+
+.ng-dropdown-panel .ng-dropdown-panel-items .ng-option.ng-option-disabled {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: normal;
+    font-size: 16px;
+    line-height: 19px;
+
+    color: #ACACAC !important;
+}
+
+
+.card .card-category:not([class*=text-]) {
+    font-family: var(--font-family);
+    font-style: var(--font-style);
+    font-weight: normal;
+    font-size: 18px;
+    line-height: 30px;
+    /* or 167% */
+    color: #505050;
+}

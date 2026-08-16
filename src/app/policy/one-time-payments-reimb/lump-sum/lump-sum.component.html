@@ -1,0 +1,264 @@
+<div class="">
+<form [formGroup]="formObj">
+    <div class="row" *ngIf="tabName">
+        <div class="col-md-12">
+            <div class="form-check">
+                <label class="form-check-label">
+                    <input 
+                        class="form-check-input"
+                        type="checkbox"
+                        formControlName="benefitNotAuthorized"
+                        (change)="benefitNotAuthorized_onChange()">
+                    Benefit not authorized
+                    <span class="form-check-sign">
+                        <span class="check"></span>
+                    </span>
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <ng-container *ngIf="!form.benefitNotAuthorized.value">
+    <div class="row">
+        <div class="col-md-4">
+            <div class="form-group required">
+                <label class="control-label">Calculation Method</label>
+                <ng-select [items]="calculationMethodList"
+                    #select
+                    bindLabel="name"
+                    bindValue="value"
+                    placeholder=""
+                    formControlName="lumSumCalMethod"
+                    [clearable]="true" 
+                    [searchable]="true"
+                    (change)="lumSumCalMethod_onChange()">
+                </ng-select>
+                <div *ngIf="isNext && form.lumSumCalMethod.errors" class="input-error">
+                    <div *ngIf="form.lumSumCalMethod.errors.required">Field is required</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4" *ngIf="form.lumSumCalMethod.value=='OTHER'">
+            <div class="form-group required">
+                <label class="control-label">Other Calculation Method</label>
+                <input
+                    type="text"
+                    class="form-control"
+                    formControlName="lumSumCalMethodOther">
+                    <div *ngIf="isNext && form.lumSumCalMethodOther.errors && form.lumSumCalMethod.value=='OTHER'" class="input-error">
+                        <div *ngIf="form.lumSumCalMethodOther.errors.required">Field is required</div>
+                    </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="form-group required">
+                <label class="control-label">{{formLabel.GrossUp}}</label>
+                <div class="form-check form-check-radio">
+                    <label class="form-check-label">
+                        <input class="form-check-input" type="radio" formControlName="lumSumGrossedUp" value="Y" >
+                        Yes &nbsp;
+                        <span class="circle">
+                            <span class="check"></span>
+                        </span>
+                    </label>
+                    <label class="form-check-label">
+                        <input class="form-check-input" type="radio" formControlName="lumSumGrossedUp" value="N" >
+                        No &nbsp;
+                        <span class="circle">
+                            <span class="check"></span>
+                        </span>
+                    </label>
+                  </div>
+                  <div *ngIf="isNext && form.lumSumGrossedUp.errors" class="input-error">
+                    <div *ngIf="form.lumSumGrossedUp.errors.required">Field is required</div>
+                  </div>
+            </div>
+        </div>
+    </div>
+    <div class="row" *ngIf="form.lumSumCalMethod.value=='FLATAMNT'">
+        <div class="col-md-4">
+            <div class="form-group">
+                <label class="control-label">Max. Amount (if applicable)</label>
+                <input type="text" 
+                       appDecimalNumber
+                       class="form-control"
+                       formControlName="lumSumMaxAmount">
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="form-group">
+                <label class="control-label">Currency</label>
+                <ng-select [items]="currencyList"
+                    #select
+                    bindLabel="name"
+                    bindValue="value"
+                    placeholder=""
+                    formControlName="lumSumCurrency"
+                    [clearable]="true" 
+                    [searchable]="true">
+                </ng-select>
+                <!-- <div *ngIf="isNext && form.lumSumCurrency.errors" class="input-error">
+                    <div *ngIf="form.lumSumCurrency.errors.required">Field is required</div>
+                </div> -->
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="form-group">
+                <label class="control-label">Frequency</label>
+                <ng-select [items]="paymentFrequency"
+                        bindLabel="name"
+                        bindValue="value"
+                        formControlName="lumSumFrequency"
+                        [clearable]="true">
+                </ng-select>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-4">
+            <div class="form-group required">
+                <label class="control-label">When to Make Payment</label>
+                <ng-select [items]="paymentTime"
+                    #select
+                    bindLabel="name"
+                    bindValue="value"
+                    formControlName="paymentTime"
+                    [clearable]="true"
+                    (change)="paymentTime_onChange()" >
+                </ng-select>
+                <div *ngIf="isNext && form.paymentTime.errors" class="input-error">
+                    <div *ngIf="form.paymentTime.errors.required">Field is required</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4" *ngIf="form.paymentTime.value=='OTHER'">
+            <div class="form-group required">
+                <label class="control-label">Other Payment Time</label>
+                <input
+                    type="text"
+                    class="form-control"
+                    formControlName="paymentTimeOther">
+                    <div *ngIf="isNext && form.paymentTimeOther.errors && form.paymentTime.value=='OTHER'" class="input-error">
+                        <div *ngIf="form.paymentTimeOther.errors.required">Field is required</div>
+                    </div>
+            </div>
+        </div>
+
+        <div class="col-md-4"  *ngIf="form.paymentTime.value=='BEFSTART'">
+            <div class="form-group required">
+                <label class="control-label">Indicate # of weeks before start/transfer date</label>
+                <ng-select [items]="weeksBeforeStart"
+                    #select
+                    bindLabel="name"
+                    bindValue="value"
+                    formControlName="weeksBeforeStart"
+                    [clearable]="true"
+                    (change)="weeksBeforeStart_onChange()" >
+                </ng-select>
+                <div *ngIf="isNext && form.weeksBeforeStart.errors" class="input-error">
+                    <div *ngIf="form.weeksBeforeStart.errors.required">Field is required</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4" *ngIf="form.weeksBeforeStart.value=='OTHER'">
+            <div class="form-group required">
+                <label class="control-label">Other</label>
+                <input
+                    type="text"
+                    class="form-control"
+                    formControlName="weeksBeforeStartOther">
+                    <div *ngIf="isNext && form.weeksBeforeStartOther.errors && form.weeksBeforeStart.value=='OTHER'" class="input-error">
+                        <div *ngIf="form.weeksBeforeStartOther.errors.required">Field is required</div>
+                    </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="row">
+        <div class="col-md-4">
+            <div class="form-group required">
+                <label class="control-label">Reimbursed By</label>
+                <div class="form-check form-check-radio">
+                    <label class="form-check-label" (change)="lumSumPaidByOther_onChange()">
+                        <input class="form-check-input" type="radio" formControlName="lumSumPaidBy" value="AIRES" >
+                        Aires &nbsp;
+                        <span class="circle">
+                            <span class="check"></span>
+                        </span>
+                    </label>
+                    <label class="form-check-label" (change)="lumSumPaidByOther_onChange()">
+                        <input class="form-check-input" type="radio" formControlName="lumSumPaidBy" value="CLIENT" >
+                        Client &nbsp;
+                        <span class="circle">
+                            <span class="check"></span>
+                        </span>
+                    </label>
+                    <label class="form-check-label" (change)="lumSumPaidByOther_onChange()">
+                        <input
+                            class="form-check-input"
+                            type="radio"
+                            formControlName="lumSumPaidBy"
+                            value="OTHER">Other
+                        <span class="circle">
+                            <span class="check"></span>
+                        </span>
+                    </label>
+                  </div>
+                  <div *ngIf="isNext && form.lumSumPaidBy.errors" class="input-error">
+                    <div *ngIf="form.lumSumPaidBy.errors.required">Field is required</div>
+                  </div>
+            </div>
+        </div>
+        <div class="col-md-4" *ngIf="form.lumSumPaidBy.value=='OTHER'">
+            <div class="form-group required">
+                <label class="control-label">{{reimbursedByOtherLabel}}</label>
+                <input
+                    type="text"
+                    class="form-control"
+                    formControlName="lumSumPaidByOther"
+                    (blur)="checkEmptyString('lumSumPaidByOther')">
+                    <div *ngIf="isNext && form.lumSumPaidByOther.errors && form.lumSumPaidBy.value=='OTHER'" class="input-error">
+                        <div *ngIf="form.lumSumPaidByOther.errors.required">Field is required</div>
+                    </div>
+            </div>
+        </div>
+        <div class="col-md-4" *ngIf="form.showCoreFlexField.value">
+            <div class="form-group required">
+                <label class="control-label">Core or Flex Benefit</label>
+                <div class="form-check form-check-radio">
+                    <label class="form-check-label">
+                        <input class="form-check-input" type="radio" formControlName="lumSumCoreOrFlexBenefit" value="CORE" >
+                        Core &nbsp;
+                        <span class="circle">
+                            <span class="check"></span>
+                        </span>
+                    </label>
+                    <label class="form-check-label">
+                        <input class="form-check-input" type="radio" formControlName="lumSumCoreOrFlexBenefit" value="FLEX" >
+                        Flex
+                        <span class="circle">
+                            <span class="check"></span>
+                        </span>
+                    </label>
+                    <div *ngIf="isNext && form.lumSumCoreOrFlexBenefit.errors" class="input-error">
+                        <div *ngIf="form.lumSumCoreOrFlexBenefit.errors.required">Field is required</div>
+                      </div>
+                  </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="form-group">
+                <label class="control-label">Comments</label>
+                <textarea class="form-control" formControlName="lumSumComment"></textarea>
+            </div>
+        </div>
+    </div>
+    </ng-container>
+</form>
+</div>

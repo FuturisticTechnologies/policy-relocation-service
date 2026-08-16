@@ -1,0 +1,200 @@
+<div class="">
+<form [formGroup]="formObj">
+    <div class="row" *ngIf="tabName">
+        <div class="col-md-12">
+            <div class="form-check">
+                <label class="form-check-label">
+                    <input 
+                        class="form-check-input"
+                        type="checkbox"
+                        formControlName="benefitNotAuthorized"
+                        (change)="benefitNotAuthorized_onChange()">
+                    Benefit not authorized
+                    <span class="form-check-sign">
+                        <span class="check"></span>
+                    </span>
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <ng-container *ngIf="!form.benefitNotAuthorized.value">
+    <div class="row">
+        <div class="col-md-4">
+            <div class="form-group required">
+                <label class="control-label">Max. Number of Months (if applicable)</label>
+                <ng-select [items]="maxAmountList"
+                        bindLabel="name"
+                        bindValue="value"
+                        formControlName="leasebreakMaxNumberOfMonths"
+                        (change)="leasebreakMaxNumberOfMonths_onChange()" >
+                </ng-select>
+                <div *ngIf="isNext && form.leasebreakMaxNumberOfMonths.errors" class="input-error">
+                    <div *ngIf="form.leasebreakMaxNumberOfMonths.errors.required">Field is required</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4" *ngIf="form.leasebreakMaxNumberOfMonths.value=='OTHER'">
+            <div class="form-group required">
+                <label class="control-label">Other</label>
+                <input
+                    type="text"
+                    class="form-control"
+                    formControlName="leasebreakMaxNumberOfMonthsOther">
+                    <div *ngIf="isNext && form.leasebreakMaxNumberOfMonthsOther.errors && form.leasebreakMaxNumberOfMonths.value=='OTHER'" class="input-error">
+                        <div *ngIf="form.leasebreakMaxNumberOfMonthsOther.errors.required">Field is required</div>
+                    </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="form-group required">
+                <label class="control-label">{{formLabel.GrossUp}}</label>
+                <div class="form-check form-check-radio">
+                    <label class="form-check-label">
+                        <input class="form-check-input" type="radio" formControlName="leasebreakGrossedUp" value="Y" >
+                        Yes &nbsp;
+                        <span class="circle">
+                            <span class="check"></span>
+                        </span>
+                    </label>
+                    <label class="form-check-label">
+                        <input class="form-check-input" type="radio" formControlName="leasebreakGrossedUp" value="N" >
+                        No &nbsp;
+                        <span class="circle">
+                            <span class="check"></span>
+                        </span>
+                    </label>
+                  </div>
+                  <div *ngIf="isNext && form.leasebreakGrossedUp.errors" class="input-error">
+                    <div *ngIf="form.leasebreakGrossedUp.errors.required">Field is required</div>
+                  </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-4">
+            <div class="form-group">
+                <label class="control-label">Max. Amount (if applicable)</label>
+                <input type="text" appDecimalNumber class="form-control" formControlName="leasebreakMaxAmount">
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="form-group">
+                <label class="control-label">Currency</label>
+                <ng-select [items]="currencyList"
+                    #select
+                    bindLabel="name"
+                    bindValue="value"
+                    placeholder=""
+                    formControlName="leasebreakCurrency"
+                    [clearable]="true" 
+                    [searchable]="true">
+                </ng-select>
+                <div *ngIf="isNext && form.leasebreakCurrency.errors" class="input-error">
+                    <div *ngIf="form.leasebreakCurrency.errors.required">Field is required</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="form-group">
+                <label class="control-label">Frequency</label>
+                <ng-select [items]="paymentFrequency"
+                    #select
+                    bindLabel="name"
+                    bindValue="value"
+                    placeholder=""
+                    formControlName="leasebreakFrequency"
+                    [clearable]="true" 
+                    [searchable]="true">
+                </ng-select>
+                <div *ngIf="isNext && form.leasebreakFrequency.errors" class="input-error">
+                    <div *ngIf="form.leasebreakFrequency.errors.required">Field is required</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-4">
+            <div class="form-group required">
+                <label class="control-label">Reimbursed By</label>
+                <div class="form-check form-check-radio">
+                    <label class="form-check-label" (change)="leasebreakPaidByOther_onChange()">
+                        <input class="form-check-input" type="radio" formControlName="leasebreakPaidBy" value="AIRES" >
+                        Aires &nbsp;
+                        <span class="circle">
+                            <span class="check"></span>
+                        </span>
+                    </label>
+                    <label class="form-check-label" (change)="leasebreakPaidByOther_onChange()">
+                        <input class="form-check-input" type="radio" formControlName="leasebreakPaidBy" value="CLIENT" >
+                        Client &nbsp;
+                        <span class="circle">
+                            <span class="check"></span>
+                        </span>
+                    </label>
+                    <label class="form-check-label" (change)="leasebreakPaidByOther_onChange()">
+                        <input
+                            class="form-check-input"
+                            type="radio"
+                            formControlName="leasebreakPaidBy"
+                            value="OTHER">Other
+                        <span class="circle">
+                            <span class="check"></span>
+                        </span>
+                    </label>
+                  </div>
+                  <div *ngIf="isNext && form.leasebreakPaidBy.errors" class="input-error">
+                    <div *ngIf="form.leasebreakPaidBy.errors.required">Field is required</div>
+                  </div>
+            </div>
+        </div>
+        <div class="col-md-4" *ngIf="form.leasebreakPaidBy.value=='OTHER'">
+            <div class="form-group required">
+                <label class="control-label">{{reimbursedByOtherLabel}}</label>
+                <input
+                    type="text"
+                    class="form-control"
+                    formControlName="leasebreakPaidByOther"
+                    (blur)="checkEmptyString('leasebreakPaidByOther')">
+                    <div *ngIf="isNext && form.leasebreakPaidByOther.errors && form.leasebreakPaidBy.value=='OTHER'" class="input-error">
+                        <div *ngIf="form.leasebreakPaidByOther.errors.required">Field is required</div>
+                    </div>
+            </div>
+        </div>
+        <div class="col-md-4" *ngIf="form.showCoreFlexField.value">
+            <div class="form-group required">
+                <label class="control-label">Core or Flex Benefit</label>
+                <div class="form-check form-check-radio">
+                    <label class="form-check-label">
+                        <input class="form-check-input" type="radio" formControlName="leasebreakCoreOrFlexBenefit" value="CORE" >
+                        Core &nbsp;
+                        <span class="circle">
+                            <span class="check"></span>
+                        </span>
+                    </label>
+                    <label class="form-check-label">
+                        <input class="form-check-input" type="radio" formControlName="leasebreakCoreOrFlexBenefit" value="FLEX" >
+                        Flex
+                        <span class="circle">
+                            <span class="check"></span>
+                        </span>
+                    </label>
+
+                    <div *ngIf="isNext && form.leasebreakCoreOrFlexBenefit.errors" class="input-error">
+                        <div *ngIf="form.leasebreakCoreOrFlexBenefit.errors.required">Field is required</div>
+                      </div>
+
+                  </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="form-group">
+                <label class="control-label">Comments</label>
+                <textarea class="form-control" formControlName="leasebreakComment"></textarea>
+            </div>
+        </div>
+    </div>
+    </ng-container>
+</form>
+</div>

@@ -1,0 +1,276 @@
+<div class="">
+  <form [formGroup]="formObj">
+    <div class="row" *ngIf="tabName">
+        <div class="col-md-12">
+            <div class="form-check benefitauthcheck">
+                <label class="form-check-label">
+                    <input 
+                        class="form-check-input"
+                        type="checkbox"
+                        formControlName="benefitAuthorizedInd"
+                        (change)="benefitNotAuthorized_onChange()">
+                    Benefit not authorized
+                    <span class="form-check-sign">
+                        <span class="check"></span>
+                    </span>
+                </label>
+            </div>
+        </div>
+    </div>
+    
+    <ng-container *ngIf="form.benefitAuthorizedInd.value">
+        <div class="row">
+            <div class="col-md-4" *ngIf="tracingSet == 'TRANSFER'">
+                <div class="form-group">
+                    <label class="control-label">TRANSFER - Number of Trips</label>
+                    <input 
+                        type="number" 
+                        value="" 
+                        placeholder="" 
+                        class="form-control" 
+                        formControlName="transferTrip"
+                        appNumeric />
+                </div>
+            </div>
+      
+            <div class="col-md-4" *ngIf="tracingSet == 'ASSIGNMENT'">
+                <div class="form-group">
+                    <label class="control-label">ASSIGNMENT - Number of Trips</label>
+                    <input 
+                        type="number" 
+                        value="" 
+                        placeholder="" 
+                        class="form-control" 
+                        formControlName="assignmentTrip"
+                        appNumeric />
+                </div>
+            </div>
+
+            <div class="col-md-4" *ngIf="tracingSet == 'ASSIGNMENT'">
+                <div class="form-group">
+                    <label class="control-label">ASSIGNMENT - Frequency of Trips</label>
+                    <ng-select [items]="frequencyTypeList"
+                        #select
+                        bindLabel="name"
+                        bindValue="value"
+                        placeholder=""
+                        formControlName="assignmentFreqOfTripCode"
+                        [clearable]="true" 
+                        [searchable]="true">
+                    </ng-select>
+                </div>
+            </div>
+            <div class="col-md-4" *ngIf="form.assignmentFreqOfTripCode.value == 'OTHER'">
+                <div class="form-group">
+                    <label class="control-label">Other</label>
+                    <input 
+                        type="number" 
+                        value="" 
+                        placeholder="" 
+                        class="form-control" 
+                        formControlName="assignmentFreqOfTripOther"
+                        appNumeric />
+                        <!-- <div *ngIf="isNext && form.assignmentFreqOfTripOther.errors" class="input-error">
+                            <div *ngIf="form.assignmentFreqOfTripOther.errors.required">Field is required</div>
+                        </div> -->
+                </div>
+            </div>
+        </div>
+      
+        <div class="row">
+            <div class="col-md-4">
+                <div class="form-group">
+                    <label class="control-label">Transportation Type</label>
+                    <ng-select [items]="transportationTypeList"
+                        #select
+                        [multiple]="true"
+                        [closeOnSelect]="false"
+                        bindLabel="name"
+                        bindValue="value"
+                        placeholder="Please Select"
+                        formControlName="homeLeaveTransportTypeList"
+                        [clearable]="true" 
+                        [searchable]="false">
+                    </ng-select>
+                    <label class="control-text">Select all that apply</label>
+                    <div *ngIf="isNext && form.homeLeaveTransportTypeList.errors" class="input-error">
+                        <div *ngIf="form.homeLeaveTransportTypeList.errors.required">Field is required</div>
+                    </div>
+                </div>
+            </div>
+      
+          <div class="col-md-4">
+            <div class="form-group">
+                <label class="control-label">Min. Mileage for Economy Air Travel (if applicable)</label>
+                <input 
+                    type="number" 
+                    class="form-control" 
+                    formControlName="economyMinMileage"
+                    appNumeric />
+            </div>
+        </div>
+    
+        <div class="col-md-4">
+            <div class="form-group">
+                <label class="control-label">Min. Mileage for Business Air Travel (if applicable)</label>
+                <input 
+                    type="number" 
+                    class="form-control" 
+                    formControlName="businessMinMileage"
+                    appNumeric />
+            </div>
+        </div>
+      
+      
+         
+      </div>
+      
+        <div class="row">
+            <div class="col-md-4">
+                <div class="form-group">
+                    <label class="control-label">Accompanying Family Members</label>
+                    <ng-select [items]="accompayingFamilyMemberList"
+                        #select
+                        [multiple]="false"
+                        [closeOnSelect]="false"
+                        bindLabel="name"
+                        bindValue="value"
+                        placeholder="Please Select"
+                        formControlName="accompanyingFamilyMemberCode"
+                        [clearable]="true" 
+                        [searchable]="false">
+                    </ng-select>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="form-group required">
+                    <label class="control-label">{{formLabel.GrossUp}}</label>
+                    <div class="form-check form-check-radio">
+                        <label class="form-check-label">
+                            <input
+                              class="form-check-input"
+                              type="radio"
+                              formControlName="grossedUpInd"
+                              [value]="true" > Yes &nbsp;
+                            <span class="circle">
+                                <span class="check"></span>
+                            </span>
+                        </label>
+                        <label class="form-check-label">
+                            <input
+                              class="form-check-input"
+                              type="radio"
+                              formControlName="grossedUpInd"
+                              [value]="false" > No
+                            <span class="circle">
+                                <span class="check"></span>
+                            </span>
+                        </label>
+                        <div *ngIf="isNext && form.grossedUpInd.errors" class="input-error">
+                          <div *ngIf="form.grossedUpInd.errors.required">Field is required</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4" *ngIf="form.showCoreFlexField.value">
+                <div class="form-group required">
+                    <label class="control-label">Core or Flex Benefit</label>
+                    <div class="form-check form-check-radio">
+                        <label class="form-check-label">
+                            <input
+                              class="form-check-input"
+                              type="radio"
+                              formControlName="feeCode"
+                              value="CORE" > Core &nbsp;
+                            <span class="circle">
+                                <span class="check"></span>
+                            </span>
+                        </label>
+                        <label class="form-check-label">
+                            <input
+                              class="form-check-input"
+                              type="radio"
+                              formControlName="feeCode"
+                              value="FLEX" > Flex
+                            <span class="circle">
+                                <span class="check"></span>
+                            </span>
+                        </label>
+                        <div *ngIf="isNext && form.feeCode.errors" class="input-error">
+                          <div *ngIf="form.feeCode.errors.required">Field is required</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+         
+        </div>
+      
+        <div class="row">
+            <div class="col-md-4">
+                <div class="form-group required">
+                    <label class="control-label">Reimbursed By</label>
+                    <div class="form-check form-check-radio">
+                        <label class="form-check-label" (change)="transportationPaidByOther_onChange()">
+                            <input
+                              class="form-check-input"
+                              type="radio"
+                              formControlName="paidByCode"
+                              value="AIRES" > Aires &nbsp;
+                            <span class="circle">
+                                <span class="check"></span>
+                            </span>
+                        </label>
+                        <label class="form-check-label" (change)="transportationPaidByOther_onChange()">
+                            <input
+                              class="form-check-input"
+                              type="radio"
+                              formControlName="paidByCode"
+                              value="CLIENT" > Client &nbsp;
+                            <span class="circle">
+                                <span class="check"></span>
+                            </span>
+                        </label>
+                        <label class="form-check-label" (change)="transportationPaidByOther_onChange()">
+                          <input
+                              class="form-check-input"
+                              type="radio"
+                              formControlName="paidByCode"
+                              value="OTHER">Other
+                          <span class="circle">
+                              <span class="check"></span>
+                          </span>
+                      </label>
+                        <div *ngIf="isNext && form.paidByCode.errors" class="input-error">
+                          <div *ngIf="form.paidByCode.errors.required">Field is required</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4" *ngIf="form.paidByCode.value=='OTHER'">
+                <div class="form-group required">
+                    <label class="control-label">{{reimbursedByOtherLabel}}</label>
+                    <input
+                        type="text"
+                        class="form-control"
+                        formControlName="paidByOther"
+                        (blur)="checkEmptyString('paidByOther')">
+                        <div *ngIf="isNext && form.paidByOther.errors && form.paidByCode.value=='OTHER'" class="input-error">
+                            <div *ngIf="form.paidByOther.errors.required">Field is required</div>
+                        </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="form-group">
+                    <label class="control-label">Comment</label>
+                    <textarea
+                      formControlName="benefitComment"
+                      class="form-control" ></textarea>
+                </div>
+            </div>
+            
+        </div>
+    </ng-container>
+
+  </form>
+</div>

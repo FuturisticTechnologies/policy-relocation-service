@@ -1,0 +1,85 @@
+<!-- <p>policy-header works!</p> -->
+
+<div class="col-md-12" style="padding: 0px; margin-top: 70px; margin-left: 30px; width: 95%;">   
+
+    <form [formGroup]="formObj">
+      <div class="card">
+        <div class="card-header card-header-info pcard-header mylo-card-header">
+          <div class="float-left">
+            <h4 class="card-title"><b>Policy: {{form.policyName.value}}</b></h4>
+            <p class="card-category" style="color: rgba(255,255,255,10.87);">
+              <b>Corporation Policy#: {{form.corporationPolicyId.value}}</b>           
+            </p>
+          </div>       
+    
+          <div class="float-right">
+            <p class="card-category" style="color: rgba(255,255,255,10.87); float:left; margin-right: 5px;" *ngIf="getCurrentStep()>0">
+              <b>Benefit: {{getCurrentStep()}} / {{getTotalSteps()}}</b>
+            </p> 
+            <i class="material-icons" style="cursor:pointer;" matTooltip="Exit" (click)="exit()">
+              cancel
+            </i>           
+          </div>
+          
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-4 d-flex">
+              <div class="w-100 pb-0 mb-0">
+                <label for="txtdesc" class="labelbold w-100 pb-0 mb-0"><strong>Client Name:</strong></label>
+                <label class="w-100 pb-0 mb-0">{{form.clientName.value}}</label>
+              </div>
+            </div>
+    
+            <div class="col-md-4 d-flex">
+              <div class="w-100 pb-0 mb-0">
+                <label for="txtdesc" class="labelbold w-100 pb-0 mb-0"><strong>Client#:</strong></label>
+                <label class="w-100 pb-0 mb-0">{{form.clientId.value}}</label>
+              </div>
+            </div>
+    
+           
+  
+            <!-- <div class="col-md-4 d-flex">
+              <div class="w-100 pb-0 mb-0">
+                <label for="txtdesc" class="labelbold w-100 pb-0 mb-0">Status</label>
+                <label class="w-100 pb-0 mb-0" style="color:mediumvioletred; font-weight: bold;">{{form.policyStatus.value}}</label>
+              </div>
+            </div> -->
+    
+            <div class="col-md-4 d-flex">
+              <div class="w-100 pb-0 mb-0">
+                <label for="txtdesc" class="labelbold w-100 pb-0 mb-0"><strong>Policy Type:</strong></label>
+                <label class="w-100 pb-0 mb-0">{{getPolicyType(form.policyTypeCode.value)}}</label>
+              </div>
+            </div>
+    
+            <div class="col-md-4 d-flex">
+              <div class="w-100 pb-0 mb-0">
+                <label for="txtdesc" class="labelbold w-100 pb-0 mb-0"><strong>Policy Effective Date:</strong></label>
+                <label class="w-100 pb-0 mb-0">{{form.startDate.value | slice:0:10}}</label>
+              </div>
+            </div>
+    
+            <div class="col-md-4 d-flex">
+              <div class="w-100 pb-0 mb-0">
+                <label for="txtdesc" class="labelbold w-100 pb-0 mb-0"><strong>Employee Type:</strong></label>
+                <label class="w-100 pb-0 mb-0">{{getEmployeeType(form.employeeTypeCode.value)}}</label>
+              </div>
+            </div>
+
+            <div class="col-md-4 d-flex">
+              <div class="w-100 pb-0 mb-0">
+                <label for="txtdesc" class="labelbold w-100 pb-0 mb-0"><strong>Homeowner Type:</strong></label>
+                <label class="w-100 pb-0 mb-0">{{getHomeOwnerType(form.homeownerTypeCode.value)}}</label>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+  
+  
+  

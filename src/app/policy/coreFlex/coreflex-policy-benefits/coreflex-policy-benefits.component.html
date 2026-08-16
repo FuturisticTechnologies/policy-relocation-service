@@ -1,0 +1,90 @@
+<div class="main-content">
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-md-12">
+        <div class="card">
+          <div class="card-header card-header-info pcard-header mylo-card-header">
+            <h4 class="card-title">Policy Benefits/Categories</h4>
+          </div>
+          <div class="card-body cbx-label">
+            <form [formGroup]="formObj" *ngIf="formObj">
+              <div class="container-fluid">
+                <div class="row">
+
+                  <p class="font-weight-bold"> Select the benefit categories which are applicable to this policy</p>
+                </div>
+                <ng-container>
+                  <div class="row font-weight-bold">
+                    <mat-slide-toggle
+                   
+                    formControlName="checkAll"
+                    (change)="selectAllBenefit($event)">
+                    <ng-container *ngIf="!isChecked"> Select All </ng-container>
+                    <ng-container *ngIf="isChecked"> Deselect All </ng-container>
+                </mat-slide-toggle>
+                    <!-- <input class="checkall" type="checkbox" (change)="selectAllBenefit($event)"
+                      formControlName="checkAll">
+                    <span *ngIf="!isChecked"> Select All </span>
+                    <span *ngIf="isChecked"> Deselect All </span> -->
+                  </div>
+
+                  <div *ngFor="let item of formControl; let i = index">
+                    <div class="row cardMt">
+                      <div class="col-md-12">
+
+                        <div [class]="item.ClassName">
+                          <i class="material-icons">{{item.Icon}}</i>
+                          <span class="cardtopinner" style="color: rgb(82, 80, 80);">{{item.groupDesc}}</span>
+                        </div>
+                        <div [class]="item.InternalClassName">
+                          <ng-container
+                            *ngFor="let innerItem of getCoreflexBenefits(item.benefits); let j = index; let last = last;">
+                              <div class="col-md-4 px-0 pt-2" *ngIf="(j <= 5 && item.isShowMore) || !item.isShowMore">
+                                <div class="cardbody">
+                                  <input   type="checkbox" [id]="innerItem.benefitCode" [name]="innerItem.benefitCode"
+                                    [formControlName]="innerItem.BenefitIndicator" />
+                                  <label title="{{innerItem.tooltipText}}" [for]="innerItem.benefitCode"
+                                    class="checkboxLabel">
+                                    {{innerItem.benefitDesc}}
+                                  </label>
+                                </div>
+                              </div>
+                              <a *ngIf="last && j > 5" class="col-md-12 p-0 showMore" [id]="item.groupDesc"
+                                (click)="showMore(item)">
+                                {{ item.isShowMore ? 'Show More': 'Show Less' }}
+                              </a>
+                            </ng-container>
+                         
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </ng-container>
+              </div>
+              <div class="row">
+                <div class="col-md-12">
+                  <div class="form-group">
+                    <div class="pull-left">
+                      <button mat-raised-button type="submit" class="btn btn-info btn-back"
+                        (click)="back()">BACK</button>
+                      <button type="submit" class="btn-exit" (click)="exit()">EXIT</button>
+                    </div>
+                    <div class="pull-right pt-1 pr-4">
+                      <button mat-raised-button type="submit" (click)="SaveNcontinue()"
+                          class="btn btn-info pull-right">NEXT</button>
+
+                    </div>
+                    <!-- <div class="pull-right">
+                      <button mat-raised-button type="button" class="btn btn-info pull-right btn-next pt-1"
+                        (click)="SaveNcontinue()">Next</button>
+                    </div> -->
+                  </div>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

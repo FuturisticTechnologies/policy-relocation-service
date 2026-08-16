@@ -1,0 +1,1 @@
+export * from './duplicate-housing-child/duplicate-housing-child.component';

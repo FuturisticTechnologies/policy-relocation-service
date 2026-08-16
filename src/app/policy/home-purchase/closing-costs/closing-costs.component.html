@@ -1,0 +1,262 @@
+<div class="card-body">
+    <form [formGroup]="formObj">
+        <div class="row" *ngIf="tabName">
+            <div class="col-md-12">
+                <div class="form-check">
+                    <label class="form-check-label">
+                        <input 
+                            class="form-check-input"
+                            type="checkbox"
+                            formControlName="benefitNotAuthorized"
+                            (change)="benefitNotAuthorized_onChange()">
+                        Benefit not authorized
+                        <span class="form-check-sign">
+                            <span class="check"></span>
+                        </span>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <ng-container *ngIf="!form.benefitNotAuthorized.value">
+            <div class="form-group">
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="form-group required">
+                          <label class="control-label">Direct Bill Eligible</label>
+                          <div class="form-check form-check-radio">
+                            <label class="form-check-label">
+                                <input
+                                 class="form-check-input"
+                                 type="radio"
+                                 value="Y"
+                                 formControlName="closingCostBillEligible">Yes &nbsp;
+                                <span class="circle">
+                                    <span class="check"></span>
+                                </span>
+                            </label>
+                            <label class="form-check-label">
+                                <input
+                                 class="form-check-input"
+                                 type="radio"
+                                 value="N"
+                                 formControlName="closingCostBillEligible">No
+                                <span class="circle">
+                                    <span class="check"></span>
+                                </span>
+                            </label>
+                            <div *ngIf="isNext && form.closingCostBillEligible.errors" class="input-error">
+                                <div *ngIf="form.closingCostBillEligible.errors.required">Field is required</div>
+                              </div>
+                          </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="form-group">
+                          <label class="control-label">Max. % of Home Purchase Price (if applicable)</label>
+                          <input 
+                           type="number"
+                           class="form-control"
+                           formControlName="closingCostMaxPrice"                   
+                           maxlength="2" 
+                           appNumeric/>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="form-group">
+                          <label for="txtDuration" class="control-label">Closing Cost Cap (if applicable)</label>
+                          <input 
+                           type="number"
+                           class="form-control"
+                           formControlName="closingCostCap"
+                           appNumeric />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="form-group required">
+                          <label class="control-label">Currency</label>
+                          <ng-select [items]="currencyTypeList"
+                              #select
+                              bindLabel="name"
+                              bindValue="value"
+                              placeholder="Please Select"
+                              [clearable]="true" 
+                              [searchable]="false"
+                              formControlName="closingCostCurrency">
+                          </ng-select>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="form-group required">
+                            <label class="control-label">{{formLabel.GrossUp}}</label>
+                            <div class="form-check form-check-radio">
+                                <label class="form-check-label">
+                                    <input
+                                     class="form-check-input"
+                                     type="radio"
+                                     value="Y"
+                                     formControlName="closingCostGrossup">
+                                    Yes &nbsp;
+                                    <span class="circle">
+                                        <span class="check"></span>
+                                    </span>
+                                </label>
+                                <label class="form-check-label">
+                                    <input
+                                     class="form-check-input"
+                                     type="radio"
+                                     value="N"
+                                     formControlName="closingCostGrossup"> No &nbsp;
+                                    <span class="circle">
+                                        <span class="check"></span>
+                                    </span>
+                                </label>
+                                <div *ngIf="isNext && form.closingCostGrossup.errors" class="input-error">
+                                  <div *ngIf="form.closingCostGrossup.errors.required">Field is required</div>
+                                </div>
+                              </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4" *ngIf="form.showCoreFlexField.value">
+                        <div class="form-group required">
+                            <label class="control-label">Core or Flex Benefit</label>
+                            <div class="form-check form-check-radio">
+                                <label class="form-check-label">
+                                    <input
+                                     class="form-check-input"
+                                     type="radio"
+                                     value="CORE"
+                                     formControlName="closingCostCoreOrFlexBenefit">Core &nbsp;
+                                    <span class="circle">
+                                        <span class="check"></span>
+                                    </span>
+                                </label>
+                                <label class="form-check-label">
+                                    <input
+                                     class="form-check-input"
+                                     type="radio"
+                                     value="FLEX"
+                                     formControlName="closingCostCoreOrFlexBenefit">Flex
+                                    <span class="circle">
+                                        <span class="check"></span>
+                                    </span>
+                                </label>
+                                <div *ngIf="isNext && form.closingCostCoreOrFlexBenefit.errors" class="input-error">
+                                  <div *ngIf="form.closingCostCoreOrFlexBenefit.errors.required">Field is required</div>
+                                </div>
+                              </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                          <label class="control-label">Aires Preferred Lenders</label>
+                          <div class="row">
+                            <div class="col-md-2" *ngFor="let checkbox of lenderCheckboxes; let i = index" formArrayName="preferredLenders">
+                            <div class="form-check">
+                                <label class="form-check-label">
+                                    <input
+                                    class="form-check-input"
+                                    type="checkbox"
+                                    [formControlName]="i"
+                                    value="{{checkbox.value}}"> {{checkbox.name}}
+                                    <span class="form-check-sign">
+                                        <span class="check"></span>
+                                    </span>
+                                </label>
+                            </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="form-group" *ngIf="flagOther" style="margin-top: -25px !important;">
+                                    <label class="control-label"> Other</label>
+                                    <input 
+                                        type="text" 
+                                        value="" 
+                                        placeholder="" 
+                                        class="form-control" 
+                                        formControlName="preferredLendersOther" />   
+                                </div>
+                                </div>
+                          </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">                 
+                  <div class="col-md-4">
+                      <div class="form-group required">
+                          <label class="control-label">Reimbursed By</label>
+                          <div class="form-check form-check-radio">
+                              <label class="form-check-label" (change)="closingCostPaidByOther_onChange()">
+                                  <input
+                                   class="form-check-input"
+                                   type="radio"
+                                   value="AIRES"
+                                   formControlName="closingCostPaidBy">Aires &nbsp;
+                                  <span class="circle">
+                                      <span class="check"></span>
+                                  </span>
+                              </label>
+                              <label class="form-check-label" (change)="closingCostPaidByOther_onChange()">
+                                  <input
+                                   class="form-check-input"
+                                   type="radio"
+                                   value="CLIENT"
+                                   formControlName="closingCostPaidBy">Client &nbsp;
+                                  <span class="circle">
+                                      <span class="check"></span>
+                                  </span>
+                              </label>
+                              <label class="form-check-label" (change)="closingCostPaidByOther_onChange()">
+                                <input
+                                    class="form-check-input"
+                                    type="radio"
+                                    formControlName="closingCostPaidBy"
+                                    value="OTHER">Other
+                                <span class="circle">
+                                    <span class="check"></span>
+                                </span>
+                            </label>
+                              <div *ngIf="isNext && form.closingCostPaidBy.errors" class="input-error">
+                                <div *ngIf="form.closingCostPaidBy.errors.required">Field is required</div>
+                              </div>
+                            </div>
+                      </div>
+                  </div>
+                  <div class="col-md-4" *ngIf="form.closingCostPaidBy.value=='OTHER'">
+                    <div class="form-group required">
+                        <label class="control-label">{{reimbursedByOtherLabel}}</label>
+                        <input
+                            type="text"
+                            class="form-control"
+                            formControlName="closingCostPaidByOther"
+                            (blur)="checkEmptyString('closingCostPaidByOther')">
+                            <div *ngIf="isNext && form.closingCostPaidByOther.errors && form.closingCostPaidBy.value=='OTHER'" class="input-error">
+                                <div *ngIf="form.closingCostPaidByOther.errors.required">Field is required</div>
+                            </div>
+                    </div>
+                  </div>
+ 
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="control-label">Comments</label>
+                            <textarea 
+                              class="form-control"
+                              formControlName="closingCostComment"></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </ng-container>    
+    </form>
+</div>

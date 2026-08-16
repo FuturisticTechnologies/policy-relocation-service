@@ -1,0 +1,192 @@
+<div class="card-body">
+    <form [formGroup]="formObj">
+
+    <div class="row" *ngIf="tabName">
+      <div class="col-md-4">
+            <div class="form-check">
+                <label class="form-check-label">
+                    <input 
+                        class="form-check-input"
+                        type="checkbox"
+                        formControlName="benefitNotAuthorized"
+                        (change)="benefitNotAuthorized_onChange()">
+                    Benefit not authorized
+                    <span class="form-check-sign">
+                        <span class="check"></span>
+                    </span>
+                </label>
+            </div>
+        </div>
+    </div>    
+
+    <ng-container *ngIf="!form.benefitNotAuthorized.value">
+        <div class="row">
+            <div class="col-md-4">
+                <div class="form-group">
+                  <label class="control-label">Max. % of Home Sale Price (if applicable)</label>
+                  <input 
+                   type="number"
+                   class="form-control"
+                   formControlName="directReimburseWithGrossUpMaxOfHomeSalePrice"
+                   appNumeric />
+                </div>
+            </div>
+    
+            <div class="col-md-4">
+                <div class="form-group">
+                  <label class="control-label">Closing Cost Cap (if applicable)</label>
+                  <input 
+                  type="number"
+                  class="form-control"
+                  formControlName="directReimburseWithGrossUpClosingCostCap"
+                  appNumeric />
+                </div>
+            </div>
+    
+            <div class="col-md-4">
+                <div class="form-group">
+                  <label for="txtDuration" class="control-label">Currency</label>
+                  <ng-select [items]="currencyTypeList"
+                      #select
+                      bindLabel="name"
+                      bindValue="value"
+                      placeholder="Please Select"
+                      [clearable]="true" 
+                      [searchable]="false"
+                      formControlName="directReimburseWithGrossUpCurrency">
+                  </ng-select>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+          <div class="col-md-4">
+              <div class="form-group required">
+                  <label class="control-label">{{formLabel.GrossUp}}</label>
+                  <div class="form-check form-check-radio">
+                      <label class="form-check-label">
+                          <input
+                           class="form-check-input"
+                           type="radio"
+                           value="Y"
+                           formControlName="directReimburseWithGrossUpGrossedUp"
+                           disabled="true">
+                          Yes &nbsp;
+                          <span class="circle">
+                              <span class="check"></span>
+                          </span>
+                      </label>
+                      <label class="form-check-label">
+                          <input
+                           class="form-check-input"
+                           type="radio"
+                           value="N"
+                           formControlName="directReimburseWithGrossUpGrossedUp"
+                           disabled="true"> No &nbsp;
+                          <span class="circle">
+                              <span class="check"></span>
+                          </span>
+                      </label>
+                      <div *ngIf="isNext && form.directReimburseWithGrossUpGrossedUp.errors" class="input-error">
+                        <div *ngIf="form.directReimburseWithGrossUpGrossedUp.errors.required">Field is required</div>
+                      </div>
+                    </div>
+              </div>
+          </div>
+          <div class="col-md-4">
+              <div class="form-group required">
+                  <label class="control-label">Reimbursed By</label>
+                  <div class="form-check form-check-radio">
+                      <label class="form-check-label" (change)="directReimburseWithGrossUpPaidByOther_onChange()">
+                          <input
+                           class="form-check-input"
+                           type="radio"
+                           value="AIRES"
+                           formControlName="directReimburseWithGrossUpPaidBy">Aires &nbsp;
+                          <span class="circle">
+                              <span class="check"></span>
+                          </span>
+                      </label>
+                      <label class="form-check-label" (change)="directReimburseWithGrossUpPaidByOther_onChange()">
+                          <input
+                           class="form-check-input"
+                           type="radio"
+                           value="CLIENT"
+                           formControlName="directReimburseWithGrossUpPaidBy">Client &nbsp;
+                          <span class="circle">
+                              <span class="check"></span>
+                          </span>
+                      </label>
+                      <label class="form-check-label" (change)="directReimburseWithGrossUpPaidByOther_onChange()">
+                        <input
+                            class="form-check-input"
+                            type="radio"
+                            formControlName="directReimburseWithGrossUpPaidBy"
+                            value="OTHER">Other
+                        <span class="circle">
+                            <span class="check"></span>
+                        </span>
+                    </label>
+                      <div *ngIf="isNext && form.directReimburseWithGrossUpPaidBy.errors" class="input-error">
+                        <div *ngIf="form.directReimburseWithGrossUpPaidBy.errors.required">Field is required</div>
+                      </div>
+                    </div>
+              </div>
+          </div>
+          <div class="col-md-4" *ngIf="form.directReimburseWithGrossUpPaidBy.value=='OTHER'">
+            <div class="form-group required">
+                <label class="control-label">{{reimbursedByOtherLabel}}</label>
+                <input
+                    type="text"
+                    class="form-control"
+                    formControlName="directReimburseWithGrossUpPaidByOther"
+                    (blur)="checkEmptyString('directReimburseWithGrossUpPaidByOther')">
+                    <div *ngIf="isNext && form.directReimburseWithGrossUpPaidByOther.errors && form.directReimburseWithGrossUpPaidBy.value=='OTHER'" class="input-error">
+                        <div *ngIf="form.directReimburseWithGrossUpPaidByOther.errors.required">Field is required</div>
+                    </div>
+            </div>
+        </div>
+        
+          <div class="col-md-4">
+              <div class="form-group required" *ngIf="form.showCoreFlexField.value">
+                  <label class="control-label">Core or Flex Benefit</label>
+                  <div class="form-check form-check-radio">
+                      <label class="form-check-label">
+                          <input
+                           class="form-check-input"
+                           type="radio"
+                           value="CORE"
+                           formControlName="directReimburseWithGrossUpCoreOrFlexBenefit">Core &nbsp;
+                          <span class="circle">
+                              <span class="check"></span>
+                          </span>
+                      </label>
+                      <label class="form-check-label">
+                          <input
+                           class="form-check-input"
+                           type="radio"
+                           value="FLEX"
+                           formControlName="directReimburseWithGrossUpCoreOrFlexBenefit">Flex
+                          <span class="circle">
+                              <span class="check"></span>
+                          </span>
+                      </label>
+                      <div *ngIf="isNext && form.directReimburseWithGrossUpCoreOrFlexBenefit.errors" class="input-error">
+                        <div *ngIf="form.directReimburseWithGrossUpCoreOrFlexBenefit.errors.required">Field is required</div>
+                      </div>
+                    </div>
+              </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="form-group">
+                <label class="control-label">Comments</label>
+                <textarea 
+                  class="form-control"
+                  formControlName="directReimburseWithGrossUpComment"></textarea>
+            </div>
+        </div>
+        </div>
+        
+    </ng-container>    
+    </form>
+</div>

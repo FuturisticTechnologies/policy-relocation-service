@@ -1,0 +1,65 @@
+<div class="card-body">
+  <form [formGroup]="formObj">
+    <div class="row">
+      <div class="col-md-4">
+          <div class="form-group required">
+              <label class="control-label">Are receipts required for reimbursement?</label>
+              <div class="form-check form-check-radio">
+                  <label class="form-check-label">
+                      <input class="form-check-input" formControlName="areReceiptsRequiredForReimbursement" type="radio" name="areReceiptsRequiredForReimbursement" id="yes" value="true" >
+                      Yes &nbsp;
+                      <span class="circle">
+                          <span class="check"></span>
+                      </span>
+                  </label>
+                  <label class="form-check-label">
+                      <input class="form-check-input" type="radio" formControlName="areReceiptsRequiredForReimbursement" name="areReceiptsRequiredForReimbursement" id="no" value="false" >
+                      No &nbsp;
+                      <span class="circle">
+                          <span class="check"></span>
+                      </span>
+                  </label>
+                </div>
+          </div>
+      </div>
+  </div>
+  <div class="row">
+      <div class="col-md-4">
+          <div class="form-group">
+              <label class="control-label">Receipts only required over TOTAL amount:</label>
+              <input  type="text" appDecimalNumber class="form-control" formControlName="totalAmount">
+          </div>
+      </div>
+      <div class="col-md-4">
+          <div class="form-group">
+              <label class="control-label">Receipts only required over INDIVIDUAL amount:</label>
+              <input type="text" appDecimalNumber class="form-control" formControlName="individualAmount">
+          </div>
+      </div>
+  </div>
+  <div class="row">
+    <div class="col-md-4">
+        <div class="form-group">
+            <label class="control-label">Currency</label>
+            <ng-select [items]="currencyList"
+                #select
+                bindLabel="name"
+                bindValue="value"
+                placeholder="Please Select"
+                [clearable]="true" 
+                [searchable]="false"
+                formControlName="expenseMgmtCurrency">
+            </ng-select>
+        </div>
+    </div>
+  </div>
+  <div class="row">
+      <div class="col-md-8">
+          <div class="form-group">
+              <label class="control-label">Comments</label>
+              <textarea class="form-control" formControlName="expenseMgmtComment"></textarea>
+          </div>
+      </div>
+  </div>
+  </form>
+</div>

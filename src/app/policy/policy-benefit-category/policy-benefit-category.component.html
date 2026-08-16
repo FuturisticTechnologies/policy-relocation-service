@@ -1,0 +1,380 @@
+<div class="main-content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-header card-header-info pcard-header mylo-card-header">
+                        <h4 class="card-title">Policy Benefits Categories</h4>
+                    </div>
+                    <div class="card-body cbx-label">
+                        <form [formGroup]="formObj">
+                            <div class="row">
+                                <div class="col-md-12">
+                                  <p class="card-category">Select all benefit categories that are applicable for this policy.</p>
+                                </div>
+                                <div class="col-md-12">
+                                    <div >
+                                        <mat-slide-toggle
+                                            [checked] = "isChecked"
+                                            formControlName="selectDeselectBenefitInd"
+                                            (change)="selectAllBenefit($event)">
+                                            <ng-container *ngIf="!isChecked"> Select All </ng-container>
+                                            <ng-container *ngIf="isChecked"> Deselect All </ng-container>
+                                        </mat-slide-toggle>
+                                    </div>
+                                  </div>
+                                  <div class="col-md-4">
+                                    <div class="form-check">
+                                        <label class="form-check-label cbx-label" 
+                                        matTooltip="Candidate Selection, Pre-Acceptance Trip Transportation, Pre-Acceptance Trip Loading, Pre-Acceptance Trip Meals"
+                                        matTooltipClass="custom-tooltip">
+                                            <input
+                                             class="form-check-input"
+                                             type="checkbox"
+                                             formControlName="preAcceptanceBenefitInd"
+                                             [checked]="isChecked">Pre-Acceptance Services
+                                            <span class="form-check-sign">
+                                                <span class="check"></span>
+                                            </span>                                            
+                                        </label>
+                                    </div>
+                                  </div>
+                                  <div class="col-md-4">
+                                    <div class="form-check">
+                                        <label class="form-check-label cbx-label"
+                                        matTooltipClass="custom-tooltip" 
+                                        matTooltip="Airport Pickup, Area Tour, Auto Rental During Assignment, Concierge Services, Departure Services,
+                                        Furniture Rental, Reimbursement of Membership Dues, School Search, Settling In Services, Transition Assistance Program, Tuition and Education">
+                                            <input
+                                             class="form-check-input"
+                                             type="checkbox"
+                                             disabled
+                                             formControlName="destinationServiceBenefitInd"
+                                             [checked]="isChecked">Destination Services
+                                            <span class="form-check-sign">
+                                                <span class="check"></span>
+                                            </span>
+                                        </label>
+                                    </div>
+                                  </div>
+                                  <div class="col-md-4">
+                                    <div class="form-check">
+                                        <label class="form-check-label cbx-label" 
+                                        matTooltipClass="custom-tooltip"
+                                        matTooltip="Temporary Living Lodging, Temporary Living Meals, Temporary Living Transportation">
+                                            <input
+                                             class="form-check-input"
+                                             type="checkbox"
+                                             disabled
+                                             formControlName="temporaryLivingBenefitInd"
+                                             [checked]="isChecked">Temporary Living
+                                            <span class="form-check-sign">
+                                                <span class="check"></span>
+                                            </span>
+                                        </label>
+                                    </div>
+                                  </div>
+                                  <div class="col-md-4">
+                                    <div class="form-check">
+                                        <label class="form-check-label cbx-label" 
+                                        matTooltipClass="custom-tooltip"
+                                        matTooltip="Immigration Fees, Immigration Travel">
+                                            <input
+                                             class="form-check-input"
+                                             type="checkbox"
+                                             formControlName="immigrationBenefitInd"
+                                             [checked]="isChecked">Immigration
+                                            <span class="form-check-sign">
+                                                <span class="check"></span>
+                                            </span>
+                                        </label>
+                                    </div>
+                                  </div>
+                                  <div class="col-md-4">
+                                    <div class="form-check">
+                                        <label class="form-check-label cbx-label" 
+                                        matTooltipClass="custom-tooltip"
+                                        matTooltip="Language Training Employee, Language Training Family">
+                                            <input
+                                             class="form-check-input"
+                                             type="checkbox"
+                                             formControlName="languageTrainingBenefitInd"
+                                             [checked]="isChecked">Language Training
+                                            <span class="form-check-sign">
+                                                <span class="check"></span>
+                                            </span>
+                                        </label>
+                                    </div>
+                                  </div>
+                                  <div class="col-md-4">
+                                    <div class="form-check">
+                                        <label class="form-check-label cbx-label" 
+                                        matTooltipClass="custom-tooltip"
+                                        matTooltip="Assignment Housing, Security Deposit, Finder's Fee">
+                                            <input
+                                             class="form-check-input"
+                                             type="checkbox"
+                                             disabled
+                                             formControlName="assignmentHousingBenefitInd"
+                                             [checked]="isChecked">Assignment Housing (Company Sponsored)
+                                            <span class="form-check-sign">
+                                                <span class="check"></span>
+                                            </span>
+                                        </label>
+                                    </div>
+                                  </div>
+                                  <div class="col-md-4">
+                                    <div class="form-check">
+                                        <label class="form-check-label cbx-label" 
+                                        matTooltipClass="custom-tooltip"
+                                        matTooltip="House Hunting Trip Transportation, House Hunting Trip Lodging, House Hunting Trip Meals">
+                                            <input
+                                             class="form-check-input"
+                                             type="checkbox"
+                                             formControlName="houseHuntingBenefitInd"
+                                             [checked]="isChecked">House Hunting Trip
+                                            <span class="form-check-sign">
+                                                <span class="check"></span>
+                                            </span>
+                                        </label>
+                                    </div>
+                                  </div>
+                                  <div class="col-md-4">
+                                    <div class="form-check">
+                                        <label class="form-check-label cbx-label" 
+                                        matTooltipClass="custom-tooltip"
+                                        matTooltip="Cultural Training Employee, Cultural Training Family">
+                                            <input
+                                             class="form-check-input"
+                                             type="checkbox"
+                                             formControlName="culturalTrainingBenefitInd"
+                                             [checked]="isChecked">Cultural Training
+                                            <span class="form-check-sign">
+                                                <span class="check"></span>
+                                            </span>
+                                        </label>
+                                    </div>
+                                  </div>
+                                  <div class="col-md-4">
+                                    <div class="form-check">
+                                        <label class="form-check-label cbx-label" 
+                                        matTooltipClass="custom-tooltip"
+                                        matTooltip="Home Purchase Closing Costs, Home Purchase Points, Home Purchase Inspections, Home Purchase Bonus,
+                                        Mortgage Differentials, Mortgage Subsidy">
+                                            <input
+                                             class="form-check-input"
+                                             type="checkbox"
+                                             disabled
+                                             formControlName="homePurchaseBenefitInd"
+                                             [checked]="isChecked">Home Purchase
+                                            <span class="form-check-sign">
+                                                <span class="check"></span>
+                                            </span>
+                                        </label>
+                                    </div>
+                                  </div>
+                                  <div class="col-md-4">
+                                    <div class="form-check">
+                                        <label class="form-check-label cbx-label" 
+                                        matTooltipClass="custom-tooltip"
+                                        matTooltip="Miscellaneous Relocation Allowance, Lump Sum, Lease Break, Appliance Allowance, Auto Registration Costs,
+                                        Auto Loss on Sale, Other One-Time Payment">
+                                            <input
+                                             class="form-check-input"
+                                             type="checkbox"
+                                             disabled
+                                             formControlName="oneTimePaymentBenefitInd"
+                                             [checked]="isChecked">One-Time Payments/Reimbursments
+                                            <span class="form-check-sign">
+                                                <span class="check"></span>
+                                            </span>
+                                        </label>
+                                    </div>
+                                  </div>
+                                  <div class="col-md-4">
+                                    <div class="form-check">
+                                        <label class="form-check-label cbx-label" 
+                                        matTooltipClass="custom-tooltip"
+                                        matTooltip="Home Leave Transportation, Home Leave Lodging, Home Leave Meals">
+                                            <input
+                                             class="form-check-input"
+                                             type="checkbox"
+                                             formControlName="homeLeaveBenefitInd"
+                                             [checked]="isChecked">Home Leave
+                                            <span class="form-check-sign">
+                                                <span class="check"></span>
+                                            </span>
+                                        </label>
+                                    </div>
+                                  </div>
+                                  <div class="col-md-4">
+                                    <div class="form-check">
+                                        <label class="form-check-label cbx-label" 
+                                        matTooltipClass="custom-tooltip"
+                                        matTooltip="Rental Tour, Finder's Fee">
+                                            <input
+                                             class="form-check-input"
+                                             type="checkbox"                                             
+                                             formControlName="usRentalAssistanceBenefitInd"
+                                             [checked]="isChecked">US Rental Assistance
+                                            <span class="form-check-sign">
+                                                <span class="check"></span>
+                                            </span>
+                                        </label>
+                                    </div>
+                                  </div>
+                                  <div class="col-md-4">
+                                    <div class="form-check">
+                                        <label class="form-check-label cbx-label" 
+                                        matTooltipClass="custom-tooltip"
+                                        matTooltip="COLA, Per Diem, Mobility Premium, Transportation Allowance, Housing Allowance,
+                                        Home Maintenance Allowance, Furniture Allowance, Hardship Allowance, Banking Allowance, At Sea Allowance, Commuter Allowance,
+                                        Differential Allowance, Goods & Services Allowance, Home Leave Allowance, Home Retention Allowance, Housekeeping Allowance,
+                                        Utility Allowance, Other Ongoing Allowance">
+                                            <input
+                                             class="form-check-input"
+                                             type="checkbox"
+                                             disabled
+                                             formControlName="onGoingBenefitInd"
+                                             [checked]="isChecked">Ongoing Payments/Reimbursments
+                                            <span class="form-check-sign">
+                                                <span class="check"></span>
+                                            </span>
+                                        </label>
+                                    </div>
+                                  </div>
+                                  <div class="col-md-4">
+                                    <div class="form-check">
+                                        <label class="form-check-label cbx-label" 
+                                        matTooltipClass="custom-tooltip"
+                                        matTooltip="Primary Home Sale Offering - Home Sale BVO, Home Sale GBO, Home Sale Direct Reimbursement with Gross-up, Home Sale Direct Reimbursement without Gross-up,
+                                        Marketing Assistance, Home Sale Offering if Property is Ineligible - Home Sale Direct Reimbursement with Gross-up, Home Sale Direct Reimbursement without Gross-up,
+                                        Marketing Assistance, Not applicable, Home Sale Offering if Transferee Ops Out - Home Sale Direct Reimbursement with Gross-up, Home Sale Direct Reimbursement without Gross-up, 
+                                        Marketing Assistance, Not applicable, Additional Home Sale Benefits  - Loss on Sale, Home Sale Bonus">
+                                            <input
+                                             class="form-check-input"
+                                             type="checkbox"
+                                             disabled
+                                             formControlName="homeSaleBenefitInd"
+                                             [checked]="isChecked">Home Sale
+                                            <span class="form-check-sign">
+                                                <span class="check"></span>
+                                            </span>
+                                        </label>
+                                    </div>
+                                  </div>
+                                  <div class="col-md-4">
+                                    <div class="form-check">
+                                        <label class="form-check-label cbx-label" 
+                                        matTooltipClass="custom-tooltip"
+                                        matTooltip="Letter of Assignment, Cost Estimate with Tax, Cost Estimate without Tax, Balance Sheets, Allowance Updates (no balance sheet), 
+                                        Global Data Collection, Payroll Instructions">
+                                            <input
+                                             class="form-check-input"
+                                             type="checkbox"
+                                             disabled
+                                             formControlName="compensationBenefitInd"
+                                             [checked]="isChecked">Compensation Services
+                                            <span class="form-check-sign">
+                                                <span class="check"></span>
+                                            </span>
+                                        </label>
+                                    </div>
+                                  </div>
+                                  <div class="col-md-4">
+                                    <div class="form-check">
+                                        <label class="form-check-label cbx-label" 
+                                        matTooltipClass="custom-tooltip"
+                                        matTooltip="US Domestic Vanline Shipment, Auto Shipment, Self Move, Air Shipment, Sea Shipment, Non-US Inland Shipment
+                                        Permanent Storage, Pet Shipment, Discard and Donate">
+                                            <input
+                                             class="form-check-input"
+                                             type="checkbox"
+                                             disabled
+                                             formControlName="houseHoldGoodsBenefitInd"
+                                             [checked]="isChecked">Household Goods
+                                            <span class="form-check-sign">
+                                                <span class="check"></span>
+                                            </span>
+                                        </label>
+                                    </div>
+                                  </div>
+                                  <div class="col-md-4">
+                                    <div class="form-check">
+                                        <label class="form-check-label cbx-label" 
+                                        matTooltipClass="custom-tooltip"
+                                        matTooltip="Not Available">
+                                            <input
+                                             class="form-check-input"
+                                             type="checkbox"
+                                             disabled
+                                             formControlName="propertyManagementBenefitInd"
+                                             [checked]="isChecked">Property Management
+                                            <span class="form-check-sign">
+                                                <span class="check"></span>
+                                            </span>
+                                        </label>
+                                    </div>
+                                  </div>                                                       
+                              </div>
+                              
+                              <div class="row">
+                                <div class="col-md-4">
+                                    <div class="form-check">
+                                        <label class="form-check-label cbx-label" 
+                                        matTooltipClass="custom-tooltip"
+                                        matTooltip="Final Move Transportation, Final Move Lodging, Final Move Meals">
+                                            <input
+                                             class="form-check-input"
+                                             type="checkbox"
+                                             formControlName="finalMoveBenefitInd"
+                                             [checked]="isChecked">Final Move
+                                            <span class="form-check-sign">
+                                                <span class="check"></span>
+                                            </span>
+                                        </label>
+                                    </div>
+                                  </div>
+                                  <div class="col-md-4">
+                                      <div class="form-check">
+                                          <label class="form-check-label cbx-label" 
+                                          matTooltipClass="custom-tooltip"
+                                          matTooltip="Not Available">
+                                              <input
+                                               class="form-check-input"
+                                               type="checkbox"
+                                               formControlName="duplicateHousingBenefitInd"
+                                               [checked]="isChecked">Duplicate Housing
+                                              <span class="form-check-sign">
+                                                  <span class="check"></span>
+                                              </span>
+                                          </label>
+                                      </div>
+                                  </div>
+                              </div>
+                                                            
+                              <div class="row">
+                                  <div class="col-md-12">
+                                      <div class="form-group">
+                                          <div class="pull-left">
+                                            <button mat-raised-button type="submit" class="btn btn-info btn-back" (click)="back()">BACK</button> 
+                                            <button type="submit" class="btn-exit" (click)="exit()">EXIT</button>  
+                                        </div>
+    
+                                        <div class="pull-right">
+                                            <button mat-raised-button type="button" class="btn btn-info pull-right btn-next" (click)="next()">NEXT</button>
+                                        </div>
+                                      </div>
+                                  </div>
+                              </div>
+                              <!-- <div class="clearfix"></div> -->
+                        </form>
+                    </div>
+                </div>
+            </div>
+  
+            
+        </div>
+    </div>
+  </div>
+  

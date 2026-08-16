@@ -1,0 +1,212 @@
+<div class="">
+<form [formGroup]="formObj">
+    <div class="row" *ngIf="tabName">
+        <div class="col-md-12">
+            <div class="form-check">
+                <label class="form-check-label">
+                    <input 
+                        class="form-check-input"
+                        type="checkbox"
+                        formControlName="benefitNotAuthorized"
+                        (change)="benefitNotAuthorized_onChange()">
+                    Benefit not authorized
+                    <span class="form-check-sign">
+                        <span class="check"></span>
+                    </span>
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <ng-container *ngIf="!form.benefitNotAuthorized.value">
+    <div class="row">
+        <div class="col-md-4">
+            <div class="form-group required">
+                <label for="txtMaxNoAuto" class="control-label">Max Number of Autos</label>
+                <ng-select [items]="maxNoOfAutoList"
+                      #select
+                      bindLabel="name"
+                      bindValue="value"
+                      placeholder="Please Select"
+                      formControlName="maxNoAuto"
+                      [clearable]="true" 
+                      [searchable]="false"
+                      (change)="maxNumOfAutoOther_onChange()">
+                  </ng-select>
+                  <div *ngIf="isNext && form.maxNoAuto.errors" class="input-error">
+                    <div *ngIf="form.maxNoAuto.errors.required">Field is required</div>
+                  </div>
+            </div>
+        </div>
+        <div class="col-md-4" *ngIf="form.maxNoAuto.value=='OTHER'">
+            <div class="form-group required">
+                <label class="control-label">Other</label>
+                <input 
+                type="text"
+                appDecimalNumber
+                class="form-control"
+                formControlName="maxNumOfAutoOther" />
+                <div *ngIf="isNext && form.maxNumOfAutoOther.errors && form.maxNoAuto.value=='OTHER'" class="input-error">
+                    <div *ngIf="form.maxNumOfAutoOther.errors.required">Field is required</div>
+                  </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="form-group">
+                <label class="control-label">Max Amount per Auto (if applicable)</label>
+                <input 
+                type="text"
+                appDecimalNumber
+                class="form-control"
+                formControlName="maxAmountPerAuto" />
+            </div>
+        </div>
+    </div>
+
+    <div class="row">    
+        <div class="col-md-4">
+            <div class="form-group">
+                <label class="control-label">Currency</label>
+                <ng-select [items]="currencyList"
+                      #select
+                      [multiple]="false"
+                      [closeOnSelect]="false"
+                      bindLabel="name"
+                      bindValue="value"
+                      placeholder="Please Select"
+                      formControlName="currency"
+                      [clearable]="true" 
+                      [searchable]="false">
+                  </ng-select>
+            </div>
+            <!-- <button mat-raised-button type="submit" class="btn btn-info pull-right">Add Currency</button> -->
+        </div>
+        <div class="col-md-4">
+            <div class="form-group required">
+                <label class="control-label">{{formLabel.GrossUp}}</label>
+                <div class="form-check form-check-radio">
+                    <label class="form-check-label">
+                        <input 
+                         class="form-check-input"
+                         type="radio"
+                         formControlName="grossup"
+                         value="Y" /> Yes &nbsp;
+                        <span class="circle">
+                            <span class="check"></span>
+                        </span>
+                    </label>
+                    <label class="form-check-label">
+                        <input
+                         class="form-check-input"
+                         type="radio"
+                         formControlName="grossup"
+                         value="N" /> No
+                        <span class="circle">
+                            <span class="check"></span>
+                        </span>
+                    </label>
+                  </div>
+                  <div *ngIf="isNext && form.grossup.errors" class="input-error">
+                    <div *ngIf="form.grossup.errors.required">Field is required</div>
+                  </div>
+            </div>
+        </div>
+        <div class="col-md-4" *ngIf="form.showCoreFlexField.value">
+            <div class="form-group" >
+                <label class="control-label">Core or Flex Benefit</label>
+                <div class="form-check form-check-radio">
+                    <label class="form-check-label">
+                        <input
+                         class="form-check-input"
+                         type="radio"
+                         formControlName="coreFlexBenefit"
+                         value="CORE" />
+                        Core &nbsp;
+                        <span class="circle">
+                            <span class="check"></span>
+                        </span>
+                    </label>
+                    <label class="form-check-label">
+                      <input
+                      class="form-check-input"
+                      type="radio"
+                      formControlName="coreFlexBenefit"
+                      value="FLEX" />
+                        Flex
+                        <span class="circle">
+                            <span class="check"></span>
+                        </span>
+                    </label>
+                  </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row"> 
+        <div class="col-md-4">
+            <div class="form-group required">
+                <label class="control-label">Reimbursed By</label>
+                <div class="form-check form-check-radio">
+                    <label class="form-check-label" (change)="paidByOther_onChange()">
+                        <input
+                         class="form-check-input"
+                         type="radio"
+                         formControlName="paidBy"
+                         value="AIRES" />
+                        Aires &nbsp;
+                        <span class="circle">
+                            <span class="check"></span>
+                        </span>
+                    </label>
+                    <label class="form-check-label" (change)="paidByOther_onChange()">
+                        <input
+                         class="form-check-input"
+                         type="radio"
+                         formControlName="paidBy"
+                         value="CLIENT" />
+                        Client &nbsp;
+                        <span class="circle">
+                            <span class="check"></span>
+                        </span>
+                    </label>
+                    <label class="form-check-label" (change)="paidByOther_onChange()">
+                        <input
+                            class="form-check-input"
+                            type="radio"
+                            formControlName="paidBy"
+                            value="OTHER">Other
+                        <span class="circle">
+                            <span class="check"></span>
+                        </span>
+                    </label>
+                  </div>
+                  <div *ngIf="isNext && form.paidBy.errors" class="input-error">
+                    <div *ngIf="form.paidBy.errors.required">Field is required</div>
+                  </div>
+            </div>
+        </div>
+        <div class="col-md-4" *ngIf="form.paidBy.value=='OTHER'">
+            <div class="form-group required">
+                <label class="control-label">{{reimbursedByOtherLabel}}</label>
+                <input
+                    type="text"
+                    class="form-control"
+                    formControlName="paidByOther"
+                    (blur)="checkEmptyString('paidByOther')">
+                    <div *ngIf="isNext && form.paidByOther.errors && form.paidBy.value=='OTHER'" class="input-error">
+                        <div *ngIf="form.paidByOther.errors.required">Field is required</div>
+                    </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="form-group">
+                <label class="control-label">Comments</label>
+                <textarea 
+                 class="form-control"
+                 formControlName="comment"></textarea>
+            </div>
+        </div>
+    </div>
+    </ng-container>
+</form>
+</div>
